@@ -4,7 +4,7 @@ Turnier Generator
 ## Issue Codes
 - [BUG]    -> Bug
 - [DOC]    -> Documentation
-- [CLS]    -> Class
+- [CLASS]    -> Class
 - [ACLS]   -> Abstract class
 - [INF]    -> Interface
 - [STRCT]  -> Structure
