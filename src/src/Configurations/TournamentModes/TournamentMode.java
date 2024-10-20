@@ -23,9 +23,9 @@ public interface TournamentMode {
 
     /**
      * Update the match results
-     * @param matches
+     * @param match, participant1Score, participant2Score
      */
-    void updateMatchResults(ArrayList<Match> matches);
+    void updateMatch(Match match, int participant1Score, int participant2Score);
 
     /**
      * Get the winner of the tournament
