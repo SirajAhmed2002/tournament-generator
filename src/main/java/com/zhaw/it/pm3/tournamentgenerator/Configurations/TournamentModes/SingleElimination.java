@@ -24,6 +24,7 @@ public class SingleElimination implements TournamentMode {
         for (int i = 0; i < totalParticipants; i += 2) {
             if (firstRoundByes > 0) {
                 Match match = new Match(participants.get(i), new Player("Bye"));
+                match.playMatch(1,0);
                 firstRound.add(match);
                 firstRoundByes--;
                 i--;
