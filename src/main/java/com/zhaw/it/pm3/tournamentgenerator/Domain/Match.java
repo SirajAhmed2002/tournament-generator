@@ -2,6 +2,7 @@ package com.zhaw.it.pm3.tournamentgenerator.Domain;
 
 
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
+import com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
 
 import java.util.Scanner;
 
@@ -16,6 +17,14 @@ public class Match {
     public Match(Participant participant1, Participant participant2) {
         this.participant1 = participant1;
         this.participant2 = participant2;
+        this.participant1Score = 0;
+        this.participant2Score = 0;
+        this.isPlayed = false;
+    }
+
+    public Match() {
+        this.participant1 = new Player("TBD");
+        this.participant2 = new Player("TBD");
         this.participant1Score = 0;
         this.participant2Score = 0;
         this.isPlayed = false;
@@ -62,17 +71,11 @@ public class Match {
         this.isPlayed = isPlayed;
     }
 
-    public void playMatch() {
-        Scanner myObj = new Scanner(System.in);
-        if (!isPlayed) {
-            System.out.println("Enter the score for " + participant1.getName());
-            participant1Score = (int) myObj.nextInt();
-            System.out.println("Enter the score for " + participant2.getName());
-            participant2Score = (int) myObj.nextInt();
-            isPlayed = true;
-        }
+    public void playMatch(int participant1Score, int participant2Score) {
+        this.participant1Score = participant1Score;
+        this.participant2Score = participant2Score;
+        this.isPlayed = true;
     }
-
     public Participant getWinner() {
         if (isPlayed) {
             if (participant1Score > participant2Score) {
@@ -108,6 +111,5 @@ public class Match {
     public String toString() {
         return participant1.getName() + " " + participant1Score + " - " + participant2Score + " " + participant2.getName();
     }
-
 
 }
