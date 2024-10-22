@@ -4,6 +4,7 @@ import Domain.Match;
 import Persons.Participant;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 
 public class Swiss implements TournamentMode {
 
@@ -15,13 +16,18 @@ public class Swiss implements TournamentMode {
 
     @Override
     public void playNextRound(ArrayList<Participant> participants, ArrayList<Match> parties) {
-        //TODO: implement method
+        for (Match match : parties) {
+            match.playMatch();
+        }
+        participants.sort((p1, p2) -> Integer.compare(p2.getPoints(), p1.getPoints()));
+        createMatches(participants, parties);
     }
 
     @Override
     public Participant getWinner(ArrayList<Participant> participants) {
-        //TODO: implement method
-        return null;
+        return participants.stream()
+                .max(Comparator.comparingInt(Participant::getPoints))
+                .orElse(null);
     }
 
     @Override
