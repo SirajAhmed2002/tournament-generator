@@ -8,7 +8,7 @@ plugins {
 
 // Specify the main class for your application
 application {
-    mainClass.set("ch.zhaw.it.pm2.sudoku.Main")
+    mainClass.set("ch.zhaw.it.pm3.tournamentgenerator.Main")
 }
 
 group = "org.example"
