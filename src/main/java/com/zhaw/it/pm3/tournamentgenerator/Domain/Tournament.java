@@ -1,8 +1,10 @@
 package com.zhaw.it.pm3.tournamentgenerator.Domain;
 
-import Configurations.Games.Game;
-import Persons.Participant;
-import Configurations.TournamentModes.TournamentMode;
+import com.zhaw.it.pm3.tournamentgenerator.Configurations.Games.Game;
+import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.TournamentMode;
+import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
+import com.zhaw.it.pm3.tournamentgenerator.TournamentGenerator;
+
 
 import java.util.ArrayList;
 
@@ -10,9 +12,10 @@ public class Tournament {
 
     private final int id;
     private String name;
-    private Game game;
     private TournamentTree tournamentTree;
     private TournamentMode tournamentMode;
+
+    private Game game;
 
     private int round = 0;
 
@@ -20,7 +23,6 @@ public class Tournament {
 
     public Tournament(String name, Game game) {
         this.name = name;
-        this.game = game;
         this.id = ++tournamentID;
     }
 
