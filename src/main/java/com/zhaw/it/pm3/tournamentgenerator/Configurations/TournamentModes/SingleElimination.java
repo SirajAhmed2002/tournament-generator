@@ -12,55 +12,40 @@ public class SingleElimination implements TournamentMode {
     public ArrayList<ArrayList<Match>> createMatches(ArrayList<Participant> participants) {
         ArrayList<ArrayList<Match>> matches = new ArrayList<>();
         int power2 = 2;
-        while(power2 < participants.size()) {
+
+        while (power2 < participants.size()) {
             power2 *= 2;
         }
 
-        int size = participants.size();
-        int firstRoundFree = power2 - participants.size();
+        int totalParticipants = participants.size();
+        int firstRoundByes = power2 - totalParticipants;
 
-        int r = 0;
-        while (size > 1) {
-            ArrayList<Match> round = new ArrayList<>();
-            matches.add(round);
-            size /= 2;
-            if (r == 0) {
-                for (int i = 0; i < participants.size() - firstRoundFree; i += 2) {
-                    Match match = new Match(participants.get(i), participants.get(i + 1));
-                    matches.get(r).add(match);
-                }
-                r++;
-            } else if (r ==1) {
-                for (int i = 0; i < size; i++) {
-                    if (firstRoundFree > 1) {
-                        Match match = new Match(participants.get(participants.size() - firstRoundFree), participants.get(participants.size() - firstRoundFree-1));
-                        matches.get(r).add(match);
-                        firstRoundFree -=2;
-                    } else if (firstRoundFree == 1) {
-                        Match match = new Match(participants.get(participants.size() - firstRoundFree), new Player("TBD"));
-                        matches.get(r).add(match);
-                        firstRoundFree--;
-                    } else {
-                        Match match = new Match();
-                        matches.get(r).add(match);
-                    }
-
-                }
-
-                r++;
-
+        ArrayList<Match> firstRound = new ArrayList<>();
+        for (int i = 0; i < totalParticipants; i += 2) {
+            if (firstRoundByes > 0) {
+                Match match = new Match(participants.get(i), new Player("Bye"));
+                firstRound.add(match);
+                firstRoundByes--;
+                i--;
             } else {
-                for (int i = 0; i < size; i++) {
-                    Match match = new Match();
-                    matches.get(r).add(match);
-                }
-                r++;
+                Match match = new Match(participants.get(i), participants.get(i + 1));
+                firstRound.add(match);
             }
         }
+        matches.add(firstRound);
+
+        int remainingParticipants = firstRound.size();
+        while (remainingParticipants > 1) {
+            ArrayList<Match> nextRound = new ArrayList<>();
+            for (int i = 0; i < remainingParticipants / 2; i++) {
+                nextRound.add(new Match());
+            }
+            matches.add(nextRound);
+            remainingParticipants /= 2;
+        }
+
         return matches;
     }
-
-
 
     @Override
     public void updateMatchesForRound(TournamentTree tournamentTree, int round) {
