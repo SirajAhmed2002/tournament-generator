@@ -4,8 +4,6 @@ package com.zhaw.it.pm3.tournamentgenerator.Domain;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
 
-import java.util.Scanner;
-
 public class Match {
 
     private Participant participant1;
@@ -76,6 +74,7 @@ public class Match {
         this.participant2Score = participant2Score;
         this.isPlayed = true;
     }
+
     public Participant getWinner() {
         if (isPlayed) {
             if (participant1Score > participant2Score) {

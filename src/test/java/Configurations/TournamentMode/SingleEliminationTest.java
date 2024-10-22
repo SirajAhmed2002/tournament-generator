@@ -57,12 +57,57 @@ public class SingleEliminationTest {
     }
 
     @Test
-    public void testCreateMatches() {
+    public void testCreateMatchesEvenPlayers() {
+        ArrayList<ArrayList<Match>> matches = tournament.getTournamentTree().getMatches();
+        assertEquals(3, tournament.getTournamentTree().getNumberOfRounds());
+        assertEquals(4, matches.get(0).size());
+        assertEquals(2, matches.get(1).size());
+        assertEquals("TBD", matches.get(1).get(0).getParticipant1().getName());
+        assertEquals(1, matches.get(2).size());
+    }
+
+    @Test
+    public void testCreateMatchesOddPlayers() {
+        participants.remove(participant8);
+        tournament = tournamentGenerator.createTournament();
         ArrayList<ArrayList<Match>> matches = tournament.getTournamentTree().getMatches();
         assertEquals(3, tournament.getTournamentTree().getNumberOfRounds());
         assertEquals(4, matches.get(0).size());
         assertEquals(2, matches.get(1).size());
         assertEquals(1, matches.get(2).size());
+        assertEquals("loser", matches.get(0).get(3).getParticipant2().getName());
+    }
+
+    @Test
+    public void testUpdateMatchesForRoundEvenPlayers() {
+        tournament.getTournamentTree().getMatchesForRound(0).get(0).playMatch(2, 1);
+        tournament.getTournamentTree().getMatchesForRound(0).get(1).playMatch(1, 2);
+        tournament.getTournamentTree().getMatchesForRound(0).get(2).playMatch(0, 1);
+        tournament.getTournamentTree().getMatchesForRound(0).get(3).playMatch(2, 1);
+
+        tournament.updateTreeForRound(1);
+
+        assertEquals("Player 1", tournament.getTournamentTree().getMatchesForRound(1).get(0).getParticipant1().getName());
+        assertEquals("Player 4", tournament.getTournamentTree().getMatchesForRound(1).get(0).getParticipant2().getName());
+        assertEquals("Player 6", tournament.getTournamentTree().getMatchesForRound(1).get(1).getParticipant1().getName());
+        assertEquals("Player 7", tournament.getTournamentTree().getMatchesForRound(1).get(1).getParticipant2().getName());
+    }
+
+    @Test
+    public void testUpdateMatchesForRoundOddPlayers() {
+        participants.remove(participant8);
+        tournament = tournamentGenerator.createTournament();
+        tournament.getTournamentTree().getMatchesForRound(0).get(0).playMatch(2, 1);
+        tournament.getTournamentTree().getMatchesForRound(0).get(1).playMatch(1, 2);
+        tournament.getTournamentTree().getMatchesForRound(0).get(2).playMatch(0, 1);
+        tournament.getTournamentTree().getMatchesForRound(0).get(3).playMatch(2, 1);
+
+        tournament.updateTreeForRound(1);
+
+        assertEquals("Player 1", tournament.getTournamentTree().getMatchesForRound(1).get(0).getParticipant1().getName());
+        assertEquals("Player 4", tournament.getTournamentTree().getMatchesForRound(1).get(0).getParticipant2().getName());
+        assertEquals("Player 6", tournament.getTournamentTree().getMatchesForRound(1).get(1).getParticipant1().getName());
+        assertEquals("Player 7", tournament.getTournamentTree().getMatchesForRound(1).get(1).getParticipant2().getName());
     }
 
 

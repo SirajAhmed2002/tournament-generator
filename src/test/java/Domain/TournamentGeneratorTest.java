@@ -9,6 +9,7 @@ import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 

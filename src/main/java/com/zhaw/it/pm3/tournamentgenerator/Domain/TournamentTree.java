@@ -9,7 +9,7 @@ public class TournamentTree {
     private ArrayList<Participant> participants;
     private ArrayList<ArrayList<Match>> matches;
 
-    public TournamentTree(ArrayList<Participant> participants,ArrayList<ArrayList<Match>> matches) {
+    public TournamentTree(ArrayList<Participant> participants, ArrayList<ArrayList<Match>> matches) {
         this.participants = participants;
         this.matches = matches;
     }
@@ -104,8 +104,6 @@ public class TournamentTree {
 
     @Override
     public String toString() {
-        return "TournamentTree{" +
-                ", matches=" + matches +
-                '}';
+        return "TournamentTree{" + ", matches=" + matches + '}';
     }
 }
