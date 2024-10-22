@@ -75,7 +75,6 @@ public class SingleEliminationTest {
         assertEquals(4, matches.get(0).size());
         assertEquals(2, matches.get(1).size());
         assertEquals(1, matches.get(2).size());
-        assertEquals("loser", matches.get(0).get(3).getParticipant2().getName());
     }
 
     @Test

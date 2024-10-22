@@ -11,23 +11,44 @@ public class SingleElimination implements TournamentMode {
     @Override
     public ArrayList<ArrayList<Match>> createMatches(ArrayList<Participant> participants) {
         ArrayList<ArrayList<Match>> matches = new ArrayList<>();
-        int size = participants.size();
-        if (size % 2 != 0) {
-            Participant loser = new Player("loser");
-            participants.add(loser);
-            size++;
+        int power2 = 2;
+        while(power2 < participants.size()) {
+            power2 *= 2;
         }
+
+        int size = participants.size();
+        int firstRoundFree = power2 - participants.size();
+
         int r = 0;
         while (size > 1) {
             ArrayList<Match> round = new ArrayList<>();
             matches.add(round);
             size /= 2;
             if (r == 0) {
-                for (int i = 0; i < participants.size(); i += 2) {
+                for (int i = 0; i < participants.size() - firstRoundFree; i += 2) {
                     Match match = new Match(participants.get(i), participants.get(i + 1));
                     matches.get(r).add(match);
                 }
                 r++;
+            } else if (r ==1) {
+                for (int i = 0; i < size; i++) {
+                    if (firstRoundFree > 1) {
+                        Match match = new Match(participants.get(participants.size() - firstRoundFree), participants.get(participants.size() - firstRoundFree-1));
+                        matches.get(r).add(match);
+                        firstRoundFree -=2;
+                    } else if (firstRoundFree == 1) {
+                        Match match = new Match(participants.get(participants.size() - firstRoundFree), new Player("TBD"));
+                        matches.get(r).add(match);
+                        firstRoundFree--;
+                    } else {
+                        Match match = new Match();
+                        matches.get(r).add(match);
+                    }
+
+                }
+
+                r++;
+
             } else {
                 for (int i = 0; i < size; i++) {
                     Match match = new Match();
@@ -38,6 +59,8 @@ public class SingleElimination implements TournamentMode {
         }
         return matches;
     }
+
+
 
     @Override
     public void updateMatchesForRound(TournamentTree tournamentTree, int round) {
