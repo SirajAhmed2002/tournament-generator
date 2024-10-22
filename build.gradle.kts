@@ -1,0 +1,43 @@
+val javafxVersion = "21.0.2"
+
+plugins {
+    id("java")
+    id("application") // Apply the application plugin
+    id("org.openjfx.javafxplugin") version "0.1.0"
+}
+
+// Specify the main class for your application
+application {
+    mainClass.set("ch.zhaw.it.pm3.tournamentgenerator.Main")
+}
+
+group = "org.example"
+version = "1.0-SNAPSHOT"
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation(platform("org.junit:junit-bom:5.9.1"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+
+    // Add Mockito as a test dependency
+    testImplementation("org.mockito:mockito-core:3.10.0")
+    testImplementation("org.mockito:mockito-junit-jupiter:3.10.0")
+
+    implementation("org.openjfx:javafx-base:$javafxVersion")
+    implementation("org.openjfx:javafx-controls:$javafxVersion")
+    implementation("org.openjfx:javafx-graphics:$javafxVersion")
+    implementation("org.openjfx:javafx-fxml:$javafxVersion")
+    testImplementation("junit:junit:4.13.1")
+}
+
+javafx {
+    version = javafxVersion
+    modules("javafx.controls", "javafx.fxml")
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
