@@ -23,7 +23,7 @@ public abstract class TournamentMode {
      * @param participants
      * @param parties
      */
-    abstract void playNextRound(ArrayList<Participant> participants, ArrayList<Match> parties);
+    protected abstract void playNextRound(ArrayList<Participant> participants, ArrayList<Match> parties);
 
     /**
      * Create matches for the tournament
@@ -72,5 +72,14 @@ public abstract class TournamentMode {
      */
     public ArrayList<Participant> getWinners() {
         return winners;
+    }
+
+    /**
+     * Get the matches of the winners
+     * @param -
+     * @return list of matches
+     */
+    public ArrayList<Match> getMatchesWinners() {
+        return matchesWinners;
     }
 }

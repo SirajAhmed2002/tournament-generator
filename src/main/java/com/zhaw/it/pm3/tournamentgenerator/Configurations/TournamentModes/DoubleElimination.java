@@ -1,15 +1,10 @@
-package com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes;
-
-
-import Domain.Match;
-import Persons.Participant;
+package main.java.com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes;
 
 import com.zhaw.it.pm3.tournamentgenerator.Domain.Match;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
-
 import java.util.ArrayList;
 
-public class DoubleElimination extends TournamentMode {
+public class DoubleElimination extends com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.TournamentMode {
 
     @Override
     public void playNextRound(ArrayList<Participant> participants, ArrayList<Match> parties) {

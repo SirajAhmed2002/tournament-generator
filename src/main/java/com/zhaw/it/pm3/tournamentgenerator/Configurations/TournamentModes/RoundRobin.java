@@ -1,12 +1,10 @@
-package com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes;
+package main.java.com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes;
 
 import com.zhaw.it.pm3.tournamentgenerator.Domain.Match;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
-
 import java.util.ArrayList;
-import java.util.Comparator;
 
-public class RoundRobin extends TournamentMode {
+public class RoundRobin extends com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.TournamentMode {
 
     private int numberOfRounds = 0;
 

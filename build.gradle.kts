@@ -1,5 +1,3 @@
-val javafxVersion = "21.0.2"
-
 plugins {
     id("java")
     id("application") // Apply the application plugin
