@@ -7,21 +7,15 @@ import java.util.ArrayList;
 import java.util.Comparator;
 
 //merged
-public class Swiss implements TournamentMode {
+public class Swiss extends TournamentMode {
 
-    private ArrayList<Participant> winners = new ArrayList<>();
-    private ArrayList<Participant> losers = new ArrayList<>();
-    private ArrayList<Participant> tie = new ArrayList<>();
 
     @Override
     public void createMatches(ArrayList<Participant> participants, ArrayList<Match> matches) {
-        //Sort participants by highest points to lowest points
-        participants.sort(Comparator.comparingInt(Participant::getPoints).reversed());
-
-        // middle index
         int middleIndex = participants.size() / 2;
 
-        // create matches
+        participants.sort(Comparator.comparingInt(Participant::getPoints).reversed());
+
         if (participants.size() % 2 != 0) {
             Match byeMatch = new Match(participants.get(participants.size() - 1), participants.get(participants.size() - 1));
             matches.add(byeMatch);
@@ -35,9 +29,12 @@ public class Swiss implements TournamentMode {
 
     @Override
     public void playNextRound(ArrayList<Participant> participants, ArrayList<Match> parties) {
+        winners.clear();
+        losers.clear();
+        tie.clear();
         for (Match match : parties) {
             if (match.getParticipant1Score() == match.getParticipant2Score()) {
-                updateMatch(match, match.getParticipant1Score(), match.getParticipant2Score() + 0);
+                updateMatch(match, match.getParticipant1Score(), match.getParticipant2Score());
                 tie.add(match.getParticipant1());
                 tie.add(match.getParticipant2());
             } else if (match.getParticipant1Score() > match.getParticipant2Score()) {
@@ -50,43 +47,20 @@ public class Swiss implements TournamentMode {
                 losers.add(match.getParticipant1());
             }
         }
-        // create matches for winners
-        createMatches(winners, parties);
-        //create matches for losers
-        createMatches(losers, parties);
-        //create matches for tie
-        createMatches(tie, parties);
+
+        matchesWinners.clear();
+        createMatches(winners, matchesWinners);
+        matchesLosers.clear();
+        createMatches(losers, matchesLosers);
+        matchesTie.clear();
+        createMatches(tie, matchesTie);
     }
 
-    @Override
-    public Participant getWinner(ArrayList<Participant> participants) {
-        return participants.stream()
-                .max(Comparator.comparingInt(Participant::getPoints))
-                .orElse(null);
-    }
-
-    @Override
-    public String getMatchStatus(ArrayList<Match> matches) {
-        StringBuilder status = new StringBuilder();
-        for (Match match : matches) {
-            status.append(match.toString()).append("\n");
-        }
-        return status.toString();
-    }
-
-    @Override
-    public Match getMatchById(ArrayList<Match> matches, int matchId) {
-        return matches.get(matchId);
-    }
-
-    @Override
-    public void updateMatch(Match match, int participant1Score, int participant2Score) {
-        match.setParticipant1Score(participant1Score);
-        match.setParticipant2Score(participant2Score);
-    }
-
-    private void afterNumberOfRoundSingleElimination(ArrayList<Participant> participants, ArrayList<Match> matches, int numberOfRounds) {
+    private void afterNumberOfNextRoundsSingleElimination(ArrayList<Participant> participants, ArrayList<Match> matches) {
         KO koMode = new KO();
-        koMode.playNextRound(participants, matches);
+
+        while (winners.size() > 1) {
+            koMode.playNextRound(participants, matches);
+        }
     }
 }

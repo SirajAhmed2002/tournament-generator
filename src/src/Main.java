@@ -2,7 +2,6 @@ import Domain.Tournament;
 import Configurations.Games.Game;
 import Persons.Participant;
 import Persons.Player;
-import Configurations.TournamentModes.SingleElimination;
 
 import java.util.ArrayList;
 

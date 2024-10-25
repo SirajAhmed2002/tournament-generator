@@ -5,49 +5,38 @@ import Persons.Participant;
 
 import java.util.ArrayList;
 
-public interface TournamentMode {
+/**
+ * Abstract class for the different tournament modes
+ */
+public abstract class TournamentMode {
 
-    /**
-     * Create matches for the tournament
-     * @param participants
-     * @param matches
-     */
-    void createMatches(ArrayList<Participant> participants, ArrayList<Match> matches);
+    protected ArrayList<Participant> winners = new ArrayList<>();
+    protected ArrayList<Participant> losers = new ArrayList<>();
+    protected ArrayList<Participant> tie = new ArrayList<>();
+    protected ArrayList<Match> matchesWinners = new ArrayList<>();
+    protected ArrayList<Match> matchesLosers = new ArrayList<>();
+    protected ArrayList<Match> matchesTie = new ArrayList<>();
 
     /**
      * Play the next round of the tournament
      * @param participants
      * @param parties
      */
-    void playNextRound(ArrayList<Participant> participants, ArrayList<Match> parties);
+    abstract void playNextRound(ArrayList<Participant> participants, ArrayList<Match> parties);
 
     /**
-     * Update the match results
-     * @param match, participant1Score, participant2Score
-     */
-    void updateMatch(Match match, int participant1Score, int participant2Score);
-
-    /**
-     * Get the winner of the tournament
+     * Create matches for the tournament
      * @param participants
-     * @return
-     */
-    Participant getWinner(ArrayList<Participant> participants);
-
-    /**
-     * Get the status of the match
      * @param matches
-     * @return
      */
-    String getMatchStatus(ArrayList<Match> matches);
-
-    /**
-     * Get the match by id
-     * @param matches
-     * @param matchId
-     * @return
-     */
-    Match getMatchById(ArrayList<Match> matches, int matchId);
+    public void createMatches(ArrayList<Participant> participants, ArrayList<Match> matches) {
+        matches.clear();
+        for (int i = 0; i < participants.size(); i += 2) {
+            if (i + 1 < participants.size()) {
+                matches.add(new Match(participants.get(i), participants.get(i + 1)));
+            }
+        }
+    }
 
     /**
      * Update the match
@@ -55,6 +44,32 @@ public interface TournamentMode {
      * @param participant1Score
      * @param participant2Score
      */
-    void updateMatch(Match match, int participant1Score, int participant2Score);
+    public void updateMatch(Match match, int participant1Score, int participant2Score) {
+        match.setParticipant1Score(participant1Score);
+        match.setParticipant2Score(participant2Score);
+        match.setPlayed(true);
+    }
 
+    /**
+     * Get the match by id
+     * @param matches
+     * @param matchId
+     * @return
+     */
+    public Match getMatchById(ArrayList<Match> matches, int matchId) {
+        if (matchId < 0 || matchId >= matches.size()) {
+            return null;
+        } else {
+            return matches.get(matchId);
+        }
+    }
+
+    /**
+     * Get the winner of the tournament
+     * @param -
+     * @return list of winners
+     */
+    public ArrayList<Participant> getWinners() {
+        return winners;
+    }
 }
