@@ -5,6 +5,7 @@ import Persons.Participant;
 
 import java.util.ArrayList;
 
+//merged
 public class SingleElimination implements TournamentMode {
     @Override
     public void createMatches(ArrayList<Participant> participants, ArrayList<Match> matches) {

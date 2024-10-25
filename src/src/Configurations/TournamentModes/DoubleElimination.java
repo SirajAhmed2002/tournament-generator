@@ -5,9 +5,8 @@ import Persons.Participant;
 
 import java.util.ArrayList;
 
-
+//merged
 public class DoubleElimination implements TournamentMode {
-
     //better add to TournamentMode --> double Code
     @Override
     public void createMatches(ArrayList<Participant> participants, ArrayList<Match> matches) {

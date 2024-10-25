@@ -7,7 +7,7 @@ import java.util.ArrayList;
 
 public class KO implements TournamentMode {
 
-
+//merged
     @Override
     public void createMatches(ArrayList<Participant> participants, ArrayList<Match> matches) {
         matches.clear();

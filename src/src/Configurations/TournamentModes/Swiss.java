@@ -6,6 +6,7 @@ import Persons.Participant;
 import java.util.ArrayList;
 import java.util.Comparator;
 
+//merged
 public class Swiss implements TournamentMode {
 
     private ArrayList<Participant> winners = new ArrayList<>();

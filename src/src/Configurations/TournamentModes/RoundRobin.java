@@ -6,6 +6,7 @@ import Persons.Participant;
 import java.util.ArrayList;
 import java.util.Comparator;
 
+//merged
 public class RoundRobin implements TournamentMode {
 
     private int numberOfRounds = 0;
