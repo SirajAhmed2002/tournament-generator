@@ -23,7 +23,7 @@ public abstract class TournamentMode {
      * @param participants
      * @param parties
      */
-    protected abstract void playNextRound(ArrayList<Participant> participants, ArrayList<Match> parties);
+    public abstract void playNextRound(ArrayList<Participant> participants, ArrayList<Match> parties);
 
     /**
      * Create matches for the tournament

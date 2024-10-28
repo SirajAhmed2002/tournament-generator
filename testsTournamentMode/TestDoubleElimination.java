@@ -3,7 +3,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.zhaw.it.pm3.tournamentgenerator.Domain.Match;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
-import main.java.com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.DoubleElimination;
+import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.DoubleElimination;
 import main.java.com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

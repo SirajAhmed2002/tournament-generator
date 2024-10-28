@@ -1,6 +1,6 @@
 import com.zhaw.it.pm3.tournamentgenerator.Domain.Match;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
-import main.java.com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.KO;
+import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.KO;
 import main.java.com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -60,5 +60,4 @@ public class TestKO {
         assertEquals(participants.get(0), matchesWinners.get(0).getParticipant1());
         assertEquals(participants.get(3), matchesWinners.get(0).getParticipant2());
     }
-
 }

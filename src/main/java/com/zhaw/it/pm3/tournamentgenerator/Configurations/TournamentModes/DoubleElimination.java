@@ -1,21 +1,23 @@
-package main.java.com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes;
+package com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes;
 
 import com.zhaw.it.pm3.tournamentgenerator.Domain.Match;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
 import java.util.ArrayList;
 
-public class DoubleElimination extends com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.TournamentMode {
+public class DoubleElimination extends TournamentMode {
 
     @Override
     public void playNextRound(ArrayList<Participant> participants, ArrayList<Match> parties) {
         winners.clear();
         losers.clear();
         for (Match match : parties) {
-            if (!match.isPlayed()) {
-                match.playMatch();
+            if (match.getParticipant1Score() > match.getParticipant2Score()) {
+                winners.add(match.getParticipant1());
+                losers.add(match.getParticipant2());
+            } else {
+                winners.add(match.getParticipant2());
+                losers.add(match.getParticipant1());
             }
-            winners.add(match.getWinner());
-            losers.add(match.getLoser());
         }
         createMatches(winners, matchesWinners);
         createMatches(losers, matchesLosers);

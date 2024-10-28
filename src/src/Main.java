@@ -1,3 +1,4 @@
+/*
 import Domain.Tournament;
 import Configurations.Games.Game;
 import Persons.Participant;
@@ -40,3 +41,5 @@ public class Main {
         System.out.println(tournament.getTournamentTree().toString());
     }
 }
+*/
+ 
