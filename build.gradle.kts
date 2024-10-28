@@ -30,7 +30,6 @@ dependencies {
     implementation("org.openjfx:javafx-controls:$javafxVersion")
     implementation("org.openjfx:javafx-graphics:$javafxVersion")
     implementation("org.openjfx:javafx-fxml:$javafxVersion")
-    testImplementation("junit:junit:4.13.1")
 }
 
 javafx {

@@ -1,27 +1,23 @@
 package com.zhaw.it.pm3.tournamentgenerator.Domain;
 
-import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.TournamentMode;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
 
 import java.util.ArrayList;
 
 public class TournamentTree {
     private ArrayList<Participant> participants;
-    private ArrayList<Match> matches;
-    private final TournamentMode tournamentMode;
+    private ArrayList<ArrayList<Match>> matches;
 
-    public TournamentTree(ArrayList<Participant> participants, TournamentMode tournamentMode) {
+    public TournamentTree(ArrayList<Participant> participants, ArrayList<ArrayList<Match>> matches) {
         this.participants = participants;
-        this.matches = new ArrayList<>();
-        this.tournamentMode = tournamentMode;
-        tournamentMode.createMatches(participants, matches);
+        this.matches = matches;
     }
 
     public ArrayList<Participant> getParticipants() {
         return participants;
     }
 
-    public ArrayList<Match> getMatches() {
+    public ArrayList<ArrayList<Match>> getMatches() {
         return matches;
     }
 
@@ -29,25 +25,84 @@ public class TournamentTree {
         this.participants = participants;
     }
 
-    public void setMatches(ArrayList<Match> matches) {
+    public void setMatches(ArrayList<ArrayList<Match>> matches) {
         this.matches = matches;
     }
 
-    public void play() {
-        for (Match match : matches) {
-            match.playMatch();
-        }
+    public ArrayList<Match> getMatchesForRound(int round) {
+        return matches.get(round);
     }
 
-    public void playNextRound() {
-        tournamentMode.playNextRound(participants, matches);
+    public ArrayList<Participant> getWinnersForRound(int round) {
+        ArrayList<Participant> winners = new ArrayList<>();
+        for (Match match : matches.get(round)) {
+            if (match.getWinner() != null) {
+                winners.add(match.getWinner());
+            }
+        }
+        return winners;
+    }
+
+    public ArrayList<Participant> getLosersForRound(int round) {
+        ArrayList<Participant> losers = new ArrayList<>();
+        for (Match match : matches.get(round)) {
+            if (match.getLoser() != null) {
+                losers.add(match.getLoser());
+            }
+        }
+        return losers;
+    }
+
+    public boolean isRoundFinished(int round) {
+        for (Match match : matches.get(round)) {
+            if (!match.isPlayed()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public int getNumberOfRounds() {
+        return matches.size();
+    }
+
+    public int getNumberOfMatchesForRound(int round) {
+        return matches.get(round).size();
+    }
+
+    public ArrayList<Participant> getParticipantsForRound(int round) {
+        ArrayList<Participant> participants = new ArrayList<>();
+        for (Match match : matches.get(round)) {
+            participants.add(match.getParticipant1());
+            participants.add(match.getParticipant2());
+        }
+        return participants;
+    }
+
+    public ArrayList<Match> getMatchesForParticipant(Participant participant) {
+        ArrayList<Match> participantMatches = new ArrayList<>();
+        for (ArrayList<Match> round : matches) {
+            for (Match match : round) {
+                if (match.getParticipant1().equals(participant) || match.getParticipant2().equals(participant)) {
+                    participantMatches.add(match);
+                }
+            }
+        }
+        return participantMatches;
+    }
+
+    public ArrayList<Match> getDrawsForRound(int round) {
+        ArrayList<Match> draws = new ArrayList<>();
+        for (Match match : matches.get(round)) {
+            if (match.isDraw()) {
+                draws.add(match);
+            }
+        }
+        return draws;
     }
 
     @Override
     public String toString() {
-        return "TournamentTree{" +
-                "participants=" + participants +
-                ", matches=" + matches +
-                '}';
+        return "TournamentTree{" + ", matches=" + matches + '}';
     }
 }
