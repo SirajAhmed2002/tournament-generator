@@ -2,6 +2,7 @@ package com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes;
 
 
 import com.zhaw.it.pm3.tournamentgenerator.Domain.Match;
+import com.zhaw.it.pm3.tournamentgenerator.Domain.TournamentTree;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
 
 import java.util.ArrayList;
@@ -20,16 +21,19 @@ public abstract class TournamentMode {
 
     /**
      * Play the next round of the tournament
-     * @param participants
-     * @param parties
+     *
+     *
+     *
      */
-    public abstract void playNextRound(ArrayList<Participant> participants, ArrayList<Match> parties);
+    public  void playNextRound(TournamentTree tournamentTree, int round) {
+    }
 
     /**
      * Create matches for the tournament
      * @param participants
      * @param matches
      */
+
     public void createMatches(ArrayList<Participant> participants, ArrayList<Match> matches) {
         matches.clear();
         for (int i = 0; i < participants.size(); i += 2) {
@@ -45,6 +49,7 @@ public abstract class TournamentMode {
      * @param participant1Score
      * @param participant2Score
      */
+
     public void updateMatch(Match match, int participant1Score, int participant2Score) {
         match.setParticipant1Score(participant1Score);
         match.setParticipant2Score(participant2Score);
@@ -82,4 +87,5 @@ public abstract class TournamentMode {
     public ArrayList<Match> getMatchesWinners() {
         return matchesWinners;
     }
+
 }
