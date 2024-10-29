@@ -1,24 +1,24 @@
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.zhaw.it.pm3.tournamentgenerator.Domain.Match;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
-import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.KO;
-import main.java.com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
+import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.DoubleElimination;
+import com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+public class TestDoubleElimination {
 
-public class TestKO {
-
-    private KO koMode;
+    private DoubleElimination doubleEliminationMode;
     private ArrayList<Participant> participants;
     private ArrayList<Match> matches;
 
     @BeforeEach
     public void setUp() {
-        koMode = new KO();
+        doubleEliminationMode = new DoubleElimination();
         participants = new ArrayList<>();
         matches = new ArrayList<>();
 
@@ -29,12 +29,12 @@ public class TestKO {
         participants.add(new Player("Participant 4"));
 
         // Create initial matches
-        koMode.createMatches(participants, matches);
+        doubleEliminationMode.createMatches(participants, matches);
     }
 
     @Test
     public void testCreateMatches() {
-        assert(matches.size() == 2);
+        assertEquals(2, matches.size());
     }
 
     @Test
@@ -46,16 +46,16 @@ public class TestKO {
         matches.get(1).setParticipant2Score(4);
 
         // Play the next round
-        koMode.playNextRound(participants, matches);
+        doubleEliminationMode.playNextRound(participants, matches);
 
         // Verify winners
-        ArrayList<Participant> winners = koMode.getWinners();
+        ArrayList<Participant> winners = doubleEliminationMode.getWinners();
         assertEquals(2, winners.size());
         assertTrue(winners.contains(participants.get(0)));
         assertTrue(winners.contains(participants.get(3)));
 
         // Verify new matches
-        ArrayList<Match> matchesWinners = koMode.getMatchesWinners();
+        ArrayList<Match> matchesWinners = doubleEliminationMode.getMatchesWinners();
         assertEquals(1, matchesWinners.size());
         assertEquals(participants.get(0), matchesWinners.get(0).getParticipant1());
         assertEquals(participants.get(3), matchesWinners.get(0).getParticipant2());

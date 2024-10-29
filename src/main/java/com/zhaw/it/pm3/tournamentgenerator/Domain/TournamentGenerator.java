@@ -6,7 +6,7 @@ import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.Tourna
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
 
 import java.util.ArrayList;
-
+/*
 public class TournamentGenerator {
     private TournamentMode tournamentMode;
     private ArrayList<Participant> participants;
@@ -64,4 +64,4 @@ public class TournamentGenerator {
     }
 
 
-}
+}*/

@@ -7,8 +7,8 @@ import com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
 
 import java.util.ArrayList;
 
-public class SingleElimination implements TournamentMode {
-    @Override
+public class SingleElimination extends TournamentMode {
+
     public ArrayList<ArrayList<Match>> createMatches(ArrayList<Participant> participants) {
         ArrayList<ArrayList<Match>> matches = new ArrayList<>();
         int power2 = 2;
@@ -48,7 +48,6 @@ public class SingleElimination implements TournamentMode {
         return matches;
     }
 
-    @Override
     public void updateMatchesForRound(TournamentTree tournamentTree, int round) {
         ArrayList<Participant> winners = tournamentTree.getWinnersForRound(round - 1);
         ArrayList<Match> matches = tournamentTree.getMatchesForRound(round);

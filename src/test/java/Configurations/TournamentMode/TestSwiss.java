@@ -1,7 +1,7 @@
 import com.zhaw.it.pm3.tournamentgenerator.Domain.Match;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
-import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.RoundRobin;
-import main.java.com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
+import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.Swiss;
+import com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -10,15 +10,15 @@ import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class TestRoundRobin {
+public class TestSwiss {
 
-    private RoundRobin roundRobinMode;
+    private Swiss swissMode;
     private ArrayList<Participant> participants;
     private ArrayList<Match> matches;
 
     @BeforeEach
     public void setUp() {
-        roundRobinMode = new RoundRobin();
+        swissMode = new Swiss();
         participants = new ArrayList<>();
         matches = new ArrayList<>();
 
@@ -29,7 +29,7 @@ public class TestRoundRobin {
         participants.add(new Player("Participant 4"));
 
         // Create initial matches
-        roundRobinMode.createMatches(participants, matches);
+        swissMode.createMatches(participants, matches);
     }
 
     @Test
@@ -46,16 +46,16 @@ public class TestRoundRobin {
         matches.get(1).setParticipant2Score(4);
 
         // Play the next round
-        roundRobinMode.playNextRound(participants, matches);
+        swissMode.playNextRound(participants, matches);
 
         // Verify winners
-        ArrayList<Participant> winners = roundRobinMode.getWinners();
+        ArrayList<Participant> winners = swissMode.getWinners();
         assertEquals(2, winners.size());
         assertTrue(winners.contains(participants.get(0)));
         assertTrue(winners.contains(participants.get(3)));
 
         // Verify new matches
-        ArrayList<Match> matchesWinners = roundRobinMode.getMatchesWinners();
+        ArrayList<Match> matchesWinners = swissMode.getMatchesWinners();
         assertEquals(1, matchesWinners.size());
         assertEquals(participants.get(0), matchesWinners.get(0).getParticipant1());
         assertEquals(participants.get(3), matchesWinners.get(0).getParticipant2());

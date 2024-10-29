@@ -1,7 +1,7 @@
+import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.KO;
 import com.zhaw.it.pm3.tournamentgenerator.Domain.Match;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
-import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.Swiss;
-import main.java.com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
+import com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -10,15 +10,15 @@ import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class TestSwiss {
+public class TestKO {
 
-    private Swiss swissMode;
+    private KO koMode;
     private ArrayList<Participant> participants;
     private ArrayList<Match> matches;
 
     @BeforeEach
     public void setUp() {
-        swissMode = new Swiss();
+        koMode = new KO();
         participants = new ArrayList<>();
         matches = new ArrayList<>();
 
@@ -29,12 +29,12 @@ public class TestSwiss {
         participants.add(new Player("Participant 4"));
 
         // Create initial matches
-        swissMode.createMatches(participants, matches);
+        koMode.createMatches(participants, matches);
     }
 
     @Test
     public void testCreateMatches() {
-        assertEquals(2, matches.size());
+        assert(matches.size() == 2);
     }
 
     @Test
@@ -46,16 +46,16 @@ public class TestSwiss {
         matches.get(1).setParticipant2Score(4);
 
         // Play the next round
-        swissMode.playNextRound(participants, matches);
+        koMode.playNextRound(participants, matches);
 
         // Verify winners
-        ArrayList<Participant> winners = swissMode.getWinners();
+        ArrayList<Participant> winners = koMode.getWinners();
         assertEquals(2, winners.size());
         assertTrue(winners.contains(participants.get(0)));
         assertTrue(winners.contains(participants.get(3)));
 
         // Verify new matches
-        ArrayList<Match> matchesWinners = swissMode.getMatchesWinners();
+        ArrayList<Match> matchesWinners = koMode.getMatchesWinners();
         assertEquals(1, matchesWinners.size());
         assertEquals(participants.get(0), matchesWinners.get(0).getParticipant1());
         assertEquals(participants.get(3), matchesWinners.get(0).getParticipant2());

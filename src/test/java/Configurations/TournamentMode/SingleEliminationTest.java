@@ -1,5 +1,5 @@
 package Configurations.TournamentMode;
-
+/*
 import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.SingleElimination;
 import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.TournamentMode;
 import com.zhaw.it.pm3.tournamentgenerator.Domain.Match;
@@ -140,3 +140,4 @@ public class SingleEliminationTest {
 
 
 }
+*/

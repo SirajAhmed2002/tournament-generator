@@ -10,7 +10,7 @@ import com.zhaw.it.pm3.tournamentgenerator.Services.MessageCaster;
 import com.zhaw.it.pm3.tournamentgenerator.UI.Leaderboard;
 
 import java.util.ArrayList;
-
+/*
 public class Tournament {
 
     private final String                    tournamentName;
@@ -83,4 +83,4 @@ public class Tournament {
     public ArrayList<Participant> getParticipants() {
         return participants;
     }
-}
+}*/

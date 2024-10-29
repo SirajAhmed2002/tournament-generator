@@ -1,24 +1,24 @@
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import com.zhaw.it.pm3.tournamentgenerator.Domain.Match;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
-import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.DoubleElimination;
-import main.java.com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
+import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.RoundRobin;
+import com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
-public class TestDoubleElimination {
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-    private DoubleElimination doubleEliminationMode;
+public class TestRoundRobin {
+
+    private RoundRobin roundRobinMode;
     private ArrayList<Participant> participants;
     private ArrayList<Match> matches;
 
     @BeforeEach
     public void setUp() {
-        doubleEliminationMode = new DoubleElimination();
+        roundRobinMode = new RoundRobin();
         participants = new ArrayList<>();
         matches = new ArrayList<>();
 
@@ -29,7 +29,7 @@ public class TestDoubleElimination {
         participants.add(new Player("Participant 4"));
 
         // Create initial matches
-        doubleEliminationMode.createMatches(participants, matches);
+        roundRobinMode.createMatches(participants, matches);
     }
 
     @Test
@@ -46,16 +46,16 @@ public class TestDoubleElimination {
         matches.get(1).setParticipant2Score(4);
 
         // Play the next round
-        doubleEliminationMode.playNextRound(participants, matches);
+        roundRobinMode.playNextRound(participants, matches);
 
         // Verify winners
-        ArrayList<Participant> winners = doubleEliminationMode.getWinners();
+        ArrayList<Participant> winners = roundRobinMode.getWinners();
         assertEquals(2, winners.size());
         assertTrue(winners.contains(participants.get(0)));
         assertTrue(winners.contains(participants.get(3)));
 
         // Verify new matches
-        ArrayList<Match> matchesWinners = doubleEliminationMode.getMatchesWinners();
+        ArrayList<Match> matchesWinners = roundRobinMode.getMatchesWinners();
         assertEquals(1, matchesWinners.size());
         assertEquals(participants.get(0), matchesWinners.get(0).getParticipant1());
         assertEquals(participants.get(3), matchesWinners.get(0).getParticipant2());
