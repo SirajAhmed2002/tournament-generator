@@ -4,6 +4,7 @@ public class Player implements Participant {
 
     private int points;
     private String name;
+    private String id;
 
     public Player(String name) {
         this.name = name;
@@ -18,6 +19,10 @@ public class Player implements Participant {
 
     public int getPoints() {
         return points;
+    }
+
+    public String getId() {
+        return id;
     }
 
     public void setPoints(int points) {
