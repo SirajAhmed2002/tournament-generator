@@ -9,8 +9,5 @@ public class Referee extends Person {
         super(name);
     }
 
-    public void observeMatch(Match match) {
-        match.setReferee(this);
-    }
 
 }

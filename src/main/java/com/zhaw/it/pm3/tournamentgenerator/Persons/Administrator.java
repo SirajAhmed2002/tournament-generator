@@ -44,7 +44,7 @@ public class Administrator extends Person{
     }
 
     public Player getRegisteredPlayer(Team team, Player player){
-        for (Player teamPlayer : team.getPlayers()){
+        for (Player teamPlayer : team.getTeamMember()){
             if (teamPlayer.getName().equals(player.getName()) && teamPlayer.getId().equals(player.getId())){
                 return player;
             }
