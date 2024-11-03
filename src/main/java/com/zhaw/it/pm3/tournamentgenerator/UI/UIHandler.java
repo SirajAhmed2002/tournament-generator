@@ -26,7 +26,7 @@ public class UIHandler extends Application {
 
     private void mainWindow(Stage stage) {
         try{
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("startPage.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("menuUI.fxml"));
             Pane rootNode = loader.load();
 
             StartPageController startController = loader.getController();
@@ -39,42 +39,4 @@ public class UIHandler extends Application {
             throw new RuntimeException(e);
         }
     }
-
-    /*public void displayError(String message) {
-        Platform.runLater(() -> {
-            System.err.println("Error: " + message);
-        });
-    }
-
-    public void displayMessage(String message) {
-        Platform.runLater(() -> {
-            System.out.println(message);
-        });
-    }
-
-    public String chooseSaveGame(List<String> listSavedGames) {
-        return "";
-    }
-
-    public Difficulty chooseDifficulty() {
-        return chooseDifficultyPageController.getChosenDifficulty();
-    }
-
-    public void setGame(Game game) {
-
-    }
-
-
-    public Board updateBoard(Cell cell) {
-        return null;
-    }
-
-
-    public void setHintBoard(Board hintBoard) {
-
-    }
-
-    public Mode chooseMode() {
-        return null;
-    }*/
 }
