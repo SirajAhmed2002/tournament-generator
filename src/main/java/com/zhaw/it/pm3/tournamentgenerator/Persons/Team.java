@@ -20,7 +20,7 @@ public class Team implements Participant {
         return name;
     }
 
-    public ArrayList<Player> getPlayers() {
+    public ArrayList<Player> getTeamMember() {
         return players;
     }
 

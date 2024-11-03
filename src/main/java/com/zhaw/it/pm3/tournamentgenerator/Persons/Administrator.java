@@ -24,6 +24,10 @@ public class Administrator extends Person{
         return super.toString();
     }
 
+    public String getId(){
+        return id;
+    }
+
     public UserRights getUserRights(){
         return userRights;
     }
@@ -55,5 +59,9 @@ public class Administrator extends Person{
     public void moveParticipant(Player player, Team team1, Team team2){
         team1.removePlayer(player);
         team2.addPlayer(player);
+    }
+
+    public void changePlayerName(Player player, String newName){
+        player.setName(newName);
     }
 }
