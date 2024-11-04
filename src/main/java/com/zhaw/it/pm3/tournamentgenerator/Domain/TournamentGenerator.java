@@ -19,10 +19,6 @@ public class TournamentGenerator {
         this.participants = participants;
     }
 
-//    public Tournament createTournament() {
-//        TournamentTree tournamentTree = new TournamentTree(participants, tournamentMode.createMatches(participants));
-//        return new Tournament(name, game, participants);
-//    }
     // creates the whole tournament tree for a single elimination tournament with byes if necessary
     public TournamentTree createTournamentSingleElimination() {
         TournamentTree tournamentTree = new TournamentTree();

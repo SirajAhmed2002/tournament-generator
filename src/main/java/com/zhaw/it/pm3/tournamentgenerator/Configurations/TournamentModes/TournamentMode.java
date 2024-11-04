@@ -29,21 +29,6 @@ public abstract class TournamentMode {
     }
 
     /**
-     * Create matches for the tournament
-     * @param participants
-     * @param matches
-     */
-
-    public void createMatches(ArrayList<Participant> participants, ArrayList<Match> matches) {
-        matches.clear();
-        for (int i = 0; i < participants.size(); i += 2) {
-            if (i + 1 < participants.size()) {
-                matches.add(new Match(participants.get(i), participants.get(i + 1)));
-            }
-        }
-    }
-
-    /**
      * Update the match
      * @param match
      * @param participant1Score

@@ -10,13 +10,6 @@ public class SingleElimination extends TournamentMode {
 
 
     @Override
-    public void createMatches(ArrayList<Participant> participants, ArrayList<Match> matches) {
-        for (int i = 0; i < participants.size(); i += 2) {
-            Match match = new Match(participants.get(i), participants.get(i + 1));
-            matches.add(match);
-        }
-    }
-    @Override
     public void playNextRound(TournamentTree tournamentTree, int round) {
         ArrayList<Participant> winners = tournamentTree.getWinnersForRound(round - 1);
         ArrayList<Match> matches = tournamentTree.getMatchesForRound(round);

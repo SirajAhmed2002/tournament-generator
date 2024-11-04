@@ -9,22 +9,6 @@ import java.util.Comparator;
 public class Swiss extends TournamentMode {
 
 
-    @Override
-    public void createMatches(ArrayList<Participant> participants, ArrayList<Match> matches) {
-        int middleIndex = participants.size() / 2;
-
-        participants.sort(Comparator.comparingInt(Participant::getPoints).reversed());
-
-        if (participants.size() % 2 != 0) {
-            Match byeMatch = new Match(participants.get(participants.size() - 1), participants.get(participants.size() - 1));
-            matches.add(byeMatch);
-        }
-
-        for (int i = 0; i < middleIndex; i++) {
-            Match match = new Match(participants.get(i), participants.get(i + middleIndex));
-            matches.add(match);
-        }
-    }
 
 //    @Override
 //    public void playNextRound(ArrayList<Participant> participants, ArrayList<Match> parties) {
