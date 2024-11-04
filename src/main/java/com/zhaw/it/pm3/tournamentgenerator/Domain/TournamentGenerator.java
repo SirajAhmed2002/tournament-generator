@@ -20,7 +20,7 @@ public class TournamentGenerator {
 
     public Tournament createTournament() {
         TournamentTree tournamentTree = new TournamentTree(participants, tournamentMode.createMatches(participants));
-        return new Tournament(name, game, tournamentMode, tournamentTree, participants);
+        return new Tournament();
     }
 
     public void setName(String name) {

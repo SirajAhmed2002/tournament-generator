@@ -13,7 +13,7 @@ public class RegisterPlayersUIController {
 
     public void handleConfirm(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("settingsUI.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("createNewTournamentUI.fxml"));
             Parent settingsUIParent = loader.load();
             Scene settingsUIScene = new Scene(settingsUIParent);
 

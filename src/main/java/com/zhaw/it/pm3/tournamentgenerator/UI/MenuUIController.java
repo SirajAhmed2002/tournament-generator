@@ -11,9 +11,9 @@ import java.io.IOException;
 
 public class MenuUIController {
 
-    public void startTournament(ActionEvent event) {
+    public void switchToTournamentConfig(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("settingsUI.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/createNewTournamentUI.fxml"));
             Parent settingsUIParent = loader.load();
             Scene settingsUIScene = new Scene(settingsUIParent);
 
