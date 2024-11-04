@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #556B2F;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.zhaw.it.pm3.tournamentgenerator.UI.MenuUIController">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #556B2F;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.zhaw.it.pm3.tournamentgenerator.controller.MainMenuUIController">
 
     <!-- Top right corner buttons -->
     <HBox alignment="TOP_RIGHT" spacing="5.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
@@ -14,7 +14,7 @@
 
     <!-- Centered main buttons -->
     <VBox alignment="CENTER" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-        <Button fx:id="startTournamentButton" onAction="#switchToTournamentConfig" text="Start New Tournament" styleClass="button" />
+        <Button fx:id="startTournamentButton" onAction="#openTournamentConfig" text="Start New Tournament" styleClass="button" />
     </VBox>
 
 </AnchorPane>

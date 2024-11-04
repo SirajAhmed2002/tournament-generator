@@ -22,4 +22,8 @@ public class RoundRobin implements TournamentMode {
     public void playNextRound(ArrayList<Participant> participants, ArrayList<Match> parties) {
 
     }
+
+    @Override public String toString(){
+        return "Round Robin";
+    }
 }

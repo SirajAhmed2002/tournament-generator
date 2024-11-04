@@ -23,4 +23,8 @@ public class DoubleElimination implements TournamentMode {
     public void playNextRound(ArrayList<Participant> participants, ArrayList<Match> parties) {
 
     }
+
+    @Override public String toString(){
+        return "DoubleElimination";
+    }
 }

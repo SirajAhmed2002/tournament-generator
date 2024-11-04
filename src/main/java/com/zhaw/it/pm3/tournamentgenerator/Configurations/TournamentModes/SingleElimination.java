@@ -62,4 +62,8 @@ public class SingleElimination implements TournamentMode {
     @Override
     public void playNextRound(ArrayList<Participant> participants, ArrayList<Match> matches) {
     }
+
+    @Override public String toString(){
+        return "Single Elimination";
+    }
 }

@@ -1,4 +1,4 @@
-package com.zhaw.it.pm3.tournamentgenerator.UI;
+package com.zhaw.it.pm3.tournamentgenerator.controller;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
