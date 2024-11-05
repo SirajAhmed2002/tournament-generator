@@ -1,6 +1,5 @@
 package com.zhaw.it.pm3.tournamentgenerator.UI;
 
-import com.zhaw.it.pm3.tournamentgenerator.controller.StartPageController;
 import javafx.application.Application;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -29,7 +28,7 @@ public class UIHandler extends Application {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("menuUI.fxml"));
             Pane rootNode = loader.load();
 
-            StartPageController startController = loader.getController();
+            //StartPageController startController = loader.getController();
 
             Scene scene = new Scene(rootNode);
             stage.setScene(scene);

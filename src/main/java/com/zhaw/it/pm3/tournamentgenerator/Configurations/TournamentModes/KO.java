@@ -4,7 +4,7 @@ import com.zhaw.it.pm3.tournamentgenerator.Domain.Match;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
 import java.util.ArrayList;
 
-public class KO implements TournamentMode {
+public class KO extends TournamentMode {
 
     @Override public String toString(){
         return "KO";
