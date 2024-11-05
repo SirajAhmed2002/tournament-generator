@@ -1,27 +1,14 @@
 package com.zhaw.it.pm3.tournamentgenerator.Persons;
 
-public class Player implements Participant{
+public class Player extends Person{
 
     private int points;
     private int age;
-    private String name;
-    private String id;
     private final UserRights userRights = UserRights.READ;
 
-    public Player(String name, String id){
-        this.name = name;
-        this.id = id;
+    public Player(String name){
+        super(name);
         this.points = 0;
-    }
-
-
-    @Override
-    public String getName(){
-        return name;
-    }
-
-    public void setName(String name){
-        this.name = name;
     }
 
     public UserRights getUserRights(){
@@ -38,10 +25,6 @@ public class Player implements Participant{
 
     public int getAge(){
         return age;
-    }
-
-    public String getId(){
-        return id;
     }
 
     public void setPoints(int points){

@@ -7,11 +7,8 @@ public class Administrator extends Person{
 
     private final UserRights userRights = UserRights.ADMIN;
 
-    private String id;
-
-    public Administrator(String name, String id) {
+    public Administrator(String name) {
         super(name);
-        this.id = id;
     }
 
     @Override
@@ -29,10 +26,6 @@ public class Administrator extends Person{
         return super.toString();
     }
 
-    public String getId(){
-        return id;
-    }
-
     @Override
     public UserRights getUserRights(){
         return userRights;
@@ -44,8 +37,8 @@ public class Administrator extends Person{
     }
 
     public void changeMatchResult(int loserPoints, int winnerPoints, Match match){
-        match.setParticipant1Score(loserPoints);
-        match.setParticipant2Score(winnerPoints);
+        match.setTeam1Score(loserPoints);
+        match.setTeam2Score(winnerPoints);
         match.setPlayed(true);
     }
 

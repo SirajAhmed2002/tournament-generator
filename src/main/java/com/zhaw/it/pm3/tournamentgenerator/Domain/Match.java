@@ -1,68 +1,67 @@
 package com.zhaw.it.pm3.tournamentgenerator.Domain;
 
 
-import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
-import com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
+import com.zhaw.it.pm3.tournamentgenerator.Persons.Team;
 
 public class Match {
 
-    private Participant participant1;
-    private Participant participant2;
-    private int participant1Score;
-    private int participant2Score;
+    private Team team1;
+    private Team team2;
+    private int team1Score;
+    private int team2Score;
     private boolean isPlayed;
 
-    public Match(Participant participant1, Participant participant2) {
-        this.participant1 = participant1;
-        this.participant2 = participant2;
-        this.participant1Score = 0;
-        this.participant2Score = 0;
+    public Match(Team participant1, Team participant2) {
+        this.team1 = participant1;
+        this.team2 = participant2;
+        this.team1Score = 0;
+        this.team2Score = 0;
         this.isPlayed = false;
     }
 
     public Match() {
-        this.participant1 = new Player(null, null); // Muss noch geändert werden
-        this.participant2 = new Player(null, null); // Muss noch geändert werden
-        this.participant1Score = 0;
-        this.participant2Score = 0;
+        this.team1 = new Team(null); // Muss noch geändert werden
+        this.team2 = new Team(null); // Muss noch geändert werden
+        this.team1Score = 0;
+        this.team2Score = 0;
         this.isPlayed = false;
     }
 
-    public Participant getParticipant1() {
-        return participant1;
+    public Team getTeam1() {
+        return team1;
     }
 
-    public Participant getParticipant2() {
-        return participant2;
+    public Team getTeam2() {
+        return team2;
     }
 
-    public void setParticipant1(Participant participant1) {
-        this.participant1 = participant1;
+    public void setTeam1(Team team1) {
+        this.team1 = team1;
     }
 
-    public void setParticipant2(Participant participant2) {
-        this.participant2 = participant2;
+    public void setTeam2(Team team2) {
+        this.team2 = team2;
     }
 
-    public int getParticipant1Score() {
-        return participant1Score;
+    public int getTeam1Score() {
+        return team1Score;
     }
 
-    public int getParticipant2Score() {
-        return participant2Score;
+    public int getTeam2Score() {
+        return team2Score;
     }
 
     public boolean isPlayed() {
         return isPlayed;
     }
 
-    public void setParticipant1Score(int participant1Score) {
-        this.participant1Score = participant1Score;
+    public void setTeam1Score(int team1Score) {
+        this.team1Score = team1Score;
     }
 
 
-    public void setParticipant2Score(int participant2Score) {
-        this.participant2Score = participant2Score;
+    public void setTeam2Score(int team2Score) {
+        this.team2Score = team2Score;
     }
 
     public void setPlayed(boolean isPlayed) {
@@ -70,29 +69,29 @@ public class Match {
     }
 
     public void playMatch(int participant1Score, int participant2Score) {
-        this.participant1Score = participant1Score;
-        this.participant2Score = participant2Score;
+        this.team1Score = participant1Score;
+        this.team2Score = participant2Score;
         this.isPlayed = true;
     }
 
-    public Participant getWinner() {
+    public Team getWinner() {
         if (isPlayed) {
-            if (participant1Score > participant2Score) {
-                return participant1;
+            if (team1Score > team2Score) {
+                return team1;
             } else {
-                return participant2;
+                return team2;
             }
         } else {
             return null;
         }
     }
 
-    public Participant getLoser() {
+    public Team getLoser() {
         if (isPlayed) {
-            if (participant1Score < participant2Score) {
-                return participant1;
+            if (team1Score < team2Score) {
+                return team1;
             } else {
-                return participant2;
+                return team2;
             }
         } else {
             return null;
@@ -101,14 +100,14 @@ public class Match {
 
     public boolean isDraw() {
         if (isPlayed) {
-            return participant1Score == participant2Score;
+            return team1Score == team2Score;
         } else {
             return false;
         }
     }
 
     public String toString() {
-        return participant1.getName() + " " + participant1Score + " - " + participant2Score + " " + participant2.getName();
+        return team1.getName() + " " + team1Score + " - " + team2Score + " " + team2.getName();
     }
 
 }

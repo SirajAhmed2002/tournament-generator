@@ -2,7 +2,7 @@ package com.zhaw.it.pm3.tournamentgenerator.Configurations;
 
 import com.zhaw.it.pm3.tournamentgenerator.Configurations.Games.Game;
 import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.TournamentMode;
-import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
+import com.zhaw.it.pm3.tournamentgenerator.Persons.Team;
 
 import java.util.ArrayList;
 
@@ -11,7 +11,7 @@ public class Config {
     private String tournamentName;
     private String creatorId;
     private TournamentMode tournamentMode;
-    private ArrayList<Participant> participants;
+    private ArrayList<Team> teams;
     private Game game;
 
     public Config() {
@@ -31,8 +31,8 @@ public class Config {
         return tournamentMode;
     }
 
-    public ArrayList<Participant> getParticipants() {
-        return participants;
+    public ArrayList<Team> getTeams() {
+        return teams;
     }
 
     public Game getGame() {
@@ -52,8 +52,8 @@ public class Config {
         this.tournamentMode = tournamentMode;
     }
 
-    public void setParticipants(ArrayList<Participant> participants) {
-        this.participants = participants;
+    public void setTeams(ArrayList<Team> teams) {
+        this.teams = teams;
     }
 
     public void setGame(Game game) {

@@ -2,7 +2,7 @@ package com.zhaw.it.pm3.tournamentgenerator.Domain;
 
 import com.zhaw.it.pm3.tournamentgenerator.Configurations.Config;
 import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.TournamentMode;
-import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
+import com.zhaw.it.pm3.tournamentgenerator.Persons.Team;
 import com.zhaw.it.pm3.tournamentgenerator.Services.Database;
 import com.zhaw.it.pm3.tournamentgenerator.Services.MessageCaster;
 import com.zhaw.it.pm3.tournamentgenerator.UI.Leaderboard;
@@ -28,7 +28,7 @@ public class Tournament {
         //todo Launch config UI controller to get user defined parameters
         //db.fetchUserPreferences(creatorID) for possible presets in config UI
         //Config userConfig = configController.get();
-        tournamentGenerator = new TournamentGenerator(config.getTournamentMode(), config.getParticipants()); //, config);
+        tournamentGenerator = new TournamentGenerator(config.getTournamentMode(), config.getTeams()); //, config);
         this.tournamentTree = tournamentGenerator.createTournamentSingleElimination();
         // todo: tournamentTree = tournamentGenerator.createTournamentTree();
 
@@ -65,7 +65,7 @@ public class Tournament {
         return tournamentTree;
     }
 
-    public ArrayList<Participant> getParticipants() {
-        return config.getParticipants();
+    public ArrayList<Team> getParticipants() {
+        return config.getTeams();
     }
 }

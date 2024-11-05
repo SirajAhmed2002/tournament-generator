@@ -2,7 +2,7 @@ package com.zhaw.it.pm3.tournamentgenerator.Persons;
 
 import java.util.ArrayList;
 
-public class Team implements Participant {
+public class Team {
 
     private String name;
 
