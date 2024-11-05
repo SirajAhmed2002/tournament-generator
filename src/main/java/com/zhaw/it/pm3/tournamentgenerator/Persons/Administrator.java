@@ -20,10 +20,20 @@ public class Administrator extends Person{
     }
 
     @Override
+    public void setName(String name){
+        super.setName(name);
+    }
+
+    @Override
     public String toString(){
         return super.toString();
     }
 
+    public String getId(){
+        return id;
+    }
+
+    @Override
     public UserRights getUserRights(){
         return userRights;
     }
@@ -40,7 +50,7 @@ public class Administrator extends Person{
     }
 
     public Player getRegisteredPlayer(Team team, Player player){
-        for (Player teamPlayer : team.getPlayers()){
+        for (Player teamPlayer : team.getTeamMember()){
             if (teamPlayer.getName().equals(player.getName()) && teamPlayer.getId().equals(player.getId())){
                 return player;
             }
@@ -55,5 +65,9 @@ public class Administrator extends Person{
     public void moveParticipant(Player player, Team team1, Team team2){
         team1.removePlayer(player);
         team2.addPlayer(player);
+    }
+
+    public void changePlayerName(Player player, String newName){
+        player.setName(newName);
     }
 }

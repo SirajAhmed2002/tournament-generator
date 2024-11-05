@@ -9,11 +9,10 @@ public class Team implements Participant {
 
     private int points;
 
-    private ArrayList<Player> players;
+    private ArrayList<Player> players = new ArrayList<>();
 
-    public Team(String name, ArrayList<Player> players) {
+    public Team(String name) {
         this.name = name;
-        this.players = players;
         this.points = 0;
     }
 
@@ -21,7 +20,7 @@ public class Team implements Participant {
         return name;
     }
 
-    public ArrayList<Player> getPlayers() {
+    public ArrayList<Player> getTeamMember() {
         return players;
     }
 
@@ -51,6 +50,10 @@ public class Team implements Participant {
 
     public void addPoints(int points) {
         this.points += points;
+    }
+
+    public int getNumberOfPlayers() {
+        return players.size();
     }
 
     public String toString() {
