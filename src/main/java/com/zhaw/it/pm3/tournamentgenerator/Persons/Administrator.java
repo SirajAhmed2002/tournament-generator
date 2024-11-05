@@ -20,6 +20,11 @@ public class Administrator extends Person{
     }
 
     @Override
+    public void setName(String name){
+        super.setName(name);
+    }
+
+    @Override
     public String toString(){
         return super.toString();
     }
@@ -28,6 +33,7 @@ public class Administrator extends Person{
         return id;
     }
 
+    @Override
     public UserRights getUserRights(){
         return userRights;
     }

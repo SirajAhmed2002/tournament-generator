@@ -3,6 +3,7 @@ package com.zhaw.it.pm3.tournamentgenerator.Persons;
 public class Player implements Participant{
 
     private int points;
+    private int age;
     private String name;
     private String id;
     private final UserRights userRights = UserRights.READ;
@@ -29,6 +30,14 @@ public class Player implements Participant{
 
     public int getPoints(){
         return points;
+    }
+
+    public void setAge(int age){
+        this.age = age;
+    }
+
+    public int getAge(){
+        return age;
     }
 
     public String getId(){
