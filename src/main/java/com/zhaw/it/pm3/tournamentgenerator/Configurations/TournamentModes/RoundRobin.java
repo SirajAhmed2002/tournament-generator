@@ -41,4 +41,8 @@ public class RoundRobin extends TournamentMode {
             participants.set(i + 1, temp);
         }
     }
+
+    @Override public String toString(){
+        return "Round Robin";
+    }
 }

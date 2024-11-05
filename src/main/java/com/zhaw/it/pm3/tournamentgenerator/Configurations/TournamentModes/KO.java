@@ -4,8 +4,12 @@ import com.zhaw.it.pm3.tournamentgenerator.Domain.Match;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
 import java.util.ArrayList;
 
+public class KO implements TournamentMode {
+
+    @Override public String toString(){
+        return "KO";
+    }
 //can we make ko a superclass of double elimination and single elimination? or can we just delete it?
-public class KO extends TournamentMode {
 
 //    @Override
 //    public void playNextRound(ArrayList<Participant> participants, ArrayList<Match> parties) {

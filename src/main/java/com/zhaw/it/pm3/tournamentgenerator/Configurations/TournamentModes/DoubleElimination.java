@@ -4,7 +4,10 @@ import com.zhaw.it.pm3.tournamentgenerator.Domain.Match;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
 import java.util.ArrayList;
 
-public class DoubleElimination extends TournamentMode {
+public class DoubleElimination implements TournamentMode {
+    @Override public String toString(){
+        return "DoubleElimination";
+    }
 //    @Override
 //    public void playNextRound(ArrayList<Participant> participants, ArrayList<Match> parties) {
 //        winners.clear();
