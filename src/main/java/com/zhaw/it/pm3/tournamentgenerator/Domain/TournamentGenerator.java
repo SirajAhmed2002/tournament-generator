@@ -3,18 +3,17 @@ package com.zhaw.it.pm3.tournamentgenerator.Domain;
 
 import com.zhaw.it.pm3.tournamentgenerator.Configurations.Games.Game;
 import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.TournamentMode;
-import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
-import com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
+import com.zhaw.it.pm3.tournamentgenerator.Persons.Team;
 
 import java.util.ArrayList;
 
 public class TournamentGenerator {
     private TournamentMode tournamentMode;
-    private ArrayList<Participant> participants;
+    private ArrayList<Team> participants;
     private Game game;
     private String name;
 
-    public TournamentGenerator(TournamentMode tournamentMode, ArrayList<Participant> participants) {
+    public TournamentGenerator(TournamentMode tournamentMode, ArrayList<Team> participants) {
         this.tournamentMode = tournamentMode;
         this.participants = participants;
     }
@@ -33,7 +32,7 @@ public class TournamentGenerator {
 
         for (int i = 0; i < totalParticipants; i += 2) {
             if (firstRoundByes > 0) {
-                Match match = new Match(participants.get(i), new Player("Bye", "ideeee"));
+                Match match = new Match(participants.get(i), new Team("Bye"));
                 match.playMatch(1,0);
                 firstRound.add(match);
                 firstRoundByes--;
@@ -75,19 +74,19 @@ public class TournamentGenerator {
         this.tournamentMode = tournamentMode;
     }
 
-    public void addParticipant(Participant participant) {
+    public void addTeam(Team participant) {
         this.participants.add(participant);
     }
 
-    public void removeParticipant(Participant participant) {
+    public void removeTeam(Team participant) {
         this.participants.remove(participant);
     }
 
-    public ArrayList<Participant> getParticipants() {
+    public ArrayList<Team> getTeams() {
         return this.participants;
     }
 
-    public void setParticipants(ArrayList<Participant> participants) {
+    public void setTeams(ArrayList<Team> participants) {
         this.participants = participants;
     }
 

@@ -1,10 +1,5 @@
 package com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes;
 
-import com.zhaw.it.pm3.tournamentgenerator.Domain.Match;
-import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
-import java.util.ArrayList;
-import java.util.Comparator;
-
 public class Swiss extends TournamentMode {
 
     @Override public String toString(){

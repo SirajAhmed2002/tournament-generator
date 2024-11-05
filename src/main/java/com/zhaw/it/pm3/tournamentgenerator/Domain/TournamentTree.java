@@ -1,14 +1,14 @@
 package com.zhaw.it.pm3.tournamentgenerator.Domain;
 
-import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
+import com.zhaw.it.pm3.tournamentgenerator.Persons.Team;
 
 import java.util.ArrayList;
 
 public class TournamentTree {
-    private ArrayList<Participant> participants;
+    private ArrayList<Team> participants;
     private ArrayList<ArrayList<Match>> matches;
 
-    public TournamentTree(ArrayList<Participant> participants, ArrayList<ArrayList<Match>> matches) {
+    public TournamentTree(ArrayList<Team> participants, ArrayList<ArrayList<Match>> matches) {
         this.participants = participants;
         this.matches = matches;
     }
@@ -18,7 +18,7 @@ public class TournamentTree {
         this.matches = new ArrayList<>();
     }
 
-    public ArrayList<Participant> getParticipants() {
+    public ArrayList<Team> getTeams() {
         return participants;
     }
 
@@ -26,7 +26,7 @@ public class TournamentTree {
         return matches;
     }
 
-    public void setParticipants(ArrayList<Participant> participants) {
+    public void setParticipants(ArrayList<Team> participants) {
         this.participants = participants;
     }
 
@@ -38,8 +38,8 @@ public class TournamentTree {
         return matches.get(round);
     }
 
-    public ArrayList<Participant> getWinnersForRound(int round) {
-        ArrayList<Participant> winners = new ArrayList<>();
+    public ArrayList<Team> getWinnersForRound(int round) {
+        ArrayList<Team> winners = new ArrayList<>();
         for (Match match : matches.get(round)) {
             if (match.getWinner() != null) {
                 winners.add(match.getWinner());
@@ -48,8 +48,8 @@ public class TournamentTree {
         return winners;
     }
 
-    public ArrayList<Participant> getLosersForRound(int round) {
-        ArrayList<Participant> losers = new ArrayList<>();
+    public ArrayList<Team> getLosersForRound(int round) {
+        ArrayList<Team> losers = new ArrayList<>();
         for (Match match : matches.get(round)) {
             if (match.getLoser() != null) {
                 losers.add(match.getLoser());
@@ -75,20 +75,20 @@ public class TournamentTree {
         return matches.get(round).size();
     }
 
-    public ArrayList<Participant> getParticipantsForRound(int round) {
-        ArrayList<Participant> participants = new ArrayList<>();
+    public ArrayList<Team> getParticipantsForRound(int round) {
+        ArrayList<Team> participants = new ArrayList<>();
         for (Match match : matches.get(round)) {
-            participants.add(match.getParticipant1());
-            participants.add(match.getParticipant2());
+            participants.add(match.getTeam1());
+            participants.add(match.getTeam2());
         }
         return participants;
     }
 
-    public ArrayList<Match> getMatchesForParticipant(Participant participant) {
+    public ArrayList<Match> getMatchesForParticipant(Team participant) {
         ArrayList<Match> participantMatches = new ArrayList<>();
         for (ArrayList<Match> round : matches) {
             for (Match match : round) {
-                if (match.getParticipant1().equals(participant) || match.getParticipant2().equals(participant)) {
+                if (match.getTeam1().equals(participant) || match.getTeam2().equals(participant)) {
                     participantMatches.add(match);
                 }
             }

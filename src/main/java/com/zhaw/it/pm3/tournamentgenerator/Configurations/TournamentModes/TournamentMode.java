@@ -3,7 +3,7 @@ package com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes;
 
 import com.zhaw.it.pm3.tournamentgenerator.Domain.Match;
 import com.zhaw.it.pm3.tournamentgenerator.Domain.TournamentTree;
-import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
+import com.zhaw.it.pm3.tournamentgenerator.Persons.Team;
 
 import java.util.ArrayList;
 
@@ -12,9 +12,9 @@ import java.util.ArrayList;
  */
 public abstract class TournamentMode {
 
-    protected ArrayList<Participant> winners = new ArrayList<>();
-    protected ArrayList<Participant> losers = new ArrayList<>();
-    protected ArrayList<Participant> tie = new ArrayList<>();
+    protected ArrayList<Team> winners = new ArrayList<>();
+    protected ArrayList<Team> losers = new ArrayList<>();
+    protected ArrayList<Team> tie = new ArrayList<>();
     protected ArrayList<Match> matchesWinners = new ArrayList<>();
     protected ArrayList<Match> matchesLosers = new ArrayList<>();
     protected ArrayList<Match> matchesTie = new ArrayList<>();
@@ -36,8 +36,8 @@ public abstract class TournamentMode {
      */
 
     public void updateMatch(Match match, int participant1Score, int participant2Score) {
-        match.setParticipant1Score(participant1Score);
-        match.setParticipant2Score(participant2Score);
+        match.setTeam1Score(participant1Score);
+        match.setTeam2Score(participant2Score);
         match.setPlayed(true);
     }
 
@@ -60,7 +60,7 @@ public abstract class TournamentMode {
      * @param -
      * @return list of winners
      */
-    public ArrayList<Participant> getWinners() {
+    public ArrayList<Team> getWinners() {
         return winners;
     }
 

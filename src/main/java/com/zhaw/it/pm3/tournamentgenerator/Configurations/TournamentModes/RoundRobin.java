@@ -1,7 +1,8 @@
 package com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes;
 
 import com.zhaw.it.pm3.tournamentgenerator.Domain.Match;
-import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
+import com.zhaw.it.pm3.tournamentgenerator.Persons.Team;
+
 import java.util.ArrayList;
 
 public class RoundRobin extends TournamentMode {
@@ -33,10 +34,10 @@ public class RoundRobin extends TournamentMode {
         return matches.get(matchId);
     }
 
-    private void rotateParticipants(ArrayList<Participant> participants) {
-        Participant fixedParticipant = participants.get(0);
+    private void rotateParticipants(ArrayList<Team> participants) {
+        Team fixedParticipant = participants.get(0);
         for (int i = 1; i < participants.size(); i++) {
-            Participant temp = participants.get(i);
+            Team temp = participants.get(i);
             participants.set(i, participants.get(i + 1));
             participants.set(i + 1, temp);
         }
