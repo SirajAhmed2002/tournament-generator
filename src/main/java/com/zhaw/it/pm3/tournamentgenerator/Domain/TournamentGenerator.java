@@ -33,7 +33,7 @@ public class TournamentGenerator {
 
         for (int i = 0; i < totalParticipants; i += 2) {
             if (firstRoundByes > 0) {
-                Match match = new Match(participants.get(i), new Player("Bye"));
+                Match match = new Match(participants.get(i), new Player("Bye", "ideeee"));
                 match.playMatch(1,0);
                 firstRound.add(match);
                 firstRoundByes--;

@@ -19,10 +19,6 @@ public class SingleElimination extends TournamentMode {
         }
     }
 
-    public String toString() {
-        return "Single Elimination";
-    }
-
     @Override public String toString(){
         return "Single Elimination";
     }

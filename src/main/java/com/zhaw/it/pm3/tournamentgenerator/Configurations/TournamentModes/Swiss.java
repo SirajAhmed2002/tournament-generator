@@ -5,7 +5,7 @@ import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
 import java.util.ArrayList;
 import java.util.Comparator;
 
-public class Swiss implements TournamentMode {
+public class Swiss extends TournamentMode {
 
     @Override public String toString(){
         return "Swiss";
