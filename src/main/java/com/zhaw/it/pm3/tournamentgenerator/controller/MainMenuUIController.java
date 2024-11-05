@@ -1,13 +1,15 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
 import javafx.event.ActionEvent;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.stage.Stage;
 
 public class MainMenuUIController extends BaseMainController {
 
     public void openTournamentConfig(ActionEvent event) {
-        openNextPage("/com.zhaw.it.pm3.tournamentgenerator/createNewTournamentUI.fxml", event);
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/createNewTournamentUI.fxml"));
+        openNextPage(loader, event);
     }
 
     public void exit(ActionEvent event) {

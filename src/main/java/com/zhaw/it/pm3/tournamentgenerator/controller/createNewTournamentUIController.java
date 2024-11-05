@@ -5,6 +5,7 @@ import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.Tourna
 import com.zhaw.it.pm3.tournamentgenerator.Domain.Tournament;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 
@@ -38,7 +39,10 @@ public class createNewTournamentUIController extends BaseMainController {
 
     public void switchToTreeUI(ActionEvent actionEvent) {
         saveInputs();
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/treeUI.fxml"));
+        TreeUIController controller = loader.getController();
+        controller.setTournament(tournament);
 
-        openNextPage("/com.zhaw.it.pm3.tournamentgenerator/treeUI.fxml", actionEvent);
+        openNextPage(loader, actionEvent);
     }
 }

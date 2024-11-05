@@ -26,9 +26,8 @@ public abstract class BaseMainController {
 
 
     @FXML
-    protected void openNextPage(String fxmlFilePath, ActionEvent actionEvent) {
+    protected void openNextPage(FXMLLoader loader, ActionEvent actionEvent) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFilePath));
             Pane pageRoot = loader.load();
 
             Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
