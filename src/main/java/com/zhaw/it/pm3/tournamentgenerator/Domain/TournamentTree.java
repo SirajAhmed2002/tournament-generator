@@ -13,6 +13,11 @@ public class TournamentTree {
         this.matches = matches;
     }
 
+    public TournamentTree() {
+        this.participants = new ArrayList<>();
+        this.matches = new ArrayList<>();
+    }
+
     public ArrayList<Participant> getParticipants() {
         return participants;
     }
