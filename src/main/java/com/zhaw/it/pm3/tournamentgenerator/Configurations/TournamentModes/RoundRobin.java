@@ -12,21 +12,21 @@ public class RoundRobin extends TournamentMode {
         this.numberOfRounds = 0;
     }
 
-    @Override
-    public void playNextRound(ArrayList<Participant> participants, ArrayList<Match> parties) {
-        rotateParticipants(participants);
-        numberOfRounds++;
-
-        if (numberOfRounds < participants.size() - 1) {
-            for (int i = 0; i < participants.size(); i++) {
-                for (int j = i + 1; j < participants.size(); j++) {
-                    parties.add(new Match(participants.get(i), participants.get(j)));
-                }
-            }
-        } else {
-            System.out.println("The tournament is over!");
-        }
-    }
+//    @Override
+//    public void playNextRound(ArrayList<Participant> participants, ArrayList<Match> parties) {
+//        rotateParticipants(participants);
+//        numberOfRounds++;
+//
+//        if (numberOfRounds < participants.size() - 1) {
+//            for (int i = 0; i < participants.size(); i++) {
+//                for (int j = i + 1; j < participants.size(); j++) {
+//                    parties.add(new Match(participants.get(i), participants.get(j)));
+//                }
+//            }
+//        } else {
+//            System.out.println("The tournament is over!");
+//        }
+//    }
 
     @Override
     public Match getMatchById(ArrayList<Match> matches, int matchId) {

@@ -2,6 +2,7 @@ package com.zhaw.it.pm3.tournamentgenerator.Domain;
 
 import com.zhaw.it.pm3.tournamentgenerator.Configurations.Config;
 import com.zhaw.it.pm3.tournamentgenerator.Configurations.Games.Game;
+import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.SingleElimination;
 import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.TournamentMode;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Person;
@@ -28,10 +29,11 @@ public class Tournament {
     private int                             roundsPlayed = 0;
     private ArrayList<Person>               overseers;
 
-    public Tournament(String name, Game game, ArrayList<Participant> participants) {
+    public Tournament(String name, Game game, ArrayList<Participant> participants,TournamentMode tournamentMode) {
         this.tournamentName = name;
         this.game = game;
         this.participants = participants;
+        this.tournamentMode = tournamentMode;
     }
 
     public void initTournament() {
@@ -40,6 +42,7 @@ public class Tournament {
         //db.fetchUserPreferences(creatorID) for possible presets in config UI
         //Config userConfig = configController.get();
         tournamentGenerator = new TournamentGenerator(tournamentMode, participants); //, config);
+        this.tournamentTree = tournamentGenerator.createTournamentSingleElimination();
         // todo: tournamentTree = tournamentGenerator.createTournamentTree();
 
         //Todo: Send to overseers via caster
@@ -50,7 +53,7 @@ public class Tournament {
             endTournament();
         } else if (tournamentTree.isRoundFinished(roundsPlayed)) {
             roundsPlayed++;
-            updateTreeForRound(roundsPlayed);
+            tournamentMode.playNextRound(tournamentTree, roundsPlayed);
             //Todo finish once caster exists
             //caster.notifyAllParticipants(tournamentTree);
             //Todo persist round played, once DB Service exists
@@ -62,10 +65,6 @@ public class Tournament {
 
     public Leaderboard endTournament() {
         return null;
-    }
-
-    public void updateTreeForRound(int round) {
-        tournamentMode.updateMatchesForRound(tournamentTree, round);
     }
 
     public TournamentMode getTournamentMode() {

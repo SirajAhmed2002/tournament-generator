@@ -1,6 +1,5 @@
 package com.zhaw.it.pm3.tournamentgenerator.Persons;
 
-import main.java.com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
 import java.util.ArrayList;
 
 public class Team implements Participant {
