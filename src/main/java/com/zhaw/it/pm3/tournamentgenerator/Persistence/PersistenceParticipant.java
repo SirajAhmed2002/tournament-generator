@@ -47,7 +47,7 @@ public class PersistenceParticipant {
                 String name = parts[1];
                 int score = Integer.parseInt(parts[2].trim());
 
-                Player player = new Player(name, Integer.toString(countID));
+                Player player = new Player(name);
                 player.setPoints(score);
                 players.add(player);
                 countID++;

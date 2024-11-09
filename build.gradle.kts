@@ -30,6 +30,8 @@ dependencies {
     implementation("org.openjfx:javafx-controls:$javafxVersion")
     implementation("org.openjfx:javafx-graphics:$javafxVersion")
     implementation("org.openjfx:javafx-fxml:$javafxVersion")
+
+    implementation ("com.google.code.gson:gson:2.11.0")
 }
 
 javafx {

@@ -2,11 +2,9 @@ package com.zhaw.it.pm3.tournamentgenerator.Persistence;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
-import com.zhaw.it.pm3.tournamentgenerator.Configurations.Games.Game;
 import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.TournamentMode;
 import com.zhaw.it.pm3.tournamentgenerator.Domain.Tournament;
-import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
-import com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
+import com.zhaw.it.pm3.tournamentgenerator.Persons.Team;
 
 import java.io.*;
 import java.lang.reflect.Type;
@@ -43,23 +41,15 @@ public class PersistenceTournaments {
 
 
     public static void main(String[] args) {
-        ArrayList< Participant > participants = new ArrayList<>();
-        participants.add(new Player("Player 1", "1"));
-        participants.add(new Player("Player 2", "2"));
-        participants.add(new Player("Player 3", "3"));
+        ArrayList<Team> teams = new ArrayList<>();
+        teams.add(new Team("Team 1"));
+        teams.add(new Team("Team 2"));
+        teams.add(new Team("Team 3"));
         TournamentMode tournamentMode = new TournamentMode(){};
 
-        Tournament tournament1 = new Tournament(
-                "Tournament1",
-                new Game("Game1"),
-                participants ,
-                tournamentMode);
+        Tournament tournament1 = new Tournament();
 
-        Tournament tournament2 = new Tournament(
-                "Tournament2",
-                new Game("Game2"),
-                participants ,
-                tournamentMode);
+        Tournament tournament2 = new Tournament();
 
         tournaments.add(tournament1);
         tournaments.add(tournament2);
