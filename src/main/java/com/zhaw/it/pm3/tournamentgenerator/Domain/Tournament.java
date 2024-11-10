@@ -56,4 +56,11 @@ public class Tournament {
         return null;
     }
 
-}
+    public TournamentTree getTournamentTree() {
+        return tournamentTree;
+    }
+
+    public void setTournamentTree(TournamentTree tournamentTree) {
+        this.tournamentTree = tournamentTree;
+    }
+    }
