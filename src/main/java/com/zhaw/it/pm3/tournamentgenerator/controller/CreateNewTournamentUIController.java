@@ -9,6 +9,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.Pane;
 
 import java.io.IOException;
 
@@ -42,15 +43,15 @@ public class CreateNewTournamentUIController extends BaseMainController {
 
     public void switchToTreeUI(ActionEvent actionEvent) {
         saveInputs();
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/treeUI.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/tournamentTreeUI.fxml"));
         try {
-            Parent root = (Parent) loader.load();
+            Pane root = (Pane) loader.load();
+            TreeUIController controller = loader.getController();
+            controller.setTournament(tournament);
+
+            openNextPage(loader, actionEvent, root);
         } catch (IOException e) {
             e.printStackTrace();
         }
-        TreeUIController controller = loader.getController();
-        controller.setTournament(tournament);
-
-        openNextPage(loader, actionEvent);
     }
 }

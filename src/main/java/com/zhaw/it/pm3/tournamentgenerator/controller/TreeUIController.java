@@ -26,11 +26,8 @@ public class TreeUIController extends BaseMainController {
     private Tournament tournament;
 
     public void setTournament(Tournament tournament) {
-        if (tournament == null) {
             this.tournament = createMockTournament();
-        } else {
-            this.tournament = tournament;
-        }
+
 
         // Check if the Tournament object is not null
         if (this.tournament == null) {
@@ -39,7 +36,7 @@ public class TreeUIController extends BaseMainController {
         }
 
         // Extract rounds from the Tournament object
-        ArrayList<ArrayList<Match>> rounds = tournament.getTournamentTree().getMatches();
+        ArrayList<ArrayList<Match>> rounds = this.tournament.getTournamentTree().getMatches();
 
         if (rounds == null || rounds.isEmpty()) {
             updateErrorMessage("No matches available to display.");
