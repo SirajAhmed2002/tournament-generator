@@ -6,8 +6,11 @@ import com.zhaw.it.pm3.tournamentgenerator.Domain.Tournament;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
+
+import java.io.IOException;
 
 public class CreateNewTournamentUIController extends BaseMainController {
     
@@ -40,6 +43,11 @@ public class CreateNewTournamentUIController extends BaseMainController {
     public void switchToTreeUI(ActionEvent actionEvent) {
         saveInputs();
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/treeUI.fxml"));
+        try {
+            Parent root = (Parent) loader.load();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         TreeUIController controller = loader.getController();
         controller.setTournament(tournament);
 
