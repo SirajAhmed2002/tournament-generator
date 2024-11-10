@@ -9,7 +9,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 
-public class createNewTournamentUIController extends BaseMainController {
+public class CreateNewTournamentUIController extends BaseMainController {
     
     public ComboBox tournamentTypeComboBox;
     public TextField teamCountTextField;

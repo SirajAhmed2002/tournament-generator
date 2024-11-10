@@ -15,7 +15,6 @@ public class Config {
     private Game game;
 
     public Config() {
-        super();
     }
 
     //Getters
