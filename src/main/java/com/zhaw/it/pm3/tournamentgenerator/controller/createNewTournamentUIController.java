@@ -6,16 +6,11 @@ import com.zhaw.it.pm3.tournamentgenerator.Domain.Tournament;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.Pane;
-import javafx.stage.Stage;
 
-import java.io.IOException;
+public class createNewTournamentUIController extends BaseMainController{
 
-public class createNewTournamentUIController extends BaseMainController {
-    
     public ComboBox tournamentTypeComboBox;
     public TextField teamCountTextField;
     @FXML
@@ -25,10 +20,9 @@ public class createNewTournamentUIController extends BaseMainController {
     public TextField creatorIdTextField;
 
 
-    
     Tournament tournament = new Tournament();
 
-    public void saveInputs() {
+    public void saveInputs(){
         tournament.config.setCreatorId(creatorIdTextField.getText());
         tournament.config.setTournamentName(tournamentNameTextField.getText());
         //Todo möglicher Type Mismatch. Hier sollte noch ein TournamentMode erstellt werden
@@ -37,27 +31,18 @@ public class createNewTournamentUIController extends BaseMainController {
     }
 
     @FXML
-    public void switchToAddPlayers() {
+    public void switchToAddPlayers(ActionEvent actionEvent){
         saveInputs();
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/PlayerAssignment.fxml"));
-            Pane addPlayerPane = loader.load();
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/PlayerAssignment.fxml"));
+        PlayerAssignmentController controller = loader.getController();
+        controller.setTournament(tournament);
 
-            PlayerAssignmentController controller = loader.getController();
-            controller.setTournament(tournament);
-
-            Stage stage = new Stage();
-            stage.setScene(new Scene(addPlayerPane));
-            stage.setTitle("Add Player");
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        openNextPage(loader, actionEvent);
     }
 
 
     @FXML
-    public void switchToTreeUI(ActionEvent actionEvent) {
+    public void switchToTreeUI(ActionEvent actionEvent){
         saveInputs();
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/treeUI.fxml"));
         TreeUIController controller = loader.getController();
@@ -66,7 +51,7 @@ public class createNewTournamentUIController extends BaseMainController {
         openNextPage(loader, actionEvent);
     }
 
-    public void setTournament(Tournament tournament) {
+    public void setTournament(Tournament tournament){
         this.tournament = tournament;
     }
 }
