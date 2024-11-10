@@ -38,10 +38,15 @@ public class CreateNewTournamentUIController extends BaseMainController {
     public void switchToAddPlayers(ActionEvent actionEvent){
         saveInputs();
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/PlayerAssignment.fxml"));
-        PlayerAssignmentController controller = loader.getController();
-        controller.setTournament(tournament);
+        try {
+            Pane root = (Pane) loader.load();
+            PlayerAssignmentController controller = loader.getController();
+            controller.setTournament(tournament);
 
-        openNextPage(loader, actionEvent);
+            openNextPage(loader, actionEvent, root);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 
