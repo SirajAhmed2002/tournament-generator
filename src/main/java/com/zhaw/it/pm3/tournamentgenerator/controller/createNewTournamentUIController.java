@@ -6,8 +6,13 @@ import com.zhaw.it.pm3.tournamentgenerator.Domain.Tournament;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.Pane;
+import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class createNewTournamentUIController extends BaseMainController {
     
@@ -31,12 +36,27 @@ public class createNewTournamentUIController extends BaseMainController {
         tournament.config.setGame((Game) gameComboBox.getValue());
     }
 
-    public void switchToAddPlayers(ActionEvent actionEvent) {
+    @FXML
+    public void switchToAddPlayers() {
+        saveInputs();
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/PlayerAssignment.fxml"));
+            Pane addPlayerPane = loader.load();
 
+            PlayerAssignmentController controller = loader.getController();
+            controller.setTournament(tournament);
+
+            Stage stage = new Stage();
+            stage.setScene(new Scene(addPlayerPane));
+            stage.setTitle("Add Player");
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
 
-
+    @FXML
     public void switchToTreeUI(ActionEvent actionEvent) {
         saveInputs();
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/treeUI.fxml"));
@@ -44,5 +64,9 @@ public class createNewTournamentUIController extends BaseMainController {
         controller.setTournament(tournament);
 
         openNextPage(loader, actionEvent);
+    }
+
+    public void setTournament(Tournament tournament) {
+        this.tournament = tournament;
     }
 }

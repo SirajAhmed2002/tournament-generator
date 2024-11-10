@@ -44,6 +44,6 @@
             </VBox>
         </HBox>
 
-        <Button fx:id="backButton" text="Zurück" />
+        <Button fx:id="backButton" onAction="#backToCreateTournament" text="Zurück" />
     </VBox>
 </AnchorPane>

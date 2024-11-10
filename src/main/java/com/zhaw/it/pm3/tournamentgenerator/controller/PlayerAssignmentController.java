@@ -1,22 +1,20 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
-import com.zhaw.it.pm3.tournamentgenerator.Configurations.Config;
+import com.zhaw.it.pm3.tournamentgenerator.Domain.Tournament;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Team;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
-import javafx.scene.control.TableView;
+
 
 import java.io.IOException;
 
@@ -29,6 +27,8 @@ public class PlayerAssignmentController extends BaseMainController{
     private final ObservableList<Team> teamList = FXCollections.observableArrayList();
 
     private final ObservableList<Player> playersList = FXCollections.observableArrayList();
+
+    private Tournament tournament;
 
 
     @FXML
@@ -69,15 +69,17 @@ public class PlayerAssignmentController extends BaseMainController{
         teamPlayerNameColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getName()));
         teamPlayerAgeColumn.setCellValueFactory(cellData -> new SimpleIntegerProperty(cellData.getValue().getAge()).asObject());
 
-        allTeamsTableView.setItems(teamList);
         teamPlayersTableView.setItems(playersList);
     }
 
     @FXML
     private void addPlayerToTeamButtonAction(){
         try{
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/path/to/AddPlayer.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("src/main/resources/com.zhaw.it.pm3.tournamentgenerator/AddPlayer.fxml"));
             Pane addPlayerPane = loader.load();
+
+            AddPlayerController controller = loader.getController();
+            controller.setPlayerAssignmentController(this);
 
             Stage stage = new Stage();
             stage.setScene(new Scene(addPlayerPane));
@@ -100,7 +102,7 @@ public class PlayerAssignmentController extends BaseMainController{
     private void editSelectedPlayer(){
         if(player!=null){
             try{
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/path/to/AddPlayer.fxml"));
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("src/main/resources/com.zhaw.it.pm3.tournamentgenerator/AddPlayer.fxml"));
                 Pane editPlayerPane = loader.load();
 
                 AddPlayerController controller = loader.getController();
@@ -114,5 +116,34 @@ public class PlayerAssignmentController extends BaseMainController{
                 e.printStackTrace();
             }
         }
+    }
+
+    @FXML
+    private void backToCreateTournament() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/createNewTournamentUI.fxml"));
+            Pane createTournamentPane = loader.load();
+
+            createNewTournamentUIController controller = loader.getController();
+            controller.setTournament(tournament);
+
+            Stage stage = (Stage) allTeamsTableView.getScene().getWindow();
+            stage.setScene(new Scene(createTournamentPane));
+            stage.setTitle("Create Tournament");
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public Team getTeam(){
+        return team;
+    }
+
+    public void setTournament(Tournament tournament) {
+        this.tournament = tournament;
+
+        teamList.setAll(tournament.config.getTeams());
+        allTeamsTableView.setItems(teamList);
     }
 }
