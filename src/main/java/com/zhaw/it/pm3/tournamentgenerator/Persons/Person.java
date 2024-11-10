@@ -1,10 +1,10 @@
 package com.zhaw.it.pm3.tournamentgenerator.Persons;
 
 public abstract class Person {
-    private String name;
-    private Long Id;
+    protected String name;
+    protected Long Id;
 
-    private UserRights userRights;
+    protected UserRights userRights;
 
     public Person(String name) {
         this.name = name;

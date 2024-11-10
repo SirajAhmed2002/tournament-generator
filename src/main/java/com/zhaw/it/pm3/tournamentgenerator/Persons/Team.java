@@ -51,8 +51,12 @@ public class Team {
         this.points += points;
     }
 
-    public int getNumberOfPlayers() {
+    public int getTeamSize() {
         return players.size();
+    }
+
+    public String getTeamCapacity() {
+        return players.size() + "/5";
     }
 
     public String toString() {
