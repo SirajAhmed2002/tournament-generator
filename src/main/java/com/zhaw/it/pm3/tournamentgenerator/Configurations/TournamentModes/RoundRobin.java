@@ -29,11 +29,6 @@ public class RoundRobin extends TournamentMode {
 //        }
 //    }
 
-    @Override
-    public Match getMatchById(ArrayList<Match> matches, int matchId) {
-        return matches.get(matchId);
-    }
-
     private void rotateParticipants(ArrayList<Team> participants) {
         Team fixedParticipant = participants.get(0);
         for (int i = 1; i < participants.size(); i++) {
