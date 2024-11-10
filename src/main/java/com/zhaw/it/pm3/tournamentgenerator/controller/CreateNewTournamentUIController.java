@@ -24,10 +24,9 @@ public class CreateNewTournamentUIController extends BaseMainController {
     public TextField creatorIdTextField;
 
 
-    
     Tournament tournament = new Tournament();
 
-    public void saveInputs() {
+    public void saveInputs(){
         tournament.config.setCreatorId(creatorIdTextField.getText());
         tournament.config.setTournamentName(tournamentNameTextField.getText());
         //Todo möglicher Type Mismatch. Hier sollte noch ein TournamentMode erstellt werden
@@ -35,13 +34,19 @@ public class CreateNewTournamentUIController extends BaseMainController {
         tournament.config.setGame((Game) gameComboBox.getValue());
     }
 
-    public void switchToAddPlayers(ActionEvent actionEvent) {
+    @FXML
+    public void switchToAddPlayers(ActionEvent actionEvent){
+        saveInputs();
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/PlayerAssignment.fxml"));
+        PlayerAssignmentController controller = loader.getController();
+        controller.setTournament(tournament);
 
+        openNextPage(loader, actionEvent);
     }
 
 
-
-    public void switchToTreeUI(ActionEvent actionEvent) {
+    @FXML
+    public void switchToTreeUI(ActionEvent actionEvent){
         saveInputs();
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/tournamentTreeUI.fxml"));
         try {
@@ -53,5 +58,9 @@ public class CreateNewTournamentUIController extends BaseMainController {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public void setTournament(Tournament tournament){
+        this.tournament = tournament;
     }
 }

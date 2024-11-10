@@ -55,6 +55,10 @@ public class Team {
         return players.size();
     }
 
+    public String getTeamCapacity() {
+        return players.size() + "/5";
+    }
+
     public String toString() {
         return "Team{" +
                 "name='" + name + '\'' +
