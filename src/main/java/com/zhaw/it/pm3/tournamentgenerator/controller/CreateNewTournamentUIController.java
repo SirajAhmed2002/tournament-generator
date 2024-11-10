@@ -6,11 +6,15 @@ import com.zhaw.it.pm3.tournamentgenerator.Domain.Tournament;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.Pane;
 
-public class createNewTournamentUIController extends BaseMainController{
+import java.io.IOException;
 
+public class CreateNewTournamentUIController extends BaseMainController {
+    
     public ComboBox tournamentTypeComboBox;
     public TextField teamCountTextField;
     @FXML
@@ -44,11 +48,16 @@ public class createNewTournamentUIController extends BaseMainController{
     @FXML
     public void switchToTreeUI(ActionEvent actionEvent){
         saveInputs();
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/treeUI.fxml"));
-        TreeUIController controller = loader.getController();
-        controller.setTournament(tournament);
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/tournamentTreeUI.fxml"));
+        try {
+            Pane root = (Pane) loader.load();
+            TreeUIController controller = loader.getController();
+            controller.setTournament(tournament);
 
-        openNextPage(loader, actionEvent);
+            openNextPage(loader, actionEvent, root);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     public void setTournament(Tournament tournament){
