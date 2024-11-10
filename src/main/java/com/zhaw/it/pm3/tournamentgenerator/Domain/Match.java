@@ -10,6 +10,7 @@ public class Match {
     private int team1Score;
     private int team2Score;
     private boolean isPlayed;
+    private Match nextMatch;
 
     public Match(Team participant1, Team participant2) {
         this.team1 = participant1;
@@ -110,4 +111,11 @@ public class Match {
         return team1.getName() + " " + team1Score + " - " + team2Score + " " + team2.getName();
     }
 
+    public Match getNextMatch() {
+        return nextMatch;
+    }
+
+    public void setNextMatch(Match nextMatch) {
+        this.nextMatch = nextMatch;
+    }
 }

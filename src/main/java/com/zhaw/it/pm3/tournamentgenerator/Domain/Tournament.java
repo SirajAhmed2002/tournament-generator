@@ -65,6 +65,10 @@ public class Tournament {
         return tournamentTree;
     }
 
+    public void setTournamentTree(TournamentTree tournamentTree) {
+        this.tournamentTree = tournamentTree;
+    }
+
     public ArrayList<Team> getParticipants() {
         return config.getTeams();
     }
