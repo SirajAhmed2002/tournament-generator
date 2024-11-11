@@ -55,13 +55,9 @@ public class AddPlayerController extends BaseMainController {
         }
 
         Player newPlayer = new Player(name);
-//        Team team = playerAssignmentController.getTeam();
-//        if (team != null) {
-//            team.addPlayer(newPlayer);
-//        }
-
-        if(playersList != null) {
-            playersList.add(newPlayer);
+        Team team = playerAssignmentController != null ? playerAssignmentController.getTeam() : null;
+        if (team != null) {
+            team.addPlayer(newPlayer);
         }
 
         Stage stage = (Stage) playerName.getScene().getWindow();
