@@ -2,12 +2,19 @@ package com.zhaw.it.pm3.tournamentgenerator.controller;
 
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Team;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
-public class AddPlayerController{
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class AddPlayerController extends BaseMainController {
 
     @FXML
     private TextField playerName;
@@ -17,6 +24,8 @@ public class AddPlayerController{
 
 
     private PlayerAssignmentController playerAssignmentController;
+
+    List<Player> playersList = new ArrayList<>();
 
     public void setPlayerAssignmentController(PlayerAssignmentController playerAssignmentController) {
         this.playerAssignmentController = playerAssignmentController;
@@ -46,9 +55,13 @@ public class AddPlayerController{
         }
 
         Player newPlayer = new Player(name);
-        Team team = playerAssignmentController.getTeam();
-        if (team != null) {
-            team.addPlayer(newPlayer);
+//        Team team = playerAssignmentController.getTeam();
+//        if (team != null) {
+//            team.addPlayer(newPlayer);
+//        }
+
+        if(playersList != null) {
+            playersList.add(newPlayer);
         }
 
         Stage stage = (Stage) playerName.getScene().getWindow();
@@ -56,8 +69,15 @@ public class AddPlayerController{
     }
 
     @FXML
-    private void exitPlayerEditor() {
-        Stage stage = (Stage) playerName.getScene().getWindow();
-        stage.close();
+    private void exitPlayerEditor(ActionEvent event) {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/zhaw/it/pm3/tournamentgenerator/createNewTournamentUI.fxml"));
+
+        try {
+            Pane pageRoot = loader.load();
+            openNextPage(loader, event, pageRoot);
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }
