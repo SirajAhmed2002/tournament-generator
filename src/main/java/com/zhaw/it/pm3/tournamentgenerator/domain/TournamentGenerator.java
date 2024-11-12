@@ -8,7 +8,7 @@ import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import java.util.ArrayList;
 
 public class TournamentGenerator {
-    private Config config;
+    private final Config config;
 
     public TournamentGenerator(Config config) {
         this.config = config;
