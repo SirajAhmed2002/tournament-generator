@@ -1,4 +1,4 @@
-package com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes;
+package com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes;
 
 
 import com.zhaw.it.pm3.tournamentgenerator.configurations.Games.Game;
