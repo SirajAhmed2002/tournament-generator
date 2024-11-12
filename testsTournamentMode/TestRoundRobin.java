@@ -1,6 +1,6 @@
-import com.zhaw.it.pm3.tournamentgenerator.Domain.Match;
-import com.zhaw.it.pm3.tournamentgenerator.Persons.Participant;
-import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.RoundRobin;
+import com.zhaw.it.pm3.tournamentgenerator.domain.Match;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Participant;
+import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.RoundRobin;
 import main.java.com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

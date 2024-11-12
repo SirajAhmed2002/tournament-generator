@@ -1,4 +1,4 @@
-package com.zhaw.it.pm3.tournamentgenerator.Configurations.Games;
+package com.zhaw.it.pm3.tournamentgenerator.configurations.Games;
 
 public class Game {
     private String name;

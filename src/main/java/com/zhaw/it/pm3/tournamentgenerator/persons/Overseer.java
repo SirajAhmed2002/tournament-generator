@@ -1,4 +1,4 @@
-package com.zhaw.it.pm3.tournamentgenerator.Persons;
+package com.zhaw.it.pm3.tournamentgenerator.persons;
 
 public class Overseer extends Person {
 

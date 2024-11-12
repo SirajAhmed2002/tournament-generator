@@ -1,4 +1,4 @@
-package com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes;
+package com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes;
 
 public class DoubleElimination extends TournamentMode {
     @Override public String toString(){

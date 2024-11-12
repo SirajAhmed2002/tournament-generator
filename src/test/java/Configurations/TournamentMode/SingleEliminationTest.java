@@ -1,9 +1,9 @@
 package Configurations.TournamentMode;
 
-import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.SingleElimination;
-import com.zhaw.it.pm3.tournamentgenerator.Domain.Match;
-import com.zhaw.it.pm3.tournamentgenerator.Domain.Tournament;
-import com.zhaw.it.pm3.tournamentgenerator.Persons.Team;
+import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.SingleElimination;
+import com.zhaw.it.pm3.tournamentgenerator.domain.Match;
+import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

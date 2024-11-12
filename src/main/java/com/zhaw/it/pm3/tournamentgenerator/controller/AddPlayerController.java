@@ -1,67 +1,53 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
-import com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
-import com.zhaw.it.pm3.tournamentgenerator.Persons.Team;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+
+import com.zhaw.it.pm3.tournamentgenerator.persons.Player;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
-public class AddPlayerController{
+import java.io.IOException;
+
+public class AddPlayerController extends BaseMainController {
 
     @FXML
     private TextField playerName;
-
     @FXML
     private Label errorLabel;
-
+    @FXML
+    private Button addPlayerButton;
 
     private PlayerAssignmentController playerAssignmentController;
 
-    public void setPlayerAssignmentController(PlayerAssignmentController playerAssignmentController) {
-        this.playerAssignmentController = playerAssignmentController;
-    }
-
-    public void setPlayer(Player player) {
-        playerName.setText(player.getName());
+    public void setPlayerAssignmentController(PlayerAssignmentController controller) {
+        this.playerAssignmentController = controller;
     }
 
     @FXML
-    private void initialize(){
-        errorLabel.setVisible(false);
-    }
-
-    @FXML
-    private void addPlayerToTeam() {
+    private void addPlayerToList() {
         String name = playerName.getText();
-        if(name.isEmpty()){
-            errorLabel.setText("Please enter a name");
+        if (name == null || name.isEmpty()) {
+            errorLabel.setText("Player name cannot be empty");
             errorLabel.setVisible(true);
-            return;
-        }
-        if(!name.matches("[a-zA-Z\\s]+")){
+        } else if(!name.matches("[a-zA-Z\\s]+")){
             errorLabel.setText("Please enter a valid name");
             errorLabel.setVisible(true);
-            return;
-        }
+        } else {
+            Player newPlayer = new Player(name);
+            playerAssignmentController.addAvailablePlayer(newPlayer);
 
-        Player newPlayer = new Player(name);
-        Team team = playerAssignmentController.getTeam();
-        if (team != null) {
-            team.addPlayer(newPlayer);
+            addPlayerButton.getScene().getWindow().hide();
         }
-
-        Stage stage = (Stage) playerName.getScene().getWindow();
-        stage.close();
     }
 
     @FXML
-    private void exitPlayerEditor() {
-        Stage stage = (Stage) playerName.getScene().getWindow();
-        stage.close();
-    }
-
-    public void exit(ActionEvent actionEvent) {
+    private void exitPlayerEditor(ActionEvent event) {
+        ((Stage) ((Node) event.getSource()).getScene().getWindow()).close();
     }
 }
