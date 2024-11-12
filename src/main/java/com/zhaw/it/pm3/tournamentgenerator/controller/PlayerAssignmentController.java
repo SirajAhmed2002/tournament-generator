@@ -136,7 +136,7 @@ public class PlayerAssignmentController extends BaseMainController {
 
         if (selectedPlayer != null) {
             try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/zhaw/it/pm3/tournamentgenerator/view/EditPlayer.fxml"));
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/EditPlayer.fxml"));
                 Parent editPlayerUIParent = loader.load();
 
                 EditPlayerController editPlayerController = loader.getController();
