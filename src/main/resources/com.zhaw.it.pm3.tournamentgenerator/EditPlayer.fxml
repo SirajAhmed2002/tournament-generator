@@ -36,7 +36,7 @@
                     onAction="#savePlayer"
                     style="-fx-background-color: #5E81AC; -fx-text-fill: #ECEFF4; -fx-font-size: 14px; -fx-padding: 8 20; -fx-background-radius: 4;" />
             <Button fx:id="cancelButton" text="Cancel"
-                    onAction="#cancelEdit"
+                    onAction="#backToCreateTournament"
                     style="-fx-background-color: #ECEFF4; -fx-text-fill: #4C566A; -fx-font-size: 14px; -fx-padding: 8 20; -fx-border-color: #D8DEE9; -fx-border-radius: 4; -fx-background-radius: 4;" />
         </HBox>
 
