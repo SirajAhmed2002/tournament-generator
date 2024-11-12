@@ -5,7 +5,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #556B2F;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.zhaw.it.pm3.tournamentgenerator.controller.createNewTournamentUIController">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #556B2F;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.zhaw.it.pm3.tournamentgenerator.controller.CreateNewTournamentUIController">
 
     <VBox alignment="CENTER" prefHeight="360.0" prefWidth="557.0" spacing="10.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
         <!-- Dropdown menu for "Spiel" -->

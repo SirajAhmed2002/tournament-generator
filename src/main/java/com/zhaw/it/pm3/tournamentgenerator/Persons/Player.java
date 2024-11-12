@@ -2,21 +2,17 @@ package com.zhaw.it.pm3.tournamentgenerator.Persons;
 
 public class Player extends Person{
 
-    private int points;
+    private int pointsScored;
     private int age;
-    private final UserRights userRights = UserRights.READ;
 
     public Player(String name){
         super(name);
-        this.points = 0;
+        this.pointsScored = 0;
+        userRights = UserRights.READ;
     }
 
-    public UserRights getUserRights(){
-        return userRights;
-    }
-
-    public int getPoints(){
-        return points;
+    public int getPointsScored(){
+        return pointsScored;
     }
 
     public void setAge(int age){
@@ -27,11 +23,11 @@ public class Player extends Person{
         return age;
     }
 
-    public void setPoints(int points){
-        this.points = points;
+    public void setPointsScored(int pointsScored){
+        this.pointsScored = pointsScored;
     }
 
     public void addPoint(int points){
-        this.points += points;
+        this.pointsScored += points;
     }
 }

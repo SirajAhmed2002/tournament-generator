@@ -1,44 +1,55 @@
 package com.zhaw.it.pm3.tournamentgenerator.Domain;
 
 
-import com.zhaw.it.pm3.tournamentgenerator.Configurations.Games.Game;
+import com.zhaw.it.pm3.tournamentgenerator.Configurations.Config;
 import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.TournamentMode;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Team;
 
 import java.util.ArrayList;
 
 public class TournamentGenerator {
-    private TournamentMode tournamentMode;
-    private ArrayList<Team> participants;
-    private Game game;
-    private String name;
+    private Config config;
 
-    public TournamentGenerator(TournamentMode tournamentMode, ArrayList<Team> participants) {
-        this.tournamentMode = tournamentMode;
-        this.participants = participants;
+    public TournamentGenerator(Config config) {
+        this.config = config;
     }
+
+    public TournamentTree createTournamentTree(TournamentMode tournamentMode) {
+        switch(tournamentMode.toString()){
+            case "SingleElimination": return createSingleEliminationTree();
+
+            case "DoubleElimination": return createDoubleEliminationTree();
+
+            case "RoundRobin": return createRoundRobinTree();
+
+            case "Swiss": return createSwissTree();
+
+            default: return null;
+        }
+    }
+
     // creates the whole tournament tree for a single elimination tournament with byes if necessary
-    public TournamentTree createTournamentSingleElimination() {
+    private TournamentTree createSingleEliminationTree() {
         TournamentTree tournamentTree = new TournamentTree();
         ArrayList<ArrayList<Match>> matches = new ArrayList<>();
         int power2 = 2;
-        while (power2 < participants.size()) {
+        while (power2 < config.getTeams().size()) {
             power2 *= 2;
         }
-        int totalParticipants = participants.size();
+        int totalParticipants = config.getTeams().size();
         int firstRoundByes = power2 - totalParticipants;
 
         ArrayList<Match> firstRound = new ArrayList<>();
 
         for (int i = 0; i < totalParticipants; i += 2) {
             if (firstRoundByes > 0) {
-                Match match = new Match(participants.get(i), new Team("Bye"));
+                Match match = new Match(config.getTeams().get(i), new Team("Bye"));
                 match.playMatch(1,0);
                 firstRound.add(match);
                 firstRoundByes--;
                 i--;
             } else {
-                Match match = new Match(participants.get(i), participants.get(i + 1));
+                Match match = new Match(config.getTeams().get(i), config.getTeams().get(i + 1));
                 firstRound.add(match);
             }
         }
@@ -54,49 +65,20 @@ public class TournamentGenerator {
             remainingParticipants /= 2;
         }
         tournamentTree.setMatches(matches);
-        tournamentTree.setParticipants(participants);
+        tournamentTree.setParticipants(config.getTeams());
         return tournamentTree;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    private TournamentTree createDoubleEliminationTree() {
+        return null;
     }
 
-    public String getName() {
-        return this.name;
+    private TournamentTree createSwissTree() {
+        return null;
     }
 
-    public TournamentMode getTournamentMode() {
-        return this.tournamentMode;
+    private TournamentTree createRoundRobinTree() {
+        return null;
     }
 
-    public void setTournamentMode(TournamentMode tournamentMode) {
-        this.tournamentMode = tournamentMode;
     }
-
-    public void addTeam(Team participant) {
-        this.participants.add(participant);
-    }
-
-    public void removeTeam(Team participant) {
-        this.participants.remove(participant);
-    }
-
-    public ArrayList<Team> getTeams() {
-        return this.participants;
-    }
-
-    public void setTeams(ArrayList<Team> participants) {
-        this.participants = participants;
-    }
-
-    public Game getGame() {
-        return this.game;
-    }
-
-    public void setGame(Game game) {
-        this.game = game;
-    }
-
-
-}
