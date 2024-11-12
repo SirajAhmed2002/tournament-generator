@@ -59,7 +59,7 @@ public class PlayerAssignmentController extends BaseMainController{
         allTeamsTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             team = newValue;
             if(team!=null){
-                playersList.setAll(team.getTeamMember());
+                playersList.setAll(team.getTeamMembers());
             } else{
                 playersList.clear();
             }
