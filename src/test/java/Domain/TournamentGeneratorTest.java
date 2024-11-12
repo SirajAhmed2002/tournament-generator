@@ -1,10 +1,11 @@
 package Domain;
 
-import com.zhaw.it.pm3.tournamentgenerator.Configurations.Config;
-import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.SingleElimination;
-import com.zhaw.it.pm3.tournamentgenerator.Domain.TournamentGenerator;
-import com.zhaw.it.pm3.tournamentgenerator.Domain.TournamentTree;
-import com.zhaw.it.pm3.tournamentgenerator.Persons.Team;
+import com.zhaw.it.pm3.tournamentgenerator.configurations.Config;
+import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.SingleElimination;
+import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
+import com.zhaw.it.pm3.tournamentgenerator.domain.TournamentGenerator;
+import com.zhaw.it.pm3.tournamentgenerator.domain.TournamentTree;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -46,6 +47,9 @@ public class TournamentGeneratorTest {
     void testGenerateSingleEliminationTree() {
         TournamentTree tree = generator.createTournamentTree(new SingleElimination());
         assertEquals(8, tree.getTeams().size());
+        assertEquals(4, tree.getMatches().get(0).size());
+        assertEquals(2, tree.getMatches().get(1).size());
+        assertEquals(1, tree.getMatches().get(2).size());
     }
 
     @Test
@@ -63,14 +67,12 @@ public class TournamentGeneratorTest {
 
     @Test
     void testSingleEliminationWithTwoTeams() {
-        // Test with only two teams
-        config.setTeams(new ArrayList<Team>() {{
-            add(new Team("Team 1"));
-            add(new Team("Team 2"));
-        }});
-        generator = new TournamentGenerator(config);
+        config.getTeams().clear();
+        config.getTeams().add(new Team("Team 1"));
+        config.getTeams().add(new Team("Team 2"));
 
-        TournamentTree tree = generator.createTournamentTree(new SingleElimination());
+        generator = new TournamentGenerator(config);
+        TournamentTree tree= generator.createTournamentTree(new SingleElimination());
         assertEquals(2, tree.getTeams().size());
         assertEquals(1, tree.getMatches().get(0).size());
     }

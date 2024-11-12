@@ -2,7 +2,7 @@ package com.zhaw.it.pm3.tournamentgenerator.domain;
 
 
 import com.zhaw.it.pm3.tournamentgenerator.configurations.Config;
-import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.TournamentMode;
+import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.*;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 
 import java.util.ArrayList;
@@ -15,14 +15,14 @@ public class TournamentGenerator {
     }
 
     public TournamentTree createTournamentTree(TournamentMode tournamentMode) {
-        switch(tournamentMode.toString()){
-            case "SingleElimination": return createSingleEliminationTree();
+        switch(tournamentMode){
+            case SingleElimination ignored: return createSingleEliminationTree();
 
-            case "DoubleElimination": return createDoubleEliminationTree();
+            case DoubleElimination ignored: return createDoubleEliminationTree();
 
-            case "RoundRobin": return createRoundRobinTree();
+            case RoundRobin ignored: return createRoundRobinTree();
 
-            case "Swiss": return createSwissTree();
+            case Swiss ignored: return createSwissTree();
 
             default: return null;
         }
