@@ -1,14 +1,6 @@
 package com.zhaw.it.pm3.tournamentgenerator.Persistence;
 
-import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
-import com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
-
-import java.io.*;
-import java.lang.reflect.Type;
-import java.util.ArrayList;
-import java.util.List;
-
+/*
 public class PersistenceParticipant {
 
     static String filePathCSV = "src/main/resources/participantList.csv";
@@ -32,6 +24,7 @@ public class PersistenceParticipant {
         }
         return null;
     }
+
 
     private static void convertAndWriteCSVtoJSON(ArrayList<String> lines) {
         ArrayList<Player> players = new ArrayList<>();
@@ -139,3 +132,4 @@ public class PersistenceParticipant {
     }
 }
 
+*/

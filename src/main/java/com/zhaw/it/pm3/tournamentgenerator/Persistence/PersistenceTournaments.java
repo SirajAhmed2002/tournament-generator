@@ -12,32 +12,104 @@ import java.util.ArrayList;
 
 public class PersistenceTournaments {
     static String filePathJSON = "src/main/resources/tournament.json";
-    public static ArrayList<Tournament> tournaments = new ArrayList<>();
+    public static ArrayList<Tournament> currentTournaments = new ArrayList<>();
 
-    private static Tournament getTournamentFromJSON(String tournamentName) {
-        Gson gson = new Gson();
-        try (Reader reader = new FileReader(filePathJSON)) {
-            Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {}.getType();
-            ArrayList<Tournament> tournaments = gson.fromJson(reader, tournamentListType);
-            for (Tournament tournament : tournaments) {
-                if (tournament.getName().compareTo(tournamentName) == 0) {
-                    return tournament;
-                }
-            }
-        } catch (IOException e) {
-            System.out.println("File not found: " + e.getMessage());
-        }
-        return null;
-    }
-
-    private static void writeTournamentsToJSON(ArrayList<Tournament> tournaments) {
+    public static void writeTournamentsToJSON() {
         try (Writer writer = new FileWriter(filePathJSON)) {
             Gson gson = new Gson();
-            gson.toJson(tournaments, writer);
+            gson.toJson(currentTournaments, writer);
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
+
+    protected static void addTournamentToJSON(Tournament tournament) {
+        currentTournaments.add(tournament);
+        writeTournamentsToJSON();
+    }
+
+    protected static void clearTournamentsFromJSON() {
+        currentTournaments.clear();
+        writeTournamentsToJSON();
+    }
+
+    protected static void deleteTournamentFromJSON(Tournament tournament) {
+        currentTournaments.remove(tournament);
+        writeTournamentsToJSON();
+    }
+
+    public static ArrayList<Tournament> findAllTournamentsFromCreatorID(String creatorID) {
+        ArrayList<Tournament> creatorIDtournaments = new ArrayList<>();
+        Gson gson = new Gson();
+        try (Reader reader = new FileReader(filePathJSON)) {
+            Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {}.getType();
+            ArrayList<Tournament> allTournaments = gson.fromJson(reader, tournamentListType);
+            for (Tournament tournament : allTournaments) {
+                if (tournament.config.getCreatorId().compareTo(creatorID) == 0) {
+                    creatorIDtournaments.add(tournament);
+                }
+            }
+            return creatorIDtournaments;
+        } catch (IOException e) {
+            System.out.println("File not found: " + e.getMessage());
+        }
+        return creatorIDtournaments;
+    }
+
+    public static  ArrayList<Tournament> findAllTournamentBySameTournamentName(String tournamentName){
+        ArrayList<Tournament> sameTournamentNameTournaments = new ArrayList<>();
+        Gson gson = new Gson();
+        try (Reader reader = new FileReader(filePathJSON)) {
+            Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {}.getType();
+            ArrayList<Tournament> allTournaments = gson.fromJson(reader, tournamentListType);
+            for (Tournament tournament : allTournaments) {
+                if (tournament.config.getTournamentName().equals(tournamentName)) {
+                    sameTournamentNameTournaments.add(tournament);
+                }
+            }
+            return sameTournamentNameTournaments;
+        } catch (IOException e) {
+            System.out.println("File not found: " + e.getMessage());
+        }
+        return sameTournamentNameTournaments;
+    }
+
+    public static ArrayList<Tournament> findAllTournamentsFromSameTournamentMode (TournamentMode tournamentMode){
+        ArrayList<Tournament> sameTournamentModeTournaments = new ArrayList<>();
+        Gson gson = new Gson();
+        try (Reader reader = new FileReader(filePathJSON)) {
+            Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {}.getType();
+            ArrayList<Tournament> allTournaments = gson.fromJson(reader, tournamentListType);
+            for (Tournament tournament : allTournaments) {
+                if (tournament.config.getTournamentMode().equals(tournamentMode)) {
+                    sameTournamentModeTournaments.add(tournament);
+                }
+            }
+            return sameTournamentModeTournaments;
+        } catch (IOException e) {
+            System.out.println("File not found: " + e.getMessage());
+        }
+        return sameTournamentModeTournaments;
+    }
+
+    public static ArrayList<Tournament> findAllTournamentsFromSameGame (String game){
+        ArrayList<Tournament> sameGameTournaments = new ArrayList<>();
+        Gson gson = new Gson();
+        try (Reader reader = new FileReader(filePathJSON)) {
+            Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {}.getType();
+            ArrayList<Tournament> allTournaments = gson.fromJson(reader, tournamentListType);
+            for (Tournament tournament : allTournaments) {
+                if (tournament.config.getGame().equals(game)) {
+                    sameGameTournaments.add(tournament);
+                }
+            }
+            return sameGameTournaments;
+        } catch (IOException e) {
+            System.out.println("File not found: " + e.getMessage());
+        }
+        return sameGameTournaments;
+    }
+
 
 
     public static void main(String[] args) {
@@ -45,19 +117,19 @@ public class PersistenceTournaments {
         teams.add(new Team("Team 1"));
         teams.add(new Team("Team 2"));
         teams.add(new Team("Team 3"));
-        TournamentMode tournamentMode = new TournamentMode(){};
 
         Tournament tournament1 = new Tournament();
+        tournament1.config.setTournamentName("Tournament1");
+        tournament1.config.setCreatorId("Creator1");
 
         Tournament tournament2 = new Tournament();
+        tournament2.config.setTournamentName("Tournament2");
+        tournament2.config.setCreatorId("Creator2");
 
-        tournaments.add(tournament1);
-        tournaments.add(tournament2);
+        currentTournaments.add(tournament1);
+        currentTournaments.add(tournament2);
 
-        writeTournamentsToJSON(tournaments);
+        writeTournamentsToJSON();
 
-        Tournament tournament = getTournamentFromJSON("Tournament2");
-
-        System.out.println(tournament.getName());
     }
 }
