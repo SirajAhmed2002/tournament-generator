@@ -19,7 +19,7 @@ public class Team {
         return name;
     }
 
-    public ArrayList<Player> getTeamMember() {
+    public ArrayList<Player> getTeamMembers() {
         return players;
     }
 
@@ -53,6 +53,10 @@ public class Team {
 
     public int getTeamSize() {
         return players.size();
+    }
+
+    public Player getTeamMember(Player player) {
+        return players.stream().filter(tempPlayer -> tempPlayer.getName().equals(player.getName())).findFirst().orElse(null);
     }
 
     public String getTeamCapacity() {

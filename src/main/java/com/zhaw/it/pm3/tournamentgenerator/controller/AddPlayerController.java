@@ -2,6 +2,7 @@ package com.zhaw.it.pm3.tournamentgenerator.controller;
 
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Player;
 import com.zhaw.it.pm3.tournamentgenerator.Persons.Team;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -59,5 +60,8 @@ public class AddPlayerController{
     private void exitPlayerEditor() {
         Stage stage = (Stage) playerName.getScene().getWindow();
         stage.close();
+    }
+
+    public void exit(ActionEvent actionEvent) {
     }
 }

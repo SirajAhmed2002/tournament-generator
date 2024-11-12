@@ -1,13 +1,9 @@
 package com.zhaw.it.pm3.tournamentgenerator.Domain;
 
 import com.zhaw.it.pm3.tournamentgenerator.Configurations.Config;
-import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.TournamentMode;
-import com.zhaw.it.pm3.tournamentgenerator.Persons.Team;
 import com.zhaw.it.pm3.tournamentgenerator.Services.Database;
 import com.zhaw.it.pm3.tournamentgenerator.Services.MessageCaster;
 import com.zhaw.it.pm3.tournamentgenerator.UI.Leaderboard;
-
-import java.util.ArrayList;
 
 public class Tournament {
   
@@ -17,7 +13,7 @@ public class Tournament {
     // todo private final ScoreKeeper   scoreKeeper = new ScoreKeeper(tournamentName);
     private final Database                  db = new Database();
     private TournamentGenerator             tournamentGenerator;
-    public Config                          config = new Config();
+    public final Config                          config = new Config();
 
     private int                             roundsPlayed = 0;
 
