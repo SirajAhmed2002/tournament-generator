@@ -5,50 +5,83 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #f0f4f8;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.zhaw.it.pm3.tournamentgenerator.controller.CreateNewTournamentUIController">
+<AnchorPane prefHeight="800.0" prefWidth="600.0" style="-fx-background-color: #FFFFFF;"
+            xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.zhaw.it.pm3.tournamentgenerator.controller.CreateNewTournamentUIController">
 
-    <VBox alignment="CENTER" prefHeight="360.0" prefWidth="557.0" spacing="15.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
+    <ScrollPane fitToWidth="true" fitToHeight="true"
+                AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+                AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0"
+                style="-fx-background-color: transparent;">
 
-        <!-- Dropdown menu for "Spiel" -->
-        <ComboBox fx:id="gameComboBox" promptText="Spiel" style="-fx-background-color: #e0e6ed; -fx-font-size: 14px; -fx-padding: 5;">
-            <items>
-                <FXCollections fx:factory="observableArrayList">
-                    <String fx:value="Fussball" />
-                </FXCollections>
-            </items>
-        </ComboBox>
+        <VBox alignment="TOP_CENTER" spacing="25" style="-fx-padding: 40;">
 
-        <!-- Dropdown menu for "Turnierart" -->
-        <ComboBox fx:id="tournamentTypeComboBox" promptText="Turnierart" style="-fx-background-color: #e0e6ed; -fx-font-size: 14px; -fx-padding: 5;">
-            <items>
-                <FXCollections fx:factory="observableArrayList">
-                    <String fx:value="Standart" />
-                </FXCollections>
-            </items>
-        </ComboBox>
+            <!-- Title -->
+            <Label text="Create New Tournament" style="-fx-font-size: 26px; -fx-text-fill: #2E3440;" />
 
-        <!-- Input field for "Anzahl Teams" with label -->
-        <HBox alignment="CENTER" spacing="10.0">
-            <Label text="Anzahl Teams" style="-fx-font-size: 14px; -fx-text-fill: #333;" />
-            <TextField fx:id="teamCountTextField" prefWidth="120.0" promptText="z.B. 2, 4, 8..." style="-fx-background-color: #e0e6ed; -fx-font-size: 14px; -fx-padding: 5;" />
-        </HBox>
+            <!-- Game Selection -->
+            <VBox spacing="10">
+                <Label text="Game" style="-fx-font-size: 14px; -fx-text-fill: #4C566A;" />
+                <ComboBox fx:id="gameComboBox" promptText="Select Game"
+                          style="-fx-background-color: #ECEFF4; -fx-border-color: #D8DEE9; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 6; -fx-font-size: 14px;">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Football" />
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+            </VBox>
 
-        <!-- Input field for "Turnierveranstalter" with label -->
-        <HBox alignment="CENTER" spacing="10.0">
-            <Label text="Turnierveranstalter:" style="-fx-font-size: 14px; -fx-text-fill: #333;" />
-            <TextField fx:id="creatorIdTextField" prefWidth="120.0" promptText="z.B. Frank Müller" style="-fx-background-color: #e0e6ed; -fx-font-size: 14px; -fx-padding: 5;" />
-        </HBox>
+            <!-- Tournament Type Selection -->
+            <VBox spacing="10">
+                <Label text="Tournament Type" style="-fx-font-size: 14px; -fx-text-fill: #4C566A;" />
+                <ComboBox fx:id="tournamentTypeComboBox" promptText="Select Type"
+                          style="-fx-background-color: #ECEFF4; -fx-border-color: #D8DEE9; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 6; -fx-font-size: 14px;">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Standard" />
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+            </VBox>
 
-        <!-- Input field for "Turniername" with label -->
-        <HBox alignment="CENTER" spacing="10.0">
-            <Label text="Turniername:" style="-fx-font-size: 14px; -fx-text-fill: #333;" />
-            <TextField fx:id="tournamentNameTextField" prefWidth="120.0" promptText="z.B. 2. Herrenliga U23" style="-fx-background-color: #e0e6ed; -fx-font-size: 14px; -fx-padding: 5;" />
-        </HBox>
+            <!-- Number of Teams -->
+            <VBox spacing="10">
+                <Label text="Number of Teams" style="-fx-font-size: 14px; -fx-text-fill: #4C566A;" />
+                <TextField fx:id="teamCountTextField" promptText="e.g., 2, 4, 8..."
+                           style="-fx-background-color: #ECEFF4; -fx-border-color: #D8DEE9; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 6; -fx-font-size: 14px;" />
+            </VBox>
 
-        <!-- "Spieler erfassen" button -->
-        <Button fx:id="addPlayerButton" text="Spieler erfassen" onAction="#switchToAddPlayers" style="-fx-background-color: #8FBC8F; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10;" />
+            <!-- Number of Groups -->
+            <VBox spacing="10">
+                <Label text="Number of Groups" style="-fx-font-size: 14px; -fx-text-fill: #4C566A;" />
+                <TextField fx:id="groupCountTextField" promptText="e.g., 2, 4, 8..."
+                           style="-fx-background-color: #ECEFF4; -fx-border-color: #D8DEE9; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 6; -fx-font-size: 14px;" />
+            </VBox>
 
-        <!-- "Bestätigen" button at the bottom -->
-        <Button fx:id="confirmButton" prefHeight="30.0" prefWidth="100.0" text="Bestätigen" onAction="#switchToTreeUI" style="-fx-background-color: #556B2F; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 5;" />
-    </VBox>
+            <!-- Tournament Creator -->
+            <VBox spacing="10">
+                <Label text="Tournament Creator" style="-fx-font-size: 14px; -fx-text-fill: #4C566A;" />
+                <TextField fx:id="creatorIdTextField" promptText="e.g., John Doe"
+                           style="-fx-background-color: #ECEFF4; -fx-border-color: #D8DEE9; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 6; -fx-font-size: 14px;" />
+            </VBox>
+
+            <!-- Tournament Name -->
+            <VBox spacing="10">
+                <Label text="Tournament Name" style="-fx-font-size: 14px; -fx-text-fill: #4C566A;" />
+                <TextField fx:id="tournamentNameTextField" promptText="e.g., 2nd Division U23"
+                           style="-fx-background-color: #ECEFF4; -fx-border-color: #D8DEE9; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 6; -fx-font-size: 14px;" />
+            </VBox>
+
+            <!-- Buttons -->
+            <HBox alignment="CENTER" spacing="20" style="-fx-padding: 20 0 0 0;">
+                <Button fx:id="addPlayerButton" text="Add Players" onAction="#switchToPlayerAssignment"
+                        style="-fx-background-color: #5E81AC; -fx-text-fill: #ECEFF4; -fx-font-size: 14px; -fx-padding: 10 30; -fx-background-radius: 4;" />
+                <Button fx:id="confirmButton" text="Confirm" onAction="#switchToPlayerAssignment"
+                        style="-fx-background-color: #A3BE8C; -fx-text-fill: #ECEFF4; -fx-font-size: 14px; -fx-padding: 10 30; -fx-background-radius: 4;" />
+            </HBox>
+
+        </VBox>
+    </ScrollPane>
 </AnchorPane>

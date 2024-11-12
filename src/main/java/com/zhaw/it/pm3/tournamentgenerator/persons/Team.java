@@ -1,25 +1,24 @@
-package com.zhaw.it.pm3.tournamentgenerator.Persons;
+package com.zhaw.it.pm3.tournamentgenerator.persons;
 
-import java.util.ArrayList;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 public class Team {
 
-    private String name;
-
     private int points;
-
-    private ArrayList<Player> players = new ArrayList<>();
+    private String name;
+    private ObservableList<Player> players;
 
     public Team(String name) {
         this.name = name;
-        this.points = 0;
+        this.players = FXCollections.observableArrayList();
     }
 
     public String getName() {
         return name;
     }
 
-    public ArrayList<Player> getTeamMember() {
+    public ObservableList<Player> getPlayers() {
         return players;
     }
 
@@ -27,7 +26,7 @@ public class Team {
         this.name = name;
     }
 
-    public void setPlayers(ArrayList<Player> players) {
+    public void setPlayers(ObservableList<Player> players) {
         this.players = players;
     }
 
@@ -66,5 +65,4 @@ public class Team {
                 ", players=" + players +
                 '}';
     }
-
 }

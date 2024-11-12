@@ -1,10 +1,4 @@
-package com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes;
-
-import com.zhaw.it.pm3.tournamentgenerator.Domain.Match;
-import com.zhaw.it.pm3.tournamentgenerator.Domain.TournamentTree;
-import com.zhaw.it.pm3.tournamentgenerator.Persons.Team;
-
-import java.util.ArrayList;
+package com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes;
 
 public class SingleElimination extends TournamentMode {
 

@@ -1,8 +1,8 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
-import com.zhaw.it.pm3.tournamentgenerator.Domain.Match;
-import com.zhaw.it.pm3.tournamentgenerator.Domain.Tournament;
-import com.zhaw.it.pm3.tournamentgenerator.Domain.TournamentTree;
-import com.zhaw.it.pm3.tournamentgenerator.Persons.Team;
+import com.zhaw.it.pm3.tournamentgenerator.domain.Match;
+import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
+import com.zhaw.it.pm3.tournamentgenerator.domain.TournamentTree;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import javafx.application.Platform;
 import javafx.scene.layout.Pane;
 import org.junit.jupiter.api.BeforeAll;
