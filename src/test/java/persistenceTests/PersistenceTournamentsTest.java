@@ -2,75 +2,123 @@ package persistenceTests;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
+import com.zhaw.it.pm3.tournamentgenerator.Configurations.Config;
 import com.zhaw.it.pm3.tournamentgenerator.Domain.Tournament;
 import com.zhaw.it.pm3.tournamentgenerator.Persistence.PersistenceTournaments;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
 
-import java.io.FileReader;
-import java.io.FileWriter;
+import java.io.IOException;
 import java.io.Reader;
-import java.io.Writer;
+import java.io.StringReader;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.mockito.Mockito.*;
 
-class PersistenceTournamentsTest {
-
-    @Mock
-    private Gson gson;
-
-    @Mock
-    private FileReader fileReader;
-
-    @Mock
-    private FileWriter fileWriter;
-
-    private PersistenceTournaments persistenceTournaments;
+public class PersistenceTournamentsTest {
 
     @BeforeEach
     void setUp() {
-        MockitoAnnotations.openMocks(this);
-        persistenceTournaments = new PersistenceTournaments();
+        // Clear the currentTournaments list before each test
+        PersistenceTournaments.currentTournaments.clear();
     }
 
     @Test
-    void testWriteTournamentsToJSON() throws Exception {
-        ArrayList<Tournament> tournaments = new ArrayList<>();
-        tournaments.add(new Tournament());
-        tournaments.add(new Tournament());
-
-        try (Writer writer = fileWriter) {
-            doNothing().when(gson).toJson(tournaments, writer);
-            PersistenceTournaments.writeTournamentsToJSON();
-            verify(gson, times(1)).toJson(tournaments, writer);
-        }
-    }
-
-    @Test
-    void testGetTournamentFromJSON() throws Exception {
-        String tournamentName = "Tournament1";
-        ArrayList<Tournament> tournaments = new ArrayList<>();
+    void testAddTournamentToJSON() {
         Tournament tournament = new Tournament();
-        tournament.config.setTournamentName(tournamentName);
-        tournaments.add(tournament);
+        tournament.config.setTournamentName("TestTournament");
+        tournament.config.setCreatorId("TestCreator");
 
-        try (Reader reader = fileReader) {
-            Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {}.getType();
-            when(gson.fromJson(reader, tournamentListType)).thenReturn(tournaments);
+        PersistenceTournaments.addTournamentToJSON(tournament);
 
-            Tournament result = PersistenceTournaments.findAllTournamentBySameTournamentName(tournamentName).getFirst();
-            assertNotNull(result);
-            assertEquals(tournamentName, result.config.getTournamentName());
-        }
+        assertEquals(1, PersistenceTournaments.currentTournaments.size());
+        assertEquals("TestTournament", PersistenceTournaments.currentTournaments.get(0).config.getTournamentName());
     }
 
-    // Add more tests for other methods as needed
+    @Test
+    void testFindAllTournamentBySameTournamentName() throws IOException {
+        PersistenceTournaments.clearTournamentsFromJSON();
 
+        // Mock data
+        Tournament tournament1 = new Tournament();
+        tournament1.config = new Config(); // Ensure config is initialized
+        tournament1.config.setTournamentName("Tournament1");
 
+        Tournament tournament2 = new Tournament();
+        tournament2.config = new Config(); // Ensure config is initialized
+        tournament2.config.setTournamentName("Tournament2");
+
+        // Add mock data to currentTournaments
+        PersistenceTournaments.addTournamentToJSON(tournament1);
+        PersistenceTournaments.addTournamentToJSON(tournament2);
+
+        // Call the method under test
+        ArrayList<Tournament> result = PersistenceTournaments.findAllTournamentBySameTournamentName("Tournament1");
+
+        // Verify the result
+        assertEquals(1, result.size());
+        assertEquals("Tournament1", result.get(0).config.getTournamentName());
+    }
+
+    @Test
+    void testDeleteTournamentFromJSON() {
+        Tournament tournament = new Tournament();
+        tournament.config.setTournamentName("ToDelete");
+
+        PersistenceTournaments.currentTournaments.add(tournament);
+        assertEquals(1, PersistenceTournaments.currentTournaments.size());
+
+        PersistenceTournaments.deleteTournamentFromJSON(tournament);
+        assertEquals(0, PersistenceTournaments.currentTournaments.size());
+    }
+
+    @Test
+    void testClearTournamentsFromJSON() {
+        Tournament tournament1 = new Tournament();
+        tournament1.config.setTournamentName("Tournament1");
+
+        Tournament tournament2 = new Tournament();
+        tournament2.config.setTournamentName("Tournament2");
+
+        PersistenceTournaments.addTournamentToJSON(tournament1);
+        PersistenceTournaments.addTournamentToJSON(tournament2);
+
+        assertEquals(2, PersistenceTournaments.currentTournaments.size());
+
+        PersistenceTournaments.clearTournamentsFromJSON();
+        assertEquals(0, PersistenceTournaments.currentTournaments.size());
+    }
+
+    @Test
+    void testFindAllTournamentsFromCreatorID() throws IOException {
+        PersistenceTournaments.clearTournamentsFromJSON();
+
+        Tournament tournament1 = new Tournament();
+        tournament1.config = new Config();
+        tournament1.config.setCreatorId("Creator1");
+
+        Tournament tournament2 = new Tournament();
+        tournament2.config = new Config();
+        tournament2.config.setCreatorId("Creator2");
+
+        PersistenceTournaments.addTournamentToJSON(tournament1);
+        PersistenceTournaments.addTournamentToJSON(tournament2);
+
+        Gson gson = new Gson();
+        Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {}.getType();
+
+        String json = gson.toJson(PersistenceTournaments.currentTournaments);
+        try (Reader reader = new StringReader(json)) {
+            ArrayList<Tournament> allTournaments = gson.fromJson(reader, tournamentListType);
+
+            // Set the currentTournaments list
+            PersistenceTournaments.currentTournaments = allTournaments;
+
+            ArrayList<Tournament> result = PersistenceTournaments.findAllTournamentsFromCreatorID("Creator1");
+
+            assertEquals(1, result.size());
+            assertEquals("Creator1", result.get(0).config.getCreatorId());
+        }
+    }
 }

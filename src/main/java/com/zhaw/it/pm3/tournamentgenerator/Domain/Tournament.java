@@ -17,7 +17,7 @@ public class Tournament {
     // todo private final ScoreKeeper   scoreKeeper = new ScoreKeeper(tournamentName);
     private final Database                  db = new Database();
     private TournamentGenerator             tournamentGenerator;
-    public final Config                          config = new Config();
+    public Config                          config = new Config();
 
     private int                             roundsPlayed = 0;
 

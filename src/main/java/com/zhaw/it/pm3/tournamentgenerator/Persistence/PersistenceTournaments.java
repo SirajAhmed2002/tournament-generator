@@ -23,17 +23,17 @@ public class PersistenceTournaments {
         }
     }
 
-    protected static void addTournamentToJSON(Tournament tournament) {
+    public static void addTournamentToJSON(Tournament tournament) {
         currentTournaments.add(tournament);
         writeTournamentsToJSON();
     }
 
-    protected static void clearTournamentsFromJSON() {
+    public static void clearTournamentsFromJSON() {
         currentTournaments.clear();
         writeTournamentsToJSON();
     }
 
-    protected static void deleteTournamentFromJSON(Tournament tournament) {
+    public static void deleteTournamentFromJSON(Tournament tournament) {
         currentTournaments.remove(tournament);
         writeTournamentsToJSON();
     }
@@ -45,7 +45,7 @@ public class PersistenceTournaments {
             Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {}.getType();
             ArrayList<Tournament> allTournaments = gson.fromJson(reader, tournamentListType);
             for (Tournament tournament : allTournaments) {
-                if (tournament.config.getCreatorId().compareTo(creatorID) == 0) {
+                if (tournament.config.getCreatorId() != null && tournament.config.getCreatorId().compareTo(creatorID) == 0) {
                     creatorIDtournaments.add(tournament);
                 }
             }
@@ -56,20 +56,19 @@ public class PersistenceTournaments {
         return creatorIDtournaments;
     }
 
-    public static  ArrayList<Tournament> findAllTournamentBySameTournamentName(String tournamentName){
+    public static ArrayList<Tournament> findAllTournamentBySameTournamentName(String tournamentName) {
         ArrayList<Tournament> sameTournamentNameTournaments = new ArrayList<>();
         Gson gson = new Gson();
         try (Reader reader = new FileReader(filePathJSON)) {
             Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {}.getType();
             ArrayList<Tournament> allTournaments = gson.fromJson(reader, tournamentListType);
             for (Tournament tournament : allTournaments) {
-                if (tournament.config.getTournamentName().equals(tournamentName)) {
+                if (tournament.config.getTournamentName() != null && tournament.config.getTournamentName().equals(tournamentName)) {
                     sameTournamentNameTournaments.add(tournament);
                 }
             }
-            return sameTournamentNameTournaments;
         } catch (IOException e) {
-            System.out.println("File not found: " + e.getMessage());
+            System.err.println("File not found: " + e.getMessage());
         }
         return sameTournamentNameTournaments;
     }
@@ -81,7 +80,7 @@ public class PersistenceTournaments {
             Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {}.getType();
             ArrayList<Tournament> allTournaments = gson.fromJson(reader, tournamentListType);
             for (Tournament tournament : allTournaments) {
-                if (tournament.config.getTournamentMode().equals(tournamentMode)) {
+                if (tournament.config.getTournamentMode() != null && tournament.config.getTournamentMode().equals(tournamentMode)) {
                     sameTournamentModeTournaments.add(tournament);
                 }
             }
@@ -99,7 +98,7 @@ public class PersistenceTournaments {
             Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {}.getType();
             ArrayList<Tournament> allTournaments = gson.fromJson(reader, tournamentListType);
             for (Tournament tournament : allTournaments) {
-                if (tournament.config.getGame().equals(game)) {
+                if (tournament.config.getGame() != null && tournament.config.getGame().equals(game)) {
                     sameGameTournaments.add(tournament);
                 }
             }
@@ -131,5 +130,10 @@ public class PersistenceTournaments {
 
         writeTournamentsToJSON();
 
+        ArrayList<Tournament> tournaments = findAllTournamentBySameTournamentName("Tournament1");
+
+        for (Tournament tournament : tournaments){
+            System.out.println(tournament.config.getTournamentName());
+        }
     }
 }
