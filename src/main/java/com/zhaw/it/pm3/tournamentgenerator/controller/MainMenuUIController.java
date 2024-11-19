@@ -32,4 +32,18 @@ public class MainMenuUIController extends BaseMainController {
         Stage stage = (Stage) exitButton.getScene().getWindow();
         stage.close();
     }
+
+    public void showTree(ActionEvent actionEvent) {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/treeUI.fxml"));
+
+        try {
+            Pane pageRoot = loader.load();
+            TreeUIController controller = loader.getController();
+            controller.setTournament(null);
+            openNextPage(loader, actionEvent, pageRoot);
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

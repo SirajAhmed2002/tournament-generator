@@ -10,7 +10,7 @@ public class Tournament {
     private TournamentTree                  tournamentTree;
 
     private final MessageCaster             caster = new MessageCaster();
-    // todo private final ScoreKeeper   scoreKeeper = new ScoreKeeper(tournamentName);
+    //private final ScoreKeeper             scoreKeeper = new ScoreKeeper(tournamentName);
     private final Database                  db = new Database();
     private TournamentGenerator             tournamentGenerator;
     public Config                          config = new Config();
