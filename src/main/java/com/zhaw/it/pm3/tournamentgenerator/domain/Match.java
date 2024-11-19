@@ -21,8 +21,8 @@ public class Match {
     }
 
     public Match() {
-        this.team1 = new Team(null); // Muss noch geändert werden
-        this.team2 = new Team(null); // Muss noch geändert werden
+        this.team1 = new Team("TBD"); // Muss noch geändert werden
+        this.team2 = new Team("TBD"); // Muss noch geändert werden
         this.team1Score = 0;
         this.team2Score = 0;
         this.isPlayed = false;
