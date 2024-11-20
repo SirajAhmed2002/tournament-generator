@@ -6,7 +6,6 @@ import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
 import com.zhaw.it.pm3.tournamentgenerator.domain.TournamentTree;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
@@ -22,6 +21,7 @@ public class TreeUIController extends BaseMainController {
 
     private double boxWidth = 100;
     private double boxHeight = 50;
+
     private double verticalSpacing = 20;
     private double horizontalSpacing = 100;
     private ObservableList<Team> unassignedTeams;
@@ -29,7 +29,7 @@ public class TreeUIController extends BaseMainController {
     private Tournament tournament;
 
     public void setTournament(Tournament tournament) {
-            this.tournament = createMockTournament();
+            this.tournament = createMockTournament4();
 
 
         // Check if the Tournament object is not null
@@ -46,6 +46,11 @@ public class TreeUIController extends BaseMainController {
             return;
         }
 
+        int numberOfRounds = this.tournament.getTournamentTree().getNumberOfRounds();
+        //Dynamically set Pane size
+        tournamentPane.setPrefWidth(numberOfRounds * 266);
+        tournamentPane.setPrefHeight(numberOfRounds * 200);
+
         // Draw the tournament tree based on the rounds
         drawTournamentTree(rounds);
     }
@@ -58,7 +63,7 @@ public class TreeUIController extends BaseMainController {
         return tournamentPane;
     }
 
-    private Tournament createMockTournament() {
+    private Tournament createMockTournament3() {
         Tournament mockTournament = new Tournament();
         TournamentTree mockTree = new TournamentTree();
 
@@ -113,6 +118,97 @@ public class TreeUIController extends BaseMainController {
         return mockTournament;
     }
 
+    private Tournament createMockTournament4() {
+        Tournament mockTournament = new Tournament();
+        TournamentTree mockTree = new TournamentTree();
+
+        Team team1 = new Team("Team 1");
+        Team team2 = new Team("Team 2");
+        Team team3 = new Team("Team 3");
+        Team team4 = new Team("Team 4");
+        Team team5 = new Team("Team 5");
+        Team team6 = new Team("Team 6");
+        Team team7 = new Team("Team 7");
+        Team team8 = new Team("Team 8");
+        Team team9 = new Team("Team 9");
+        Team team10 = new Team("Team 10");
+        Team team11 = new Team("Team 11");
+        Team team12 = new Team("Team 12");
+        Team team13 = new Team("Team 13");
+        Team team14 = new Team("Team 14");
+        Team team15 = new Team("Team 15");
+        Team team16 = new Team("Team 16");
+
+        Match match1 = new Match(team1, team2);
+        Match match2 = new Match(team3, team4);
+        Match match3 = new Match(team5, team6);
+        Match match4 = new Match(team7, team8);
+        Match match5 = new Match(team9, team10);
+        Match match6 = new Match(team11, team12);
+        Match match7 = new Match(team13, team14);
+        Match match8 = new Match(team15, team16);
+
+        Match quarterFinalLeft1 = new Match();
+        Match quarterFinalRight1 = new Match();
+        Match quarterFinalLeft2 = new Match();
+        Match quarterFinalRight2 = new Match();
+
+        Match semiFinalLeft = new Match();
+        Match semiFinalRight = new Match();
+
+        Match finalMatch = new Match();
+
+        match1.setNextMatch(quarterFinalLeft1);
+        match2.setNextMatch(quarterFinalLeft1);
+        match3.setNextMatch(quarterFinalLeft2);
+        match4.setNextMatch(quarterFinalLeft2);
+        match5.setNextMatch(quarterFinalRight1);
+        match6.setNextMatch(quarterFinalRight1);
+        match7.setNextMatch(quarterFinalRight2);
+        match8.setNextMatch(quarterFinalRight2);
+
+        quarterFinalLeft1.setNextMatch(semiFinalLeft);
+        quarterFinalLeft2.setNextMatch(semiFinalLeft);
+        quarterFinalRight1.setNextMatch(semiFinalRight);
+        quarterFinalRight2.setNextMatch(semiFinalRight);
+
+        semiFinalLeft.setNextMatch(finalMatch);
+        semiFinalRight.setNextMatch(finalMatch);
+
+        ArrayList<Match> firstRound = new ArrayList<>();
+        firstRound.add(match1);
+        firstRound.add(match2);
+        firstRound.add(match3);
+        firstRound.add(match4);
+        firstRound.add(match5);
+        firstRound.add(match6);
+        firstRound.add(match7);
+        firstRound.add(match8);
+
+        ArrayList<Match> secondRound = new ArrayList<>();
+        secondRound.add(quarterFinalLeft1);
+        secondRound.add(quarterFinalLeft2);
+        secondRound.add(quarterFinalRight1);
+        secondRound.add(quarterFinalRight2);
+
+        ArrayList<Match> thirdRound = new ArrayList<>();
+        thirdRound.add(semiFinalLeft);
+        thirdRound.add(semiFinalRight);
+
+        ArrayList<Match> finalRound = new ArrayList<>();
+        finalRound.add(finalMatch);
+
+        ArrayList<ArrayList<Match>> rounds = new ArrayList<>();
+        rounds.add(firstRound);
+        rounds.add(secondRound);
+        rounds.add(thirdRound);
+        rounds.add(finalRound);
+
+        mockTree.setMatches(rounds);
+        mockTournament.setTournamentTree(mockTree);
+
+        return mockTournament;
+    }
 
     private void drawTournamentTree(ArrayList<ArrayList<Match>> rounds) {
         tournamentPane.getChildren().clear(); // Clear previous contents
@@ -136,7 +232,7 @@ public class TreeUIController extends BaseMainController {
             double xRight = centerX + xDifferencePerRound - boxWidth/2;
 
             // Calculate vertical spacing between matches
-            double ySpacing = paneHeight / matchesInRound;
+            double ySpacing = paneHeight / ((double) matchesInRound /2);
 
             //Final Round
             if (roundIndex == totalRounds - 1) {
@@ -147,7 +243,7 @@ public class TreeUIController extends BaseMainController {
             //Draw Left Side
             for (int matchIndex = 0; matchIndex < matchesInRound/2; matchIndex++) {
                 Match match = matches.get(matchIndex);
-                double y = ySpacing * (matchIndex + 1);
+                double y = (-ySpacing/2) + ySpacing * (matchIndex + 1);
 
                 // Draw matches on both sides
                 drawMatch(match, xLeft, y);
@@ -161,7 +257,7 @@ public class TreeUIController extends BaseMainController {
             //Draw right side
             for (int matchIndex = matchesInRound/2; matchIndex < matchesInRound; matchIndex++) {
                 Match match = matches.get(matchIndex);
-                double y = ySpacing * ((matchIndex-matchesInRound/2) + 1);
+                double y = (-ySpacing/2) + ySpacing * ((matchIndex- (double) matchesInRound /2) + 1);
                 // Draw matches on both sides
                 drawMatch(match, xRight, y);
 

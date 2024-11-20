@@ -8,7 +8,7 @@
 <AnchorPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.zhaw.it.pm3.tournamentgenerator.controller.TreeUIController">
-    <Pane fx:id="tournamentPane" layoutX="0.0" layoutY="0.0" prefWidth="800.0" prefHeight="600.0"/>
-    <TextArea fx:id="errorTextArea" layoutX="10.0" layoutY="610.0" prefWidth="780.0" prefHeight="80.0"
-              editable="false"/>
+    <Pane fx:id="tournamentPane" layoutX="0.0" layoutY="0.0" prefHeight="600.0"/>
+<!--    <TextArea fx:id="errorTextArea" layoutX="10.0" layoutY="610.0" prefWidth="780.0" prefHeight="80.0"-->
+<!--              editable="false"/>-->
 </AnchorPane>
