@@ -12,12 +12,15 @@ import javafx.scene.layout.VBox;
 import javafx.scene.shape.Line;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class TreeUIController extends BaseMainController {
 
     @FXML
     private Pane tournamentPane;
+    private Match finalMatch;
 
     private double boxWidth = 100;
     private double boxHeight = 50;
@@ -213,6 +216,8 @@ public class TreeUIController extends BaseMainController {
     private void drawTournamentTree(ArrayList<ArrayList<Match>> rounds) {
         tournamentPane.getChildren().clear(); // Clear previous contents
 
+        Map<Match, double[]> matchPositions = new HashMap<>();
+
         double paneWidth = tournamentPane.getPrefWidth();
         double paneHeight = tournamentPane.getPrefHeight();
 
@@ -220,55 +225,129 @@ public class TreeUIController extends BaseMainController {
         double centerY = paneHeight / 2;
 
         int totalRounds = rounds.size();
-        double xSpacing = paneWidth / (2*rounds.size()-1);
+        double xSpacing = paneWidth / (2 * rounds.size() - 1);
 
         for (int roundIndex = 0; roundIndex < totalRounds; roundIndex++) {
             List<Match> matches = rounds.get(roundIndex);
             int matchesInRound = matches.size();
-            double xDifferencePerRound = xSpacing * ((totalRounds-1) - roundIndex);
+            double xDifferencePerRound = xSpacing * ((totalRounds - 1) - roundIndex);
 
-            // Calculate horizontal spacing per round
-            double xLeft = centerX - xDifferencePerRound - boxWidth/2;
-            double xRight = centerX + xDifferencePerRound - boxWidth/2;
+            // Calculate horizontal positions for left and right
+            double xLeft = centerX - xDifferencePerRound - boxWidth / 2;
+            double xRight = centerX + xDifferencePerRound - boxWidth / 2;
 
             // Calculate vertical spacing between matches
-            double ySpacing = paneHeight / ((double) matchesInRound /2);
+            double ySpacing = paneHeight / ((double) matchesInRound / 2);
 
-            //Final Round
+            // Final Round
             if (roundIndex == totalRounds - 1) {
                 // Final round, draw the match in the center
-                drawMatch(matches.get(0), centerX - boxWidth / 2, centerY);
-                break;
+                double x = centerX - boxWidth / 2;
+                double y = centerY - boxHeight / 2;
+                Match finalMatch = matches.get(0);
+                drawMatch(finalMatch, x, y);
+                matchPositions.put(finalMatch, new double[]{x, y});
+                this.finalMatch = finalMatch; // Store reference to the final match
+                continue;
             }
-            //Draw Left Side
-            for (int matchIndex = 0; matchIndex < matchesInRound/2; matchIndex++) {
+
+            // Draw Left Side
+            for (int matchIndex = 0; matchIndex < matchesInRound / 2; matchIndex++) {
                 Match match = matches.get(matchIndex);
-                double y = (-ySpacing/2) + ySpacing * (matchIndex + 1);
+                double y = (-ySpacing / 2) + ySpacing * (matchIndex + 1);
+                double x = xLeft;
 
-                // Draw matches on both sides
-                drawMatch(match, xLeft, y);
-
-                // Connect to the next match
-                double nextY = ySpacing * (((double) matchIndex / 2) + 1);
-
-                // Line to the next round (left)
-//                drawLine(xLeft + boxWidth, y + boxHeight / 2, xLeft + boxWidth + horizontalSpacing, nextY + boxHeight / 2);
+                // Draw match box
+                drawMatch(match, x, y);
+                matchPositions.put(match, new double[]{x, y});
             }
-            //Draw right side
-            for (int matchIndex = matchesInRound/2; matchIndex < matchesInRound; matchIndex++) {
+
+            // Draw Right Side
+            for (int matchIndex = matchesInRound / 2; matchIndex < matchesInRound; matchIndex++) {
                 Match match = matches.get(matchIndex);
-                double y = (-ySpacing/2) + ySpacing * ((matchIndex- (double) matchesInRound /2) + 1);
-                // Draw matches on both sides
-                drawMatch(match, xRight, y);
+                double y = (-ySpacing / 2) + ySpacing * ((matchIndex - matchesInRound / 2) + 1);
+                double x = xRight;
 
-                // Connect to the next match
-                double nextY = ySpacing * (((double) matchIndex / 2) + 1);
+                // Draw match box
+                drawMatch(match, x, y);
+                matchPositions.put(match, new double[]{x, y});
+            }
+        }
 
-                // Line to the next round (right)
-//                drawLine(xRight, y + boxHeight / 2, xRight - horizontalSpacing, nextY + boxHeight / 2);
+        // Now, draw lines between matches
+        for (ArrayList<Match> round : rounds) {
+            for (Match match : round) {
+                Match nextMatch = match.getNextMatch();
+                if (nextMatch != null) {
+                    double[] startPos = matchPositions.get(match);
+                    double[] endPos = matchPositions.get(nextMatch);
+
+                    if (startPos != null && endPos != null) {
+                        double startX, startY, endX, endY;
+
+                        // Determine side of the current match
+                        if (startPos[0] < centerX) {
+                            // Left side match
+                            startX = startPos[0] + boxWidth; // Right edge of current box
+                            startY = startPos[1] + boxHeight / 2;
+                        } else if (startPos[0] > centerX) {
+                            // Right side match
+                            startX = startPos[0]; // Left edge of current box
+                            startY = startPos[1] + boxHeight / 2;
+                        } else {
+                            // Center match (final match)
+                            continue; // No lines starting from the center match
+                        }
+
+                        // Determine end position
+                        if (nextMatch.equals(finalMatch)) {
+                            // Next match is the final match
+                            if (startPos[0] < centerX) {
+                                // Coming from left side
+                                endX = endPos[0]; // Left edge of final box
+                                endY = endPos[1] + boxHeight / 2;
+                            } else {
+                                // Coming from right side
+                                endX = endPos[0] + boxWidth; // Right edge of final box
+                                endY = endPos[1] + boxHeight / 2;
+                            }
+                        } else {
+                            // Next match is not the final match
+                            if (endPos[0] < centerX) {
+                                // Next match is on the left side
+                                endX = endPos[0]; // Left edge of next box
+                                endY = endPos[1] + boxHeight / 2;
+                            } else if (endPos[0] > centerX) {
+                                // Next match is on the right side
+                                endX = endPos[0] + boxWidth; // Right edge of next box
+                                endY = endPos[1] + boxHeight / 2;
+                            } else {
+                                // Next match is center (should not happen here)
+                                endX = endPos[0]; // Left edge of next box
+                                endY = endPos[1] + boxHeight / 2;
+                            }
+                        }
+
+                        // Draw the line
+                        drawLine(startX, startY, endX, endY);
+                    }
                 }
             }
         }
+    }
+
+    // Helper class to store match positions and side
+    class MatchPosition {
+        double x;
+        double y;
+        String side; // "left", "right", or "center"
+
+        public MatchPosition(double x, double y, String side) {
+            this.x = x;
+            this.y = y;
+            this.side = side;
+        }
+    }
 
 
 private void drawMatch(Match match, double x, double y) {

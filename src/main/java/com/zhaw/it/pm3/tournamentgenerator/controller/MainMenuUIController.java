@@ -33,6 +33,7 @@ public class MainMenuUIController extends BaseMainController {
         stage.close();
     }
 
+    @FXML
     public void showTree(ActionEvent actionEvent) {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/treeUI.fxml"));
 
