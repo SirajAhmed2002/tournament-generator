@@ -41,6 +41,8 @@ public class TreeUIController extends BaseMainController {
             return;
         }
 
+
+
         // Extract rounds from the Tournament object
         ArrayList<ArrayList<Match>> rounds = this.tournament.getTournamentTree().getMatches();
 
@@ -335,20 +337,6 @@ public class TreeUIController extends BaseMainController {
             }
         }
     }
-
-    // Helper class to store match positions and side
-    class MatchPosition {
-        double x;
-        double y;
-        String side; // "left", "right", or "center"
-
-        public MatchPosition(double x, double y, String side) {
-            this.x = x;
-            this.y = y;
-            this.side = side;
-        }
-    }
-
 
 private void drawMatch(Match match, double x, double y) {
     VBox matchBox = new VBox();
