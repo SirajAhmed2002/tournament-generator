@@ -29,6 +29,8 @@ public abstract class BaseMainController {
     protected void openNextPage(FXMLLoader loader, ActionEvent actionEvent, Pane pageRoot) {
             Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
             stage.getScene().setRoot(pageRoot);
+            stage.setHeight(pageRoot.getPrefHeight());
+            stage.setWidth(pageRoot.getPrefWidth());
             stage.show();
     }
 

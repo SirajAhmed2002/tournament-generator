@@ -19,29 +19,27 @@ import java.util.Map;
 public class TreeUIController extends BaseMainController {
 
     @FXML
-    private Pane tournamentPane;
+    private Pane tournamentPane = new Pane();
     private Match finalMatch;
 
-    private double boxWidth = 100;
-    private double boxHeight = 50;
+    private final double BOXWIDTH = 100;
+    private final double BOXHEIGHT = 50;
+    private double PANEWIDTH = tournamentPane.getPrefWidth();
+    private double PANEHEIGHT = tournamentPane.getPrefHeight();
 
-    private double verticalSpacing = 20;
-    private double horizontalSpacing = 100;
+
     private ObservableList<Team> unassignedTeams;
 
     private Tournament tournament;
 
-    public void setTournament(Tournament tournament) {
+    public void init(Tournament tournament) {
             this.tournament = createMockTournament4();
-
 
         // Check if the Tournament object is not null
         if (this.tournament == null) {
             updateErrorMessage("Tournament data is missing.");
             return;
         }
-
-
 
         // Extract rounds from the Tournament object
         ArrayList<ArrayList<Match>> rounds = this.tournament.getTournamentTree().getMatches();
@@ -52,20 +50,15 @@ public class TreeUIController extends BaseMainController {
         }
 
         int numberOfRounds = this.tournament.getTournamentTree().getNumberOfRounds();
+
         //Dynamically set Pane size
-        tournamentPane.setPrefWidth(numberOfRounds * 266);
-        tournamentPane.setPrefHeight(numberOfRounds * 200);
+        this.PANEHEIGHT = numberOfRounds * 200;
+        this.PANEWIDTH = numberOfRounds * 266;
+        tournamentPane.setPrefWidth(PANEWIDTH);
+        tournamentPane.setPrefHeight(PANEHEIGHT);
 
         // Draw the tournament tree based on the rounds
         drawTournamentTree(rounds);
-    }
-
-    public void setTournamentPane(Pane tournamentPane) {
-        this.tournamentPane = tournamentPane;
-    }
-
-    public Pane getTournamentPane() {
-        return tournamentPane;
     }
 
     private Tournament createMockTournament3() {
@@ -220,14 +213,11 @@ public class TreeUIController extends BaseMainController {
 
         Map<Match, double[]> matchPositions = new HashMap<>();
 
-        double paneWidth = tournamentPane.getPrefWidth();
-        double paneHeight = tournamentPane.getPrefHeight();
-
-        double centerX = paneWidth / 2;
-        double centerY = paneHeight / 2;
+        double centerX = PANEWIDTH / 2;
+        double centerY = PANEHEIGHT / 2;
 
         int totalRounds = rounds.size();
-        double xSpacing = paneWidth / (2 * rounds.size() - 1);
+        double xSpacing = PANEWIDTH / (2 * rounds.size() - 1);
 
         for (int roundIndex = 0; roundIndex < totalRounds; roundIndex++) {
             List<Match> matches = rounds.get(roundIndex);
@@ -235,17 +225,17 @@ public class TreeUIController extends BaseMainController {
             double xDifferencePerRound = xSpacing * ((totalRounds - 1) - roundIndex);
 
             // Calculate horizontal positions for left and right
-            double xLeft = centerX - xDifferencePerRound - boxWidth / 2;
-            double xRight = centerX + xDifferencePerRound - boxWidth / 2;
+            double xLeft = centerX - xDifferencePerRound - BOXWIDTH / 2;
+            double xRight = centerX + xDifferencePerRound - BOXWIDTH / 2;
 
             // Calculate vertical spacing between matches
-            double ySpacing = paneHeight / ((double) matchesInRound / 2);
+            double ySpacing = PANEHEIGHT / ((double) matchesInRound / 2);
 
             // Final Round
             if (roundIndex == totalRounds - 1) {
                 // Final round, draw the match in the center
-                double x = centerX - boxWidth / 2;
-                double y = centerY - boxHeight / 2;
+                double x = centerX - BOXWIDTH / 2;
+                double y = centerY - BOXHEIGHT / 2;
                 Match finalMatch = matches.get(0);
                 drawMatch(finalMatch, x, y);
                 matchPositions.put(finalMatch, new double[]{x, y});
@@ -290,12 +280,12 @@ public class TreeUIController extends BaseMainController {
                         // Determine side of the current match
                         if (startPos[0] < centerX) {
                             // Left side match
-                            startX = startPos[0] + boxWidth; // Right edge of current box
-                            startY = startPos[1] + boxHeight / 2;
+                            startX = startPos[0] + BOXWIDTH; // Right edge of current box
+                            startY = startPos[1] + BOXHEIGHT / 2;
                         } else if (startPos[0] > centerX) {
                             // Right side match
                             startX = startPos[0]; // Left edge of current box
-                            startY = startPos[1] + boxHeight / 2;
+                            startY = startPos[1] + BOXHEIGHT / 2;
                         } else {
                             // Center match (final match)
                             continue; // No lines starting from the center match
@@ -307,26 +297,26 @@ public class TreeUIController extends BaseMainController {
                             if (startPos[0] < centerX) {
                                 // Coming from left side
                                 endX = endPos[0]; // Left edge of final box
-                                endY = endPos[1] + boxHeight / 2;
+                                endY = endPos[1] + BOXHEIGHT / 2;
                             } else {
                                 // Coming from right side
-                                endX = endPos[0] + boxWidth; // Right edge of final box
-                                endY = endPos[1] + boxHeight / 2;
+                                endX = endPos[0] + BOXWIDTH; // Right edge of final box
+                                endY = endPos[1] + BOXHEIGHT / 2;
                             }
                         } else {
                             // Next match is not the final match
                             if (endPos[0] < centerX) {
                                 // Next match is on the left side
                                 endX = endPos[0]; // Left edge of next box
-                                endY = endPos[1] + boxHeight / 2;
+                                endY = endPos[1] + BOXHEIGHT / 2;
                             } else if (endPos[0] > centerX) {
                                 // Next match is on the right side
-                                endX = endPos[0] + boxWidth; // Right edge of next box
-                                endY = endPos[1] + boxHeight / 2;
+                                endX = endPos[0] + BOXWIDTH; // Right edge of next box
+                                endY = endPos[1] + BOXHEIGHT / 2;
                             } else {
                                 // Next match is center (should not happen here)
                                 endX = endPos[0]; // Left edge of next box
-                                endY = endPos[1] + boxHeight / 2;
+                                endY = endPos[1] + BOXHEIGHT / 2;
                             }
                         }
 
@@ -342,7 +332,7 @@ private void drawMatch(Match match, double x, double y) {
     VBox matchBox = new VBox();
     matchBox.setLayoutX(x);
     matchBox.setLayoutY(y);
-    matchBox.setPrefSize(boxWidth, boxHeight);
+    matchBox.setPrefSize(BOXWIDTH, BOXHEIGHT);
     matchBox.setStyle("-fx-border-color: black; -fx-alignment: center;");
 
     Label team1Label = new Label(match.getTeam1() != null ? match.getTeam1().getName() : "TBD");
@@ -363,5 +353,17 @@ private void drawMatch(Match match, double x, double y) {
         line.setEndX(endX);
         line.setEndY(endY);
         tournamentPane.getChildren().add(line);
+    }
+
+    public double getPaneWidth(){
+        return this.PANEWIDTH;
+    }
+
+    public double getPaneHeight(){
+        return this.PANEHEIGHT;
+    }
+
+    public Pane getTournamentPane() {
+        return tournamentPane;
     }
 }

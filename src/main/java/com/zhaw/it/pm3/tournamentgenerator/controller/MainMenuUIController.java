@@ -3,7 +3,6 @@ package com.zhaw.it.pm3.tournamentgenerator.controller;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
@@ -40,7 +39,10 @@ public class MainMenuUIController extends BaseMainController {
         try {
             Pane pageRoot = loader.load();
             TreeUIController controller = loader.getController();
-            controller.setTournament(null);
+            //Todo pass tournament correctly
+            controller.init(null);
+            pageRoot.setPrefHeight(controller.getPaneHeight());
+            pageRoot.setPrefWidth(controller.getPaneWidth());
             openNextPage(loader, actionEvent, pageRoot);
 
         } catch (IOException e) {
