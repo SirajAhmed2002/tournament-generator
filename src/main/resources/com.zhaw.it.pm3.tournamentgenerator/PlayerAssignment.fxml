@@ -8,42 +8,78 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.zhaw.it.pm3.tournamentgenerator.controller.PlayerAssignmentController">
-    <VBox alignment="CENTER" prefHeight="650.0" prefWidth="1200.0" spacing="10">
-        <Label style="-fx-font-size: 16px;" text="Spieler zu Team hinzufügen" />
+<AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.zhaw.it.pm3.tournamentgenerator.controller.PlayerAssignmentController"
+            style="-fx-background-color: #FFFFFF; -fx-padding: 20;">
 
-        <!-- Tabellen für verfügbare Spieler und Teamspieler -->
-        <HBox alignment="CENTER" spacing="20">
-            <!-- Tabelle der verfügbaren Spieler -->
-            <VBox alignment="CENTER">
-                <Label text="Alle Teams" />
-                <TableView fx:id="allTeamsTableView" prefHeight="400.0" prefWidth="450.0">
+    <VBox alignment="TOP_CENTER" spacing="25" AnchorPane.topAnchor="10.0" AnchorPane.bottomAnchor="10.0"
+          AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0">
+
+        <!-- Title -->
+        <Label text="Group Assignment" style="-fx-font-size: 26px; -fx-text-fill: #2E3440;" />
+
+        <HBox alignment="TOP_CENTER" spacing="30">
+
+            <!-- Available Players Section -->
+            <VBox alignment="TOP_CENTER" spacing="15">
+                <Label text="Available Players" style="-fx-font-size: 18px; -fx-text-fill: #4C566A;" />
+                <TableView fx:id="availablePlayersTableView" prefHeight="400.0" prefWidth="220.0"
+                           style="-fx-background-color: #ECEFF4; -fx-border-color: #D8DEE9; -fx-border-radius: 4;">
                     <columns>
-                        <TableColumn fx:id="teamNameColumn" maxWidth="350.0" minWidth="150.0" prefWidth="350.0" text="Teamname" />
-                        <TableColumn fx:id="teamCapacityColumn" maxWidth="100.0" minWidth="50.0" prefWidth="100.0" text="Anzahl Plätze" />
+                        <TableColumn fx:id="playerNameColumn" text="Player Name" minWidth="200.0"
+                                     style="-fx-alignment: CENTER_LEFT; -fx-font-size: 14px;" />
                     </columns>
                 </TableView>
+
+                <!-- Player Management Buttons -->
+                <HBox alignment="CENTER" spacing="10">
+                    <Button fx:id="addNewPlayerButton" text="Add"
+                            onAction="#addNewPlayer"
+                            style="-fx-background-color: #5E81AC; -fx-text-fill: #ECEFF4; -fx-font-size: 14px; -fx-padding: 8 15; -fx-background-radius: 4;" />
+                    <Button fx:id="editPlayerButton" text="Edit"
+                            onAction="#editPlayer"
+                            style="-fx-background-color: #88C0D0; -fx-text-fill: #ECEFF4; -fx-font-size: 14px; -fx-padding: 8 15; -fx-background-radius: 4;" />
+                    <Button fx:id="deletePlayerButton" text="Delete"
+                            onAction="#deletePlayer"
+                            style="-fx-background-color: #BF616A; -fx-text-fill: #ECEFF4; -fx-font-size: 14px; -fx-padding: 8 15; -fx-background-radius: 4;" />
+                </HBox>
             </VBox>
 
-            <!-- Buttons für Spielerzuteilung -->
-            <VBox alignment="CENTER" spacing="10">
-                <Button fx:id="addPlayerToTeamButton" onAction="#addPlayerToTeamButtonAction" text="Add Player" />
-            <Button fx:id="editPlayerButton" onAction="#editSelectedPlayer" text="Edit Player" />
-                <Button fx:id="removePlayerFromTeamButton" onAction="#removeSelectedPlayer" text="Remove Player" />
+            <!-- Assignment Buttons -->
+            <VBox alignment="CENTER" spacing="15">
+                <Button fx:id="addPlayerToGroupButton" text="➔"
+                        onAction="#addPlayerToGroup"
+                        style="-fx-background-color: transparent; -fx-text-fill: #4C566A; -fx-font-size: 24px;" />
+                <Button fx:id="removePlayerFromGroupButton" text="⟵"
+                        onAction="#removePlayerFromGroup"
+                        style="-fx-background-color: transparent; -fx-text-fill: #4C566A; -fx-font-size: 24px;" />
             </VBox>
 
-            <!-- Tabelle der Spieler im Team -->
-            <VBox alignment="CENTER">
-                <Label text="Spieler im Team" />
-                <TableView fx:id="teamPlayersTableView" prefHeight="400.0" prefWidth="450.0">
+            <!-- Groups and Group Players Section -->
+            <VBox alignment="TOP_CENTER" spacing="15">
+                <Label text="Groups" style="-fx-font-size: 18px; -fx-text-fill: #4C566A;" />
+                <TableView fx:id="groupsTableView" prefHeight="190.0" prefWidth="220.0"
+                           style="-fx-background-color: #ECEFF4; -fx-border-color: #D8DEE9; -fx-border-radius: 4;">
                     <columns>
-                        <TableColumn fx:id="teamPlayerNameColumn" maxWidth="410.0" minWidth="50.0" prefWidth="362.0" text="Name" />
-                        <TableColumn fx:id="teamPlayerAgeColumn" maxWidth="240.0" minWidth="0.0" prefWidth="87.0" text="Alter" />
+                        <TableColumn fx:id="groupNameColumn" text="Group Name" minWidth="200.0"
+                                     style="-fx-alignment: CENTER_LEFT; -fx-font-size: 14px;" />
+                    </columns>
+                </TableView>
+                <Label text="Group Players" style="-fx-font-size: 18px; -fx-text-fill: #4C566A;" />
+                <TableView fx:id="groupPlayersTableView" prefHeight="190.0" prefWidth="220.0"
+                           style="-fx-background-color: #ECEFF4; -fx-border-color: #D8DEE9; -fx-border-radius: 4;">
+                    <columns>
+                        <TableColumn fx:id="groupPlayerNameColumn" text="Player Name" minWidth="200.0"
+                                     style="-fx-alignment: CENTER_LEFT; -fx-font-size: 14px;" />
                     </columns>
                 </TableView>
             </VBox>
         </HBox>
 
-        <Button fx:id="backButton" onAction="#backToCreateTournament" text="Zurück" />
+        <!-- Back Button -->
+        <Button fx:id="backButton" text="Back"
+                onAction="#backToCreateTournament"
+                style="-fx-background-color: #ECEFF4; -fx-text-fill: #4C566A; -fx-font-size: 14px; -fx-padding: 8 20; -fx-border-color: #D8DEE9; -fx-border-radius: 4; -fx-background-radius: 4;" />
+
     </VBox>
 </AnchorPane>

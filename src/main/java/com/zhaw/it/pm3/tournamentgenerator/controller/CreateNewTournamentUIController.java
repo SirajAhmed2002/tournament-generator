@@ -1,70 +1,78 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
-import com.zhaw.it.pm3.tournamentgenerator.Configurations.Games.Game;
-import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.TournamentMode;
-import com.zhaw.it.pm3.tournamentgenerator.Domain.Tournament;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.control.ComboBox;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.Pane;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class CreateNewTournamentUIController extends BaseMainController {
-    
-    public ComboBox tournamentTypeComboBox;
-    public TextField teamCountTextField;
-    @FXML
-    private ComboBox gameComboBox;
-
-    public TextField tournamentNameTextField;
-    public TextField creatorIdTextField;
-
-
-    Tournament tournament = new Tournament();
-
-    public void saveInputs(){
-        tournament.config.setCreatorId(creatorIdTextField.getText());
-        tournament.config.setTournamentName(tournamentNameTextField.getText());
-        //Todo möglicher Type Mismatch. Hier sollte noch ein TournamentMode erstellt werden
-        tournament.config.setTournamentMode((TournamentMode) tournamentTypeComboBox.getValue());
-        tournament.config.setGame((Game) gameComboBox.getValue());
-    }
+public class CreateNewTournamentUIController {
 
     @FXML
-    public void switchToAddPlayers(ActionEvent actionEvent){
-        saveInputs();
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/PlayerAssignment.fxml"));
-        try {
-            Pane root = (Pane) loader.load();
-            PlayerAssignmentController controller = loader.getController();
-            controller.setTournament(tournament);
+    private TextField groupCountTextField;
 
-            openNextPage(loader, actionEvent, root);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+    @FXML
+    private TextField teamCountTextField;
+
+    @FXML
+    private TextField creatorIdTextField;
+
+    @FXML
+    private TextField tournamentNameTextField;
+
+    @FXML
+    private void switchToPlayerAssignment(ActionEvent event) {
+        // Validate inputs
+        String groupCountText = groupCountTextField.getText();
+        if (groupCountText == null || groupCountText.isEmpty()) {
+            showAlert("Invalid Input", "Number of Groups is required.");
+            return;
         }
-    }
 
-
-    @FXML
-    public void switchToTreeUI(ActionEvent actionEvent){
-        saveInputs();
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/treeUI.fxml"));
+        int groupCount;
         try {
-            Pane root = (Pane) loader.load();
-            TreeUIController controller = loader.getController();
-            controller.setTournament(tournament);
+            groupCount = Integer.parseInt(groupCountText);
+            if (groupCount <= 0) {
+                showAlert("Invalid Input", "Number of Groups must be greater than zero.");
+                return;
+            }
+        } catch (NumberFormatException e) {
+            showAlert("Invalid Input", "Number of Groups must be a valid integer.");
+            return;
+        }
 
-            openNextPage(loader, actionEvent, root);
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/PlayerAssignment.fxml"));
+            Parent playerAssignmentUIParent = loader.load();
+
+            // Get the controller of the next scene
+            PlayerAssignmentController controller = loader.getController();
+            // Pass the number of groups to the controller
+            controller.setGroupCount(groupCount);
+
+            Scene playerAssignmentUIScene = new Scene(playerAssignmentUIParent);
+
+            // Get current stage and set new scene
+            Stage window = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            window.setScene(playerAssignmentUIScene);
+            window.show();
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
-    public void setTournament(Tournament tournament){
-        this.tournament = tournament;
+    // Helper method to show alert dialogs
+    private void showAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 }

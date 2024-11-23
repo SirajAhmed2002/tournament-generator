@@ -1,13 +1,9 @@
-package com.zhaw.it.pm3.tournamentgenerator.Domain;
+package com.zhaw.it.pm3.tournamentgenerator.domain;
 
-import com.zhaw.it.pm3.tournamentgenerator.Configurations.Config;
-import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.TournamentMode;
-import com.zhaw.it.pm3.tournamentgenerator.Persons.Team;
-import com.zhaw.it.pm3.tournamentgenerator.Services.Database;
-import com.zhaw.it.pm3.tournamentgenerator.Services.MessageCaster;
-import com.zhaw.it.pm3.tournamentgenerator.UI.Leaderboard;
-
-import java.util.ArrayList;
+import com.zhaw.it.pm3.tournamentgenerator.configurations.Config;
+import com.zhaw.it.pm3.tournamentgenerator.services.Database;
+import com.zhaw.it.pm3.tournamentgenerator.services.MessageCaster;
+import com.zhaw.it.pm3.tournamentgenerator.ui.Leaderboard;
 
 public class Tournament {
   

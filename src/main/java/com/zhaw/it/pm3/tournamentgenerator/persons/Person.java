@@ -1,13 +1,18 @@
-package com.zhaw.it.pm3.tournamentgenerator.Persons;
+package com.zhaw.it.pm3.tournamentgenerator.persons;
+
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 public abstract class Person {
-    protected String name;
-    protected Long Id;
+    private String name;
+    private Long Id;
 
     protected UserRights userRights;
+    private ObservableList<Player> players;
 
     public Person(String name) {
         this.name = name;
+        this.players = FXCollections.observableArrayList();
         this.Id = System.currentTimeMillis();
     }
 
@@ -33,6 +38,10 @@ public abstract class Person {
 
     public String toString() {
         return name;
+    }
+
+    public ObservableList<Player> getPlayers() {
+        return players;
     }
 }
 

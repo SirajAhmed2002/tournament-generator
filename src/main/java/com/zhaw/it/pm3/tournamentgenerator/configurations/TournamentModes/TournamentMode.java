@@ -1,7 +1,6 @@
-package com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes;
+package com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes;
 
-
-import com.zhaw.it.pm3.tournamentgenerator.Configurations.Games.Game;
+import com.zhaw.it.pm3.tournamentgenerator.configurations.Games.Game;
 import java.util.ArrayList;
 
 /**
