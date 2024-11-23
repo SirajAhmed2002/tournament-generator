@@ -1,22 +1,36 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
+import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
+import com.zhaw.it.pm3.tournamentgenerator.persistence.PersistenceTournaments;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.Pane;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
+
+import java.io.File;
+import java.io.IOException;
+
+import static com.zhaw.it.pm3.tournamentgenerator.controller.BaseMainController.openNextPage;
 
 public class LoadTournamentController {
 
     @FXML
-    private TableColumn<?, ?> columnID;
+    private TableColumn<Tournament, String> columnID;
 
     @FXML
-    private TableColumn<?, ?> columnMode;
+    private TableColumn<Tournament, String> columnMode;
 
     @FXML
-    private TableColumn<?, ?> columnName;
+    private TableColumn<Tournament, String> columnName;
 
     @FXML
     private Button loadJSONFileButton;
@@ -28,24 +42,61 @@ public class LoadTournamentController {
     private Button searchFileButton;
 
     @FXML
-    private TableView<?> tableViewTournament;
+    private TableView<Tournament> tableViewTournament;
 
     @FXML
     private TextField textfieldFile;
 
+    /*
+    private final ObservableList<Tournament> tournamentList = FXCollections.observableArrayList(
+            new Tournament("1", "Tournament 1"),
+            new Tournament("2", "Tournament 2"),
+            new Tournament("3", "Tournament 3")
+    );*/
+    public String readFilepath = "C:/zhaw/PM3/TournamentGenerator/src/main/resources";
+    private ObservableList<Tournament> tournamentList = FXCollections.observableArrayList();
+
     @FXML
     void loadJSONFile(ActionEvent event) {
+        if (readFilepath != null) {
+            ObservableList<Tournament> loadedTournaments = (ObservableList<Tournament>) PersistenceTournaments.currentTournaments;
+            tournamentList = FXCollections.observableArrayList(loadedTournaments);
 
+            columnID.setCellValueFactory(new PropertyValueFactory<>("id"));
+            columnName.setCellValueFactory(new PropertyValueFactory<>("name"));
+
+            tableViewTournament.setItems(tournamentList);
+        }
     }
 
     @FXML
     void returnToMenu(ActionEvent event) {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/menuUI.fxml"));
 
+        try {
+            Pane pageRoot = loader.load();
+            openNextPage(loader, event, pageRoot);
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML
     void searchFile(ActionEvent event) {
+        FileChooser fileChooser = new FileChooser();
 
+        FileChooser.ExtensionFilter jsonFilter = new FileChooser.ExtensionFilter("JSON Files", "*.json");
+        fileChooser.getExtensionFilters().add(jsonFilter);
+
+        Stage stage = (Stage) loadJSONFileButton.getScene().getWindow();
+        File selectedFile = fileChooser.showOpenDialog(stage);
+
+        if (selectedFile != null) {
+            readFilepath = selectedFile.getAbsolutePath();
+            textfieldFile.setText(readFilepath);
+        }
     }
+
 
 }

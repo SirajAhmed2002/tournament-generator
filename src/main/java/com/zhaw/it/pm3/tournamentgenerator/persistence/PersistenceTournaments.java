@@ -1,10 +1,10 @@
-package com.zhaw.it.pm3.tournamentgenerator.Persistence;
+package com.zhaw.it.pm3.tournamentgenerator.persistence;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
-import com.zhaw.it.pm3.tournamentgenerator.Configurations.TournamentModes.TournamentMode;
-import com.zhaw.it.pm3.tournamentgenerator.Domain.Tournament;
-import com.zhaw.it.pm3.tournamentgenerator.Persons.Team;
+import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.TournamentMode;
+import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 
 import java.io.*;
 import java.lang.reflect.Type;
@@ -37,6 +37,19 @@ public class PersistenceTournaments {
         currentTournaments.remove(tournament);
         writeTournamentsToJSON();
     }
+
+    public static void overwriteTournaments(String filepath) {
+        try (Reader reader = new FileReader(filepath)) {
+            Gson gson = new Gson();
+            Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {}.getType();
+            currentTournaments = gson.fromJson(reader, tournamentListType);
+            writeTournamentsToJSON();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
 
     public static ArrayList<Tournament> findAllTournamentsFromCreatorID(String creatorID) {
         ArrayList<Tournament> creatorIDtournaments = new ArrayList<>();

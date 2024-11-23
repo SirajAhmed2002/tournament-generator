@@ -1,4 +1,4 @@
-package com.zhaw.it.pm3.tournamentgenerator.Persistence;
+package com.zhaw.it.pm3.tournamentgenerator.persistence;
 
 /*
 public class PersistenceParticipant {
