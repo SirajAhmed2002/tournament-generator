@@ -1,7 +1,7 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
+import com.zhaw.it.pm3.tournamentgenerator.Persistence.PersistenceTournaments;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
-import com.zhaw.it.pm3.tournamentgenerator.persistence.PersistenceTournaments;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -47,26 +47,32 @@ public class LoadTournamentController {
     @FXML
     private TextField textfieldFile;
 
-    /*
+/*
     private final ObservableList<Tournament> tournamentList = FXCollections.observableArrayList(
             new Tournament("1", "Tournament 1"),
             new Tournament("2", "Tournament 2"),
             new Tournament("3", "Tournament 3")
     );*/
-    public String readFilepath = "C:/zhaw/PM3/TournamentGenerator/src/main/resources";
+    public String readFilepath;
     private ObservableList<Tournament> tournamentList = FXCollections.observableArrayList();
 
     @FXML
     void loadJSONFile(ActionEvent event) {
-        if (readFilepath != null) {
-            ObservableList<Tournament> loadedTournaments = (ObservableList<Tournament>) PersistenceTournaments.currentTournaments;
-            tournamentList = FXCollections.observableArrayList(loadedTournaments);
+        readFilepath = textfieldFile.getText();
 
-            columnID.setCellValueFactory(new PropertyValueFactory<>("id"));
-            columnName.setCellValueFactory(new PropertyValueFactory<>("name"));
-
-            tableViewTournament.setItems(tournamentList);
+        if (readFilepath == null || readFilepath.trim().isEmpty()) {
+            System.out.println("Bitte einen gültigen Dateipfad angeben.");
+            return;
         }
+
+        PersistenceTournaments.overwriteTournaments(readFilepath);
+        tournamentList = FXCollections.observableArrayList(PersistenceTournaments.currentTournaments);
+
+        columnID.setCellValueFactory(new PropertyValueFactory<>("id"));
+        columnName.setCellValueFactory(new PropertyValueFactory<>("name"));
+
+        tableViewTournament.setItems(tournamentList);
+
     }
 
     @FXML

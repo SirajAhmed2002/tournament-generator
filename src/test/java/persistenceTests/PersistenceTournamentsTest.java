@@ -2,9 +2,9 @@ package persistenceTests;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
-import com.zhaw.it.pm3.tournamentgenerator.Configurations.Config;
-import com.zhaw.it.pm3.tournamentgenerator.Domain.Tournament;
-import com.zhaw.it.pm3.tournamentgenerator.persistence.PersistenceTournaments;
+import com.zhaw.it.pm3.tournamentgenerator.configurations.Config;
+import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
+import com.zhaw.it.pm3.tournamentgenerator.Persistence.PersistenceTournaments;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

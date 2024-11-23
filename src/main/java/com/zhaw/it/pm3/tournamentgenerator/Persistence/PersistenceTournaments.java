@@ -1,4 +1,4 @@
-package com.zhaw.it.pm3.tournamentgenerator.persistence;
+package com.zhaw.it.pm3.tournamentgenerator.Persistence;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
