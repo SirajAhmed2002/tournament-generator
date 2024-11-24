@@ -46,6 +46,12 @@ public class LoadTournamentController {
     private Button selectButton;
 
     @FXML
+    private Button searchIDButton;
+
+    @FXML
+    private Button resetButton;
+
+    @FXML
     private TableView<Tournament> tableViewTournament;
 
     @FXML
@@ -123,5 +129,17 @@ public class LoadTournamentController {
         ArrayList<Tournament> searchedTournament = PersistenceTournaments.findAllTournamentsFromCreatorID(textfieldID.getText());
         tournamentList = FXCollections.observableArrayList(searchedTournament);
         tableViewTournament.setItems(tournamentList);
+
+        resetButton.setVisible(true);
+        searchIDButton.setVisible(false);
+    }
+
+    @FXML
+    void resetSearch(ActionEvent event) {
+        tournamentList = FXCollections.observableArrayList(PersistenceTournaments.currentTournaments);
+        tableViewTournament.setItems(tournamentList);
+        
+        resetButton.setVisible(false);
+        searchIDButton.setVisible(true);
     }
 }

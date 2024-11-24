@@ -46,7 +46,6 @@ public class MainMenuUIController extends BaseMainController {
             stage.show();
             stage.setMinWidth(1000);
             stage.setMinHeight(402);
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
