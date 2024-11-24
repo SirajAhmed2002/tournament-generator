@@ -43,6 +43,23 @@ public class MainMenuUIController extends BaseMainController {
     }
 
     @FXML
+    public void showTree(ActionEvent actionEvent) {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/treeUI.fxml"));
+
+        try {
+            Pane pageRoot = loader.load();
+            TreeUIController controller = loader.getController();
+            // Todo pass tournament correctly
+            controller.init(null);
+            pageRoot.setPrefHeight(controller.getPaneHeight());
+            pageRoot.setPrefWidth(controller.getPaneWidth());
+            openNextPage(loader, actionEvent, pageRoot);
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     private void openSignInUI(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/SignInUI.fxml"));
