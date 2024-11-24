@@ -29,7 +29,7 @@ public abstract class BaseMainController {
 
 
     @FXML
-    protected void openNextPage(FXMLLoader loader, ActionEvent actionEvent, Pane pageRoot) {
+    protected static void openNextPage(FXMLLoader loader, ActionEvent actionEvent, Pane pageRoot) {
             Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
             stage.getScene().setRoot(pageRoot);
             stage.show();
