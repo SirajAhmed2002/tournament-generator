@@ -13,6 +13,7 @@ import java.util.ArrayList;
 public class PersistenceTournaments {
     static String filePathJSON = "src/main/resources/tournament.json";
     public static ArrayList<Tournament> currentTournaments = new ArrayList<>();
+    public static Tournament selectedTournament;
 
     public static void writeTournamentsToJSON() {
         try (Writer writer = new FileWriter(filePathJSON)) {

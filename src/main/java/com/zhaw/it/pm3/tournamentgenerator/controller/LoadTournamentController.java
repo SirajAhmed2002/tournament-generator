@@ -18,6 +18,7 @@ import javafx.stage.Stage;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 
 import static com.zhaw.it.pm3.tournamentgenerator.controller.BaseMainController.openNextPage;
 
@@ -42,10 +43,16 @@ public class LoadTournamentController {
     private Button searchFileButton;
 
     @FXML
+    private Button selectButton;
+
+    @FXML
     private TableView<Tournament> tableViewTournament;
 
     @FXML
     private TextField textfieldFile;
+
+    @FXML
+    private TextField textfieldID;
 
 /*
     private final ObservableList<Tournament> tournamentList = FXCollections.observableArrayList(
@@ -104,5 +111,17 @@ public class LoadTournamentController {
         }
     }
 
+    @FXML
+    void selectTournament(ActionEvent event) {
+        Tournament chosenTournament = tableViewTournament.getSelectionModel().getSelectedItem();
+        PersistenceTournaments.selectedTournament = chosenTournament;
+        System.out.println("Selected Tournament: " + PersistenceTournaments.selectedTournament.getName());
+    }
 
+    @FXML
+    void searchTournamentByID(ActionEvent event) {
+        ArrayList<Tournament> searchedTournament = PersistenceTournaments.findAllTournamentsFromCreatorID(textfieldID.getText());
+        tournamentList = FXCollections.observableArrayList(searchedTournament);
+        tableViewTournament.setItems(tournamentList);
+    }
 }
