@@ -7,10 +7,7 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.control.Button;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
 import javafx.stage.FileChooser;
@@ -60,12 +57,12 @@ public class LoadTournamentController {
     @FXML
     private TextField textfieldID;
 
-/*
-    private final ObservableList<Tournament> tournamentList = FXCollections.observableArrayList(
-            new Tournament("1", "Tournament 1"),
-            new Tournament("2", "Tournament 2"),
-            new Tournament("3", "Tournament 3")
-    );*/
+    /*
+        private final ObservableList<Tournament> tournamentList = FXCollections.observableArrayList(
+                new Tournament("1", "Tournament 1"),
+                new Tournament("2", "Tournament 2"),
+                new Tournament("3", "Tournament 3")
+        );*/
     public String readFilepath;
     private ObservableList<Tournament> tournamentList = FXCollections.observableArrayList();
 
@@ -90,14 +87,22 @@ public class LoadTournamentController {
 
     @FXML
     void returnToMenu(ActionEvent event) {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/menuUI.fxml"));
+        if (PersistenceTournaments.selectedTournament != null) {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/menuUI.fxml"));
 
-        try {
-            Pane pageRoot = loader.load();
-            openNextPage(loader, event, pageRoot);
+            try {
+                Pane pageRoot = loader.load();
+                openNextPage(loader, event, pageRoot);
 
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        } else{
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Warnung");
+            alert.setHeaderText("Kein Turnier ausgewaehlt");
+            alert.setContentText("Bitte waehlen Sie ein Turnier aus, bevor Sie zum Menue zurueckkehren.");
+            alert.showAndWait();
         }
     }
 
@@ -138,7 +143,7 @@ public class LoadTournamentController {
     void resetSearch(ActionEvent event) {
         tournamentList = FXCollections.observableArrayList(PersistenceTournaments.currentTournaments);
         tableViewTournament.setItems(tournamentList);
-        
+
         resetButton.setVisible(false);
         searchIDButton.setVisible(true);
     }
