@@ -33,6 +33,10 @@ public class MainMenuUIController extends BaseMainController {
         }
     }
 
+    public void enableTournamentConfigButton() {
+        loadTournamentButton.setDisable(false);
+    }
+
     @FXML
     private void exit(ActionEvent event) {
         Stage stage = (Stage) exitButton.getScene().getWindow();

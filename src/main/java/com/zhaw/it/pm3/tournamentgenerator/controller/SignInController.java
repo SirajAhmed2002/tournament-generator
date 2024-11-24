@@ -25,6 +25,8 @@ public class SignInController extends BaseMainController {
     @FXML
     private Button cancelButton;
 
+    public boolean isLoginSuccessful = false;
+
     private MainMenuUIController mainMenuUIController;
 
 
@@ -44,6 +46,7 @@ public class SignInController extends BaseMainController {
             errorLabel.setVisible(true);
         } else {
             if (showConfirmationDialog()) {
+                mainMenuUIController.enableTournamentConfigButton();
                 cancelButton.setDisable(true);
                 errorLabel.setStyle("-fx-text-fill: green");
                 errorLabel.setText("Sign In successful");
