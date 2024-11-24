@@ -33,7 +33,7 @@
       </VBox>
 
         <!-- Error Label -->
-        <Label fx:id="errorLabel" pickOnBounds="false" prefHeight="17.0" prefWidth="72.0" style="-fx-text-fill: #BF616A; -fx-font-size: 12px;" text="Error message" textAlignment="CENTER" textFill="RED" visible="false" />
+        <Label fx:id="errorLabel" alignment="CENTER" pickOnBounds="false" prefHeight="17.0" prefWidth="362.0" style="-fx-text-fill: #BF616A; -fx-font-size: 12px;" text="Error message" textAlignment="CENTER"  textFill="RED" visible="false" />
 
         <!-- Buttons -->
         <HBox alignment="CENTER" spacing="15">

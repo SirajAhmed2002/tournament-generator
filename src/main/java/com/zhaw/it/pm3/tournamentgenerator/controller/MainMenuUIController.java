@@ -39,13 +39,30 @@ public class MainMenuUIController extends BaseMainController {
     private void openSignInUI(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/SignInUI.fxml"));
-            Parent addPlayerUIParent = loader.load();
+            Parent signInUIParent = loader.load();
 
             SignInController signInController = loader.getController();
             signInController.setSignInController(this);
 
             Stage stage = new Stage();
-            stage.setScene(new Scene(addPlayerUIParent));
+            stage.setScene(new Scene(signInUIParent));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void openLoginUI(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/LoginUI.fxml"));
+            Parent loginUIParent = loader.load();
+
+            LoginController loginController = loader.getController();
+            loginController.setLoginController(this);
+
+            Stage stage = new Stage();
+            stage.setScene(new Scene(loginUIParent));
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();

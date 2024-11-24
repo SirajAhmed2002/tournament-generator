@@ -14,9 +14,6 @@ import java.util.Optional;
 public class SignInController extends BaseMainController {
 
     @FXML
-    private Label titleLabel;
-
-    @FXML
     private TextField usernameTextField;
 
     @FXML
@@ -28,26 +25,14 @@ public class SignInController extends BaseMainController {
     private MainMenuUIController mainMenuUIController;
 
 
-    public void initialize() {
-        titleLabel.setText("Sign In");
-    }
-
     public void setSignInController(MainMenuUIController controller) {
         this.mainMenuUIController = controller;
     }
 
-    private boolean showConfirmationDialog() {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Confirmation Dialog");
-        alert.setHeaderText(null);
-        alert.setContentText("Are you sure you want to sign in?");
 
-        Optional<ButtonType> result = alert.showAndWait();
-        return result.isPresent() && result.get() == ButtonType.OK;
-    }
 
     @FXML
-    private void confirmUser(ActionEvent event) throws InterruptedException{
+    private void confirmUser(ActionEvent event){
         String username = usernameTextField.getText();
         String password = userPasswordField.getText();
 
