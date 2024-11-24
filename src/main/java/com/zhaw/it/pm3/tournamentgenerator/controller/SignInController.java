@@ -4,11 +4,12 @@ import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
-import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-
-import java.util.Optional;
 
 
 public class SignInController extends BaseMainController {
@@ -25,7 +26,9 @@ public class SignInController extends BaseMainController {
     @FXML
     private Button cancelButton;
 
-    public boolean isLoginSuccessful = false;
+    public static boolean isLoginSuccessful = false;
+
+    public static String currentAdminName;
 
     private MainMenuUIController mainMenuUIController;
 
@@ -46,12 +49,13 @@ public class SignInController extends BaseMainController {
             errorLabel.setVisible(true);
         } else {
             if (showConfirmationDialog()) {
-                mainMenuUIController.enableTournamentConfigButton();
+                mainMenuUIController.enableLoadTournamentButton();
                 cancelButton.setDisable(true);
                 errorLabel.setStyle("-fx-text-fill: green");
                 errorLabel.setText("Sign In successful");
                 errorLabel.setVisible(true);
 
+                currentAdminName = username;
                 PauseTransition pause = new PauseTransition(Duration.seconds(3));
                 pause.setOnFinished(e -> ((Stage) ((Node) event.getSource()).getScene().getWindow()).close());
                 pause.play();

@@ -87,23 +87,20 @@ public class LoadTournamentController {
 
     @FXML
     void returnToMenu(ActionEvent event) {
-        if (PersistenceTournaments.selectedTournament != null) {
+
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/menuUI.fxml"));
 
             try {
                 Pane pageRoot = loader.load();
                 openNextPage(loader, event, pageRoot);
 
+                if (SignInController.isLoginSuccessful) {
+                    MainMenuUIController mainMenuUIController = loader.getController();
+                    mainMenuUIController.enableLoadTournamentButton();
+                }
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-        } else{
-            Alert alert = new Alert(Alert.AlertType.WARNING);
-            alert.setTitle("Warnung");
-            alert.setHeaderText("Kein Turnier ausgewaehlt");
-            alert.setContentText("Bitte waehlen Sie ein Turnier aus, bevor Sie zum Menue zurueckkehren.");
-            alert.showAndWait();
-        }
     }
 
     @FXML
@@ -120,6 +117,7 @@ public class LoadTournamentController {
             readFilepath = selectedFile.getAbsolutePath();
             textfieldFile.setText(readFilepath);
         }
+
     }
 
     @FXML
@@ -132,9 +130,21 @@ public class LoadTournamentController {
     @FXML
     void searchTournamentByID(ActionEvent event) {
         ArrayList<Tournament> searchedTournament = PersistenceTournaments.findAllTournamentsFromCreatorID(textfieldID.getText());
+
+        if (searchedTournament.isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Warnung");
+            alert.setHeaderText("Keine Turniere gefunden");
+            alert.setContentText("Es wurden keine Turniere für die angegebene Admin-ID gefunden.");
+            alert.showAndWait();
+            SignInController.isLoginSuccessful = false;
+            return;
+        } else {
+            SignInController.isLoginSuccessful = true;
+        }
+
         tournamentList = FXCollections.observableArrayList(searchedTournament);
         tableViewTournament.setItems(tournamentList);
-
         resetButton.setVisible(true);
         searchIDButton.setVisible(false);
     }
@@ -146,5 +156,9 @@ public class LoadTournamentController {
 
         resetButton.setVisible(false);
         searchIDButton.setVisible(true);
+    }
+
+    void setTextfieldID(String id) {
+        textfieldID.setText(id);
     }
 }
