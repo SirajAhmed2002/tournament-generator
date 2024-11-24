@@ -3,6 +3,9 @@ package com.zhaw.it.pm3.tournamentgenerator.controller;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
@@ -14,6 +17,9 @@ public class MainMenuUIController extends BaseMainController {
     @FXML
     private Button exitButton;
 
+    @FXML
+    private Button loadTournamentButton;
+
     public void openTournamentConfig(ActionEvent event) {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/createNewTournamentUI.fxml"));
 
@@ -24,6 +30,10 @@ public class MainMenuUIController extends BaseMainController {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public void enableLoadTournamentButton() {
+        loadTournamentButton.setDisable(false);
     }
 
     @FXML
@@ -39,12 +49,63 @@ public class MainMenuUIController extends BaseMainController {
         try {
             Pane pageRoot = loader.load();
             TreeUIController controller = loader.getController();
-            //Todo pass tournament correctly
+            // Todo pass tournament correctly
             controller.init(null);
             pageRoot.setPrefHeight(controller.getPaneHeight());
             pageRoot.setPrefWidth(controller.getPaneWidth());
             openNextPage(loader, actionEvent, pageRoot);
 
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private void openSignInUI(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/SignInUI.fxml"));
+            Parent signInUIParent = loader.load();
+
+            SignInController signInController = loader.getController();
+            signInController.setSignInController(this);
+
+            Stage stage = new Stage();
+            stage.setScene(new Scene(signInUIParent));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void openLoginUI(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/LoginUI.fxml"));
+            Parent loginUIParent = loader.load();
+
+            LoginController loginController = loader.getController();
+            loginController.setLoginController(this);
+
+            Stage stage = new Stage();
+            stage.setScene(new Scene(loginUIParent));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    void openLoadTournamentPage(ActionEvent event) {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/loadTournamentUI.fxml"));
+        try {
+            Pane pageRoot = loader.load();
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.getScene().setRoot(pageRoot);
+            stage.show();
+            stage.setMinWidth(1000);
+            stage.setMinHeight(402);
+
+            LoadTournamentController loadTournamentController = loader.getController();
+            loadTournamentController.setTextfieldID(SignInController.currentAdminName);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

@@ -5,11 +5,14 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.Optional;
 
 public abstract class BaseMainController {
 
@@ -26,7 +29,7 @@ public abstract class BaseMainController {
 
 
     @FXML
-    protected void openNextPage(FXMLLoader loader, ActionEvent actionEvent, Pane pageRoot) {
+    protected static void openNextPage(FXMLLoader loader, ActionEvent actionEvent, Pane pageRoot) {
             Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
             stage.getScene().setRoot(pageRoot);
             stage.setHeight(pageRoot.getPrefHeight());
@@ -59,6 +62,16 @@ public abstract class BaseMainController {
     protected void closeCurrentPage(ActionEvent actionEvent) {
         Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
         currentStage.close();
+    }
+
+    boolean showConfirmationDialog() {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Confirmation");
+        alert.setHeaderText(null);
+        alert.setContentText("Are you sure?");
+
+        Optional<ButtonType> result = alert.showAndWait();
+        return result.isPresent() && result.get() == ButtonType.OK;
     }
 
 }

@@ -6,7 +6,7 @@ import com.zhaw.it.pm3.tournamentgenerator.services.MessageCaster;
 import com.zhaw.it.pm3.tournamentgenerator.ui.Leaderboard;
 
 public class Tournament {
-  
+
     private TournamentTree                  tournamentTree;
 
     private final MessageCaster             caster = new MessageCaster();
@@ -18,6 +18,11 @@ public class Tournament {
     private int                             roundsPlayed = 0;
 
     public Tournament() {}
+
+    public Tournament(String id, String name) {
+        config.setCreatorId(id);
+        config.setTournamentName(name);
+    }
 
     public void generateTree() {
         System.out.println("Creating Tournament: " + config.getTournamentName() + " with game mode " + config.getTournamentMode());
@@ -59,4 +64,15 @@ public class Tournament {
     public void setTournamentTree(TournamentTree tournamentTree) {
         this.tournamentTree = tournamentTree;
     }
+
+    public String getName() {
+        return config.getTournamentName();
     }
+
+    public String getId() {
+        return config.getCreatorId();
+    }
+
+}
+
+
