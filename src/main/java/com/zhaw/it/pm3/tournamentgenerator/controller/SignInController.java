@@ -22,6 +22,9 @@ public class SignInController extends BaseMainController {
     @FXML
     private Label errorLabel;
 
+    @FXML
+    private Button cancelButton;
+
     private MainMenuUIController mainMenuUIController;
 
 
@@ -41,6 +44,7 @@ public class SignInController extends BaseMainController {
             errorLabel.setVisible(true);
         } else {
             if (showConfirmationDialog()) {
+                cancelButton.setDisable(true);
                 errorLabel.setStyle("-fx-text-fill: green");
                 errorLabel.setText("Sign In successful");
                 errorLabel.setVisible(true);
