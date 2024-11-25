@@ -60,6 +60,7 @@ public class MainMenuUIController extends BaseMainController {
         }
     }
 
+    @FXML
     private void openSignInUI(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/SignInUI.fxml"));
