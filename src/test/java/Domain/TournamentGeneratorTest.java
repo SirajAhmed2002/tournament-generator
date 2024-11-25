@@ -2,7 +2,9 @@ package Domain;
 
 import com.zhaw.it.pm3.tournamentgenerator.configurations.Config;
 import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.SingleElimination;
+
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
+
 import com.zhaw.it.pm3.tournamentgenerator.domain.TournamentGenerator;
 import com.zhaw.it.pm3.tournamentgenerator.domain.TournamentTree;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Team;

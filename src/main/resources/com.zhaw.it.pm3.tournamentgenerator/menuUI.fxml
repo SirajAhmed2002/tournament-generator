@@ -1,34 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #FFFFFF;"
-            xmlns="http://javafx.com/javafx/17.0.12"
-            xmlns:fx="http://javafx.com/fxml/1"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.zhaw.it.pm3.tournamentgenerator.controller.MainMenuUIController">
 
     <!-- Centered VBox for main buttons -->
-    <VBox alignment="CENTER" spacing="30.0"
-          AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0"
-          AnchorPane.topAnchor="100.0">
+    <VBox alignment="CENTER" prefHeight="400.0" prefWidth="600.0" spacing="30.0"
+          AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
 
         <!-- Start New Tournament Button -->
-        <Button fx:id="startTournamentButton" text="Start New Tournament"
-                onAction="#openTournamentConfig"
-                style="-fx-background-color: #5E81AC; -fx-text-fill: #ECEFF4; -fx-font-size: 16px; -fx-padding: 12px 24px; -fx-background-radius: 4;" />
+        <Button fx:id="startTournamentButton" onAction="#openTournamentConfig"
+                style="-fx-background-color: #5E81AC; -fx-text-fill: #ECEFF4; -fx-font-size: 16px;
+                -fx-padding: 12px 24px; -fx-background-radius: 4;" text="Start New Tournament" />
 
         <!-- Load Tournament Button -->
-        <Button fx:id="loadTournamentButton" text="Load Tournament" disable="true"
-                style="-fx-background-color: #D8DEE9; -fx-text-fill: #4C566A; -fx-font-size: 16px; -fx-padding: 12px 24px; -fx-background-radius: 4;" />
+        <Button fx:id="loadTournamentButton" disable="true" onAction="#openLoadTournamentPage"
+                style="-fx-background-color: #D8DEE9; -fx-text-fill: #4C566A; -fx-font-size: 16px;
+                -fx-padding: 12px 24px; -fx-background-radius: 4;" text="Load Tournament" />
+
+        <!-- Login Button -->
+        <Button fx:id="loginButton" onAction="#openLoginUI" prefHeight="21.0" prefWidth="112.0"
+                style="-fx-background-color: green; -fx-text-fill: #ECEFF4; -fx-font-size: 16px;
+                -fx-padding: 12px 24px; -fx-background-radius: 4;" text="Login" />
+
+        <!-- Sign In Button -->
+        <Button fx:id="signInButton" onAction="#openSignInUI" prefHeight="21.0" prefWidth="112.0"
+                style="-fx-background-color: red; -fx-text-fill: #ECEFF4; -fx-font-size: 16px;
+                -fx-padding: 12px 24px; -fx-background-radius: 4;" text="Sign in" />
 
     </VBox>
 
     <!-- Exit Button at the Bottom -->
-    <Button fx:id="exitButton" text="Exit"
-            onAction="#exit"
-            style="-fx-background-color: transparent; -fx-text-fill: #4C566A; -fx-font-size: 14px; -fx-underline: true;"
-            AnchorPane.bottomAnchor="20.0" AnchorPane.rightAnchor="20.0" />
+    <Button fx:id="exitButton" onAction="#exit"
+            style="-fx-background-color: transparent; -fx-text-fill: #4C566A; -fx-font-size: 14px;
+            -fx-underline: true;" text="Exit" AnchorPane.bottomAnchor="20.0" AnchorPane.rightAnchor="20.0" />
+
+    <!-- Tree UI Button -->
+    <Button fx:id="treeUIButton" layoutX="25.0" layoutY="14.0" mnemonicParsing="false"
+            onAction="#showTree" text="TreeUI" />
 
 </AnchorPane>

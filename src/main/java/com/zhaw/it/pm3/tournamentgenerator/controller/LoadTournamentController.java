@@ -1,0 +1,164 @@
+package com.zhaw.it.pm3.tournamentgenerator.controller;
+
+import com.zhaw.it.pm3.tournamentgenerator.Persistence.PersistenceTournaments;
+import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.Pane;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
+
+import static com.zhaw.it.pm3.tournamentgenerator.controller.BaseMainController.openNextPage;
+
+public class LoadTournamentController {
+
+    @FXML
+    private TableColumn<Tournament, String> columnID;
+
+    @FXML
+    private TableColumn<Tournament, String> columnMode;
+
+    @FXML
+    private TableColumn<Tournament, String> columnName;
+
+    @FXML
+    private Button loadJSONFileButton;
+
+    @FXML
+    private Button returnButton;
+
+    @FXML
+    private Button searchFileButton;
+
+    @FXML
+    private Button selectButton;
+
+    @FXML
+    private Button searchIDButton;
+
+    @FXML
+    private Button resetButton;
+
+    @FXML
+    private TableView<Tournament> tableViewTournament;
+
+    @FXML
+    private TextField textfieldFile;
+
+    @FXML
+    private TextField textfieldID;
+
+    /*
+        private final ObservableList<Tournament> tournamentList = FXCollections.observableArrayList(
+                new Tournament("1", "Tournament 1"),
+                new Tournament("2", "Tournament 2"),
+                new Tournament("3", "Tournament 3")
+        );*/
+    public String readFilepath;
+    private ObservableList<Tournament> tournamentList = FXCollections.observableArrayList();
+
+    @FXML
+    void loadJSONFile(ActionEvent event) {
+        readFilepath = textfieldFile.getText();
+
+        if (readFilepath == null || readFilepath.trim().isEmpty()) {
+            System.out.println("Bitte einen gültigen Dateipfad angeben.");
+            return;
+        }
+
+        PersistenceTournaments.overwriteTournaments(readFilepath);
+        tournamentList = FXCollections.observableArrayList(PersistenceTournaments.currentTournaments);
+
+        columnID.setCellValueFactory(new PropertyValueFactory<>("id"));
+        columnName.setCellValueFactory(new PropertyValueFactory<>("name"));
+
+        tableViewTournament.setItems(tournamentList);
+
+    }
+
+    @FXML
+    void returnToMenu(ActionEvent event) {
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/menuUI.fxml"));
+
+            try {
+                Pane pageRoot = loader.load();
+                openNextPage(loader, event, pageRoot);
+
+                if (SignInController.isLoginSuccessful) {
+                    MainMenuUIController mainMenuUIController = loader.getController();
+                    mainMenuUIController.enableLoadTournamentButton();
+                }
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+    }
+
+    @FXML
+    void searchFile(ActionEvent event) {
+        FileChooser fileChooser = new FileChooser();
+
+        FileChooser.ExtensionFilter jsonFilter = new FileChooser.ExtensionFilter("JSON Files", "*.json");
+        fileChooser.getExtensionFilters().add(jsonFilter);
+
+        Stage stage = (Stage) loadJSONFileButton.getScene().getWindow();
+        File selectedFile = fileChooser.showOpenDialog(stage);
+
+        if (selectedFile != null) {
+            readFilepath = selectedFile.getAbsolutePath();
+            textfieldFile.setText(readFilepath);
+        }
+
+    }
+
+    @FXML
+    void selectTournament(ActionEvent event) {
+        Tournament chosenTournament = tableViewTournament.getSelectionModel().getSelectedItem();
+        PersistenceTournaments.selectedTournament = chosenTournament;
+        System.out.println("Selected Tournament: " + PersistenceTournaments.selectedTournament.getName());
+    }
+
+    @FXML
+    void searchTournamentByID(ActionEvent event) {
+        ArrayList<Tournament> searchedTournament = PersistenceTournaments.findAllTournamentsFromCreatorID(textfieldID.getText());
+
+        if (searchedTournament.isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Warnung");
+            alert.setHeaderText("Keine Turniere gefunden");
+            alert.setContentText("Es wurden keine Turniere für die angegebene Admin-ID gefunden.");
+            alert.showAndWait();
+            SignInController.isLoginSuccessful = false;
+            return;
+        } else {
+            SignInController.isLoginSuccessful = true;
+        }
+
+        tournamentList = FXCollections.observableArrayList(searchedTournament);
+        tableViewTournament.setItems(tournamentList);
+        resetButton.setVisible(true);
+        searchIDButton.setVisible(false);
+    }
+
+    @FXML
+    void resetSearch(ActionEvent event) {
+        tournamentList = FXCollections.observableArrayList(PersistenceTournaments.currentTournaments);
+        tableViewTournament.setItems(tournamentList);
+
+        resetButton.setVisible(false);
+        searchIDButton.setVisible(true);
+    }
+
+    void setTextfieldID(String id) {
+        textfieldID.setText(id);
+    }
+}

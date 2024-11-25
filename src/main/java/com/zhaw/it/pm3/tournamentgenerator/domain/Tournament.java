@@ -8,16 +8,24 @@ import com.zhaw.it.pm3.tournamentgenerator.ui.Leaderboard;
 import javax.mail.MessagingException;
 
 public class Tournament {
-  
+
     private TournamentTree                  tournamentTree;
 
+
     // todo private final ScoreKeeper   scoreKeeper = new ScoreKeeper(tournamentName);
+    private final MessageCaster             caster = new MessageCaster();
+    //private final ScoreKeeper             scoreKeeper = new ScoreKeeper(tournamentName);
     private final Database                  db = new Database();
     public Config                           config = new Config();
 
     private int                             roundsPlayed = 0;
 
     public Tournament() {}
+
+    public Tournament(String id, String name) {
+        config.setCreatorId(id);
+        config.setTournamentName(name);
+    }
 
     public void generateTree() {
         System.out.println("Creating Tournament: " + config.getTournamentName() + " with game mode " + config.getTournamentMode());
@@ -65,4 +73,15 @@ public class Tournament {
     public void setTournamentTree(TournamentTree tournamentTree) {
         this.tournamentTree = tournamentTree;
     }
+
+    public String getName() {
+        return config.getTournamentName();
     }
+
+    public String getId() {
+        return config.getCreatorId();
+    }
+
+}
+
+
