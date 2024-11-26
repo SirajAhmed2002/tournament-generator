@@ -1,6 +1,7 @@
 package Persons;
 
 /*
+
 public class AdministratorTest {
 
     private Administrator admin;
@@ -25,7 +26,7 @@ public class AdministratorTest {
     @Test
     void testRegisterParticipant() {
         team1.addPlayer(player1);
-        assertTrue(team1.getTeamMembers().contains(player1), "Player 1 should be registered to Team A");
+        assertTrue(team1.getPlayers().contains(player1), "Player 1 should be registered to Team A");
     }
 
     @Test
@@ -40,15 +41,15 @@ public class AdministratorTest {
     @Test
     void testGetRegisteredPlayer() {
         team1.addPlayer(player1);
-        assertEquals(player1, team1.getTeamMember(player1), "Should retrieve the registered player correctly");
-        assertNull(team1.getTeamMember(player2), "Non-registered player should return null");
+        assertTrue(team1.getPlayers().contains(player1), "Should retrieve the registered player correctly");
+        assertFalse(team1.getPlayers().contains(player2), "Non-registered player should return null");
     }
 
     @Test
     void testRemovePlayer() {
         team1.addPlayer(player1);
         team1.removePlayer(player1);
-        assertFalse(team1.getTeamMembers().contains(player1), "Player 1 should be removed from Team A");
+        assertFalse(team1.getPlayers().contains(player1), "Player 1 should be removed from Team A");
     }
 
     @Test
@@ -56,8 +57,8 @@ public class AdministratorTest {
         team1.addPlayer(player1);
         team1.removePlayer(player1);
         team2.addPlayer(player1);
-        assertFalse(team1.getTeamMembers().contains(player1), "Player 1 should be removed from Team A");
-        assertTrue(team2.getTeamMembers().contains(player1), "Player 1 should be added to Team B");
+        assertFalse(team1.getPlayers().contains(player1), "Player 1 should be removed from Team A");
+        assertTrue(team2.getPlayers().contains(player1), "Player 1 should be added to Team B");
     }
 
     @Test

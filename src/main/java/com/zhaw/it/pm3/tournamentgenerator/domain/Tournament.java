@@ -5,15 +5,18 @@ import com.zhaw.it.pm3.tournamentgenerator.services.Database;
 import com.zhaw.it.pm3.tournamentgenerator.services.MessageCaster;
 import com.zhaw.it.pm3.tournamentgenerator.ui.Leaderboard;
 
+import javax.mail.MessagingException;
+
 public class Tournament {
 
     private TournamentTree                  tournamentTree;
 
+
+    // todo private final ScoreKeeper   scoreKeeper = new ScoreKeeper(tournamentName);
     private final MessageCaster             caster = new MessageCaster();
     //private final ScoreKeeper             scoreKeeper = new ScoreKeeper(tournamentName);
     private final Database                  db = new Database();
-    private TournamentGenerator             tournamentGenerator;
-    public Config                          config = new Config();
+    public Config                           config = new Config();
 
     private int                             roundsPlayed = 0;
 
@@ -27,7 +30,7 @@ public class Tournament {
     public void generateTree() {
         System.out.println("Creating Tournament: " + config.getTournamentName() + " with game mode " + config.getTournamentMode());
         //db.fetchUserPreferences(creatorID) for possible presets in config UI
-        tournamentGenerator = new TournamentGenerator(config); //, config);
+        TournamentGenerator tournamentGenerator = new TournamentGenerator(config); //, config);
         this.tournamentTree = tournamentGenerator.createTournamentTree(config.getTournamentMode());
         // todo: tournamentTree = tournamentGenerator.createTournamentTree();
 
@@ -51,6 +54,12 @@ public class Tournament {
         } else {
             throw new IllegalStateException("Round is not finished yet");
         }
+    }
+
+    public void sendEmail(String email, String message) throws MessagingException {
+        String subject = "Tournament Update";
+        MessageCaster messageCaster = new MessageCaster("",""); //put in gmail sender address and app pw
+        messageCaster.sendEmail(email, subject, message);
     }
 
     public Leaderboard endTournament() {
