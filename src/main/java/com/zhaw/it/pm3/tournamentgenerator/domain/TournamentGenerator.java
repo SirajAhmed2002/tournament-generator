@@ -17,17 +17,13 @@ public class TournamentGenerator {
     }
 
     public TournamentTree createTournamentTree(TournamentMode tournamentMode) {
-        switch(tournamentMode){
-            case SingleElimination ignored: return createSingleEliminationTree();
-
-            case DoubleElimination ignored: return createDoubleEliminationTree();
-
-            case RoundRobin ignored: return createRoundRobinTree();
-
-            case Swiss ignored: return createSwissTree();
-
-            default: return null;
-        }
+        return switch (tournamentMode.toString()) {
+            case "Single Elimination" -> createSingleEliminationTree();
+            case "Double Elimination" -> createDoubleEliminationTree();
+            case "RoundRobin" -> createRoundRobinTree();
+            case "Swiss" -> createSwissTree();
+            default -> null;
+        };
     }
 
     // creates the whole tournament tree for a single elimination tournament with byes if necessary
