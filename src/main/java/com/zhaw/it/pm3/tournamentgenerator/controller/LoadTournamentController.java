@@ -65,6 +65,7 @@ public class LoadTournamentController {
         );*/
     public String readFilepath;
     private ObservableList<Tournament> tournamentList = FXCollections.observableArrayList();
+    private String initialFilePath = System.getProperty("user.dir") + File.separator + "src" + File.separator + "main" + File.separator + "resources";
 
     @FXML
     void loadJSONFile(ActionEvent event) {
@@ -109,6 +110,11 @@ public class LoadTournamentController {
 
         FileChooser.ExtensionFilter jsonFilter = new FileChooser.ExtensionFilter("JSON Files", "*.json");
         fileChooser.getExtensionFilters().add(jsonFilter);
+
+        File initialDirectory = new File(initialFilePath);
+        if (initialDirectory.exists()) {
+            fileChooser.setInitialDirectory(initialDirectory);
+        }
 
         Stage stage = (Stage) loadJSONFileButton.getScene().getWindow();
         File selectedFile = fileChooser.showOpenDialog(stage);
