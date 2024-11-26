@@ -88,7 +88,6 @@ public class LoadTournamentController {
 
     @FXML
     void returnToMenu(ActionEvent event) {
-
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/menuUI.fxml"));
 
             try {

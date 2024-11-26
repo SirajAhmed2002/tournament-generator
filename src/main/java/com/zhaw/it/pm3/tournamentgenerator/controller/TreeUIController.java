@@ -21,6 +21,7 @@ public class TreeUIController extends BaseMainController {
     @FXML
     private Pane tournamentPane = new Pane();
     private Match finalMatch;
+    private Match thirdPlaceMatch;
 
     private final double BOXWIDTH = 100;
     private final double BOXHEIGHT = 50;
@@ -83,6 +84,9 @@ public class TreeUIController extends BaseMainController {
         Match semiFinalRight = new Match();
 
         Match finalMatch = new Match();
+
+        this.finalMatch = new Match(semiFinalLeft.getWinner(), semiFinalRight.getWinner());
+        this.thirdPlaceMatch = new Match(semiFinalLeft.getLoser(), semiFinalRight.getLoser());
 
         match1.setNextMatch(semiFinalLeft);
         match2.setNextMatch(semiFinalLeft);
@@ -365,5 +369,13 @@ private void drawMatch(Match match, double x, double y) {
 
     public Pane getTournamentPane() {
         return tournamentPane;
+    }
+
+    public Match getFinalMatch() {
+        return finalMatch;
+    }
+
+    public Match getThirdPlaceMatch(){
+        return thirdPlaceMatch;
     }
 }
