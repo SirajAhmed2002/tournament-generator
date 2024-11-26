@@ -55,7 +55,7 @@ public class LoadTournamentController {
     private TextField textfieldFile;
 
     @FXML
-    private TextField textfieldID;
+    private Label labelAdminID;
 
     /*
         private final ObservableList<Tournament> tournamentList = FXCollections.observableArrayList(
@@ -135,7 +135,7 @@ public class LoadTournamentController {
 
     @FXML
     void searchTournamentByID(ActionEvent event) {
-        ArrayList<Tournament> searchedTournament = PersistenceTournaments.findAllTournamentsFromCreatorID(textfieldID.getText());
+        ArrayList<Tournament> searchedTournament = PersistenceTournaments.findAllTournamentsFromCreatorID(labelAdminID.getText());
 
         if (searchedTournament.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.WARNING);
@@ -164,7 +164,7 @@ public class LoadTournamentController {
         searchIDButton.setVisible(true);
     }
 
-    void setTextfieldID(String id) {
-        textfieldID.setText(id);
+    void setLabelAdminID(String id) {
+        labelAdminID.setText(id);
     }
 }

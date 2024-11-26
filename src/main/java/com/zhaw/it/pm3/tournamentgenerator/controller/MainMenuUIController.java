@@ -101,12 +101,12 @@ public class MainMenuUIController extends BaseMainController {
             Pane pageRoot = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.getScene().setRoot(pageRoot);
-            stage.show();
             stage.setMinWidth(1000);
             stage.setMinHeight(402);
+            stage.show();
 
             LoadTournamentController loadTournamentController = loader.getController();
-            loadTournamentController.setTextfieldID(SignInController.currentAdminName);
+            loadTournamentController.setLabelAdminID(SignInController.currentAdminName);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

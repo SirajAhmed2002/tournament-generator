@@ -13,7 +13,7 @@ public class Tournament {
 
 
     // todo private final ScoreKeeper   scoreKeeper = new ScoreKeeper(tournamentName);
-    private final MessageCaster             caster = new MessageCaster();
+    //private final MessageCaster             caster = new MessageCaster();
     //private final ScoreKeeper             scoreKeeper = new ScoreKeeper(tournamentName);
     private final Database                  db = new Database();
     public Config                           config = new Config();
