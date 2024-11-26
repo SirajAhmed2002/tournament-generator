@@ -1,15 +1,21 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
-
 import com.zhaw.it.pm3.tournamentgenerator.domain.Match;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
 import com.zhaw.it.pm3.tournamentgenerator.domain.TournamentTree;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ToolBar;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Line;
+import javafx.stage.Stage;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -19,18 +25,32 @@ import java.util.Map;
 public class TreeUIController extends BaseMainController {
 
     @FXML
+    public ToolBar toolBar;
+    @FXML
+    public AnchorPane anchorPane;
+
+    @FXML
     private Pane tournamentPane = new Pane();
-    private Match finalMatch;
 
-    private final double BOXWIDTH = 100;
-    private final double BOXHEIGHT = 50;
-    private double PANEWIDTH = tournamentPane.getPrefWidth();
-    private double PANEHEIGHT = tournamentPane.getPrefHeight();
+    @FXML
+    public Button generateNewTreeButton;
+    @FXML
+    public Button startTournamentButton;
+    @FXML
+    public HBox buttonContainer;
 
+
+    private double              paneWidth = tournamentPane.getPrefWidth();
+    private double              paneHeight = tournamentPane.getPrefHeight();
+
+    private final double        BOXWIDTH = 100;
+    private final double        BOXHEIGHT = 50;
+    private final double        TOOLBARHEIGHT = 60;
 
     private ObservableList<Team> unassignedTeams;
-
+    private Match finalMatch;
     private Tournament tournament;
+    private Stage stage;
 
     public void init(Tournament tournament) {
             this.tournament = createMockTournament4();
@@ -41,24 +61,31 @@ public class TreeUIController extends BaseMainController {
             return;
         }
 
-        // Extract rounds from the Tournament object
-        ArrayList<ArrayList<Match>> rounds = this.tournament.getTournamentTree().getMatches();
+        initComponents();
+        // Draw the tournament tree based on the rounds
+        drawTournamentTree();
+    }
 
-        if (rounds == null || rounds.isEmpty()) {
-            updateErrorMessage("No matches available to display.");
-            return;
-        }
-
+    public void initComponents(){
         int numberOfRounds = this.tournament.getTournamentTree().getNumberOfRounds();
 
-        //Dynamically set Pane size
-        this.PANEHEIGHT = numberOfRounds * 200;
-        this.PANEWIDTH = numberOfRounds * 266;
-        tournamentPane.setPrefWidth(PANEWIDTH);
-        tournamentPane.setPrefHeight(PANEHEIGHT);
+        this.paneHeight = numberOfRounds * 200;
+        this.paneWidth = numberOfRounds * 266;
 
-        // Draw the tournament tree based on the rounds
-        drawTournamentTree(rounds);
+        stage.setMaxWidth(paneWidth);
+        stage.setMaxHeight(paneHeight + TOOLBARHEIGHT);
+        stage.setHeight(paneHeight + TOOLBARHEIGHT);
+        stage.setWidth(paneWidth);
+
+        tournamentPane.setPrefWidth(paneWidth);
+        tournamentPane.setPrefHeight(paneHeight);
+        tournamentPane.setLayoutY(TOOLBARHEIGHT);
+
+        toolBar.setPrefHeight(TOOLBARHEIGHT);
+        toolBar.setLayoutY(0);
+        toolBar.prefWidthProperty().bind(tournamentPane.prefWidthProperty());
+
+//        buttonContainer.setPrefWidth(paneWidth);
     }
 
     private Tournament createMockTournament3() {
@@ -208,16 +235,17 @@ public class TreeUIController extends BaseMainController {
         return mockTournament;
     }
 
-    private void drawTournamentTree(ArrayList<ArrayList<Match>> rounds) {
+    private void drawTournamentTree() {
         tournamentPane.getChildren().clear(); // Clear previous contents
+        ArrayList<ArrayList<Match>> rounds = this.tournament.getTournamentTree().getMatches();
 
         Map<Match, double[]> matchPositions = new HashMap<>();
 
-        double centerX = PANEWIDTH / 2;
-        double centerY = PANEHEIGHT / 2;
+        double centerX = paneWidth / 2;
+        double centerY = paneHeight / 2;
 
         int totalRounds = rounds.size();
-        double xSpacing = PANEWIDTH / (2 * rounds.size() - 1);
+        double xSpacing = paneWidth / (2 * rounds.size() - 1);
 
         for (int roundIndex = 0; roundIndex < totalRounds; roundIndex++) {
             List<Match> matches = rounds.get(roundIndex);
@@ -229,7 +257,7 @@ public class TreeUIController extends BaseMainController {
             double xRight = centerX + xDifferencePerRound - BOXWIDTH / 2;
 
             // Calculate vertical spacing between matches
-            double ySpacing = PANEHEIGHT / ((double) matchesInRound / 2);
+            double ySpacing = paneHeight / ((double) matchesInRound / 2);
 
             // Final Round
             if (roundIndex == totalRounds - 1) {
@@ -328,23 +356,23 @@ public class TreeUIController extends BaseMainController {
         }
     }
 
-private void drawMatch(Match match, double x, double y) {
-    VBox matchBox = new VBox();
-    matchBox.setLayoutX(x);
-    matchBox.setLayoutY(y);
-    matchBox.setPrefSize(BOXWIDTH, BOXHEIGHT);
-    matchBox.setStyle("-fx-border-color: black; -fx-alignment: center;");
+    private void drawMatch(Match match, double x, double y) {
+        VBox matchBox = new VBox();
+        matchBox.setLayoutX(x);
+        matchBox.setLayoutY(y);
+        matchBox.setPrefSize(BOXWIDTH, BOXHEIGHT);
+        matchBox.setStyle("-fx-border-color: black; -fx-alignment: center;");
 
-    Label team1Label = new Label(match.getTeam1() != null ? match.getTeam1().getName() : "TBD");
-    Label team2Label = new Label(match.getTeam2() != null ? match.getTeam2().getName() : "TBD");
-//    ComboBox team1ComboBox = new ComboBox(unassignedTeams);
-//    team1ComboBox.setPlaceholder(team1Label);
-//    ComboBox team2ComboBox = new ComboBox(unassignedTeams);
-//    team1ComboBox.setPlaceholder(team2Label);
+        Label team1Label = new Label(match.getTeam1() != null ? match.getTeam1().getName() : "TBD");
+        Label team2Label = new Label(match.getTeam2() != null ? match.getTeam2().getName() : "TBD");
+    //    ComboBox team1ComboBox = new ComboBox(unassignedTeams);
+    //    team1ComboBox.setPlaceholder(team1Label);
+    //    ComboBox team2ComboBox = new ComboBox(unassignedTeams);
+    //    team1ComboBox.setPlaceholder(team2Label);
 
-    matchBox.getChildren().addAll(team1Label, team2Label);
-        tournamentPane.getChildren().add(matchBox);
-    }
+        matchBox.getChildren().addAll(team1Label, team2Label);
+            tournamentPane.getChildren().add(matchBox);
+        }
 
     private void drawLine(double startX, double startY, double endX, double endY) {
         Line line = new Line();
@@ -356,14 +384,46 @@ private void drawMatch(Match match, double x, double y) {
     }
 
     public double getPaneWidth(){
-        return this.PANEWIDTH;
+        return this.paneWidth;
     }
 
     public double getPaneHeight(){
-        return this.PANEHEIGHT;
+        return this.paneHeight;
     }
 
     public Pane getTournamentPane() {
         return tournamentPane;
+    }
+
+    public void setStage(Stage stage){
+        this.stage = stage;
+    }
+
+    public void generateNewTree(ActionEvent actionEvent) {
+        tournament.generateTree();
+        drawTournamentTree();
+    }
+
+    public void openPlayTournament(ActionEvent actionEvent) {
+        //        //Todo: set correct page destination
+//        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/treeUI.fxml"));
+//
+//        try {
+//            Pane pageRoot = loader.load();
+//            //Todo: set correct controller
+//            TreeUIController controller = loader.getController();
+//
+//            pageRoot.setPrefHeight(controller.getPaneHeight());
+//            pageRoot.setPrefWidth(controller.getPaneWidth());
+//
+//            //Done manually here, to pass stage reference to controller
+//            Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+//            controller.setStage(stage);
+//            stage.getScene().setRoot(pageRoot);
+////            -controller.init(null);
+//            stage.show();
+//        } catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
     }
 }

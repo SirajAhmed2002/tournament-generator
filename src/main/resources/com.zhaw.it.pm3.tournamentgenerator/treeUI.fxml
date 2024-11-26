@@ -1,14 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.*?>
-
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.HBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
+<AnchorPane fx:id="anchorPane" xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.zhaw.it.pm3.tournamentgenerator.controller.TreeUIController">
-    <Pane fx:id="tournamentPane" layoutX="0.0" layoutY="0.0" prefHeight="600.0"/>
-<!--    <TextArea fx:id="errorTextArea" layoutX="10.0" layoutY="610.0" prefWidth="780.0" prefHeight="80.0"-->
-<!--              editable="false"/>-->
+    <Pane fx:id="tournamentPane"/>
+    <ToolBar fx:id="toolBar">
+        <HBox fx:id="buttonContainer" alignment="BASELINE_CENTER" spacing="30">
+            <Button fx:id="generateNewTreeButton" prefWidth="150" text="Baum neu generieren"  style="-fx-background-color: #5E81AC; -fx-text-fill: #ECEFF4; -fx-font-size: 12px; -fx-padding: 6 10; -fx-background-radius: 2;" onAction="#generateNewTree"/>
+            <Button fx:id="startTournamentButton" prefWidth="150" text="Turnier starten" onAction="#openPlayTournament"/>
+        </HBox>
+    </ToolBar>
+
 </AnchorPane>

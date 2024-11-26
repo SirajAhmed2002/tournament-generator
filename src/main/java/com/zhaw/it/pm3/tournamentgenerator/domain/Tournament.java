@@ -31,9 +31,7 @@ public class Tournament {
         System.out.println("Creating Tournament: " + config.getTournamentName() + " with game mode " + config.getTournamentMode());
         //db.fetchUserPreferences(creatorID) for possible presets in config UI
         TournamentGenerator tournamentGenerator = new TournamentGenerator(config); //, config);
-        this.tournamentTree = tournamentGenerator.createTournamentTree(config.getTournamentMode());
-        // todo: tournamentTree = tournamentGenerator.createTournamentTree();
-
+        this.tournamentTree = tournamentGenerator.createTournamentTree();
     }
 
     public void saveTournamentState(){
