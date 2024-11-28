@@ -21,15 +21,10 @@
                 style="-fx-background-color: #D8DEE9; -fx-text-fill: #4C566A; -fx-font-size: 16px;
                 -fx-padding: 12px 24px; -fx-background-radius: 4;" text="Load Tournament" />
 
-        <!-- Login Button -->
-        <Button fx:id="loginButton" onAction="#openLoginUI" prefHeight="21.0" prefWidth="112.0"
-                style="-fx-background-color: green; -fx-text-fill: #ECEFF4; -fx-font-size: 16px;
-                -fx-padding: 12px 24px; -fx-background-radius: 4;" text="Login" />
-
         <!-- Sign In Button -->
         <Button fx:id="signInButton" onAction="#openSignInUI" prefHeight="21.0" prefWidth="112.0"
-                style="-fx-background-color: red; -fx-text-fill: #ECEFF4; -fx-font-size: 16px;
-                -fx-padding: 12px 24px; -fx-background-radius: 4;" text="Sign in" />
+                style="-fx-background-color: black; -fx-text-fill: #ECEFF4; -fx-font-size: 16px;
+                 -fx-padding: 12px 24px; -fx-background-radius: 4;" text="Sign in" />
 
     </VBox>
 
