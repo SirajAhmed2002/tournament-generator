@@ -67,6 +67,7 @@ public class LoadTournamentController {
     private ObservableList<Tournament> tournamentList = FXCollections.observableArrayList();
     private String initialFilePath = System.getProperty("user.dir") + File.separator + "src" + File.separator + "main" + File.separator + "resources";
 
+
     @FXML
     void loadJSONFile(ActionEvent event) {
         readFilepath = textfieldFile.getText();

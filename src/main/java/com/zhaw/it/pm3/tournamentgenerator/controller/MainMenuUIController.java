@@ -129,14 +129,14 @@ public class MainMenuUIController extends BaseMainController {
 
     @FXML
     void openWinnerPodestUI(ActionEvent event) {
-        //WinnerPodestController winnerPodestController = new WinnerPodestController();
-        //winnerPodestController.showWinners();
-
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/finalWinnerPodestUI.fxml"));
         try {
             Pane pageRoot = loader.load();
-            openNextPage(loader, event, pageRoot);
-
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.getScene().setRoot(pageRoot);
+            stage.setMinWidth(650);
+            stage.setMinHeight(400);
+            stage.show();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
