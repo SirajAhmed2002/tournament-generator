@@ -7,11 +7,10 @@ import java.util.HashMap;
 
 public class ScoreKeeper {
 
-    public static ArrayList<Team> allTeams = new ArrayList<>(); //= PersistenceTournaments.selectedTournament.getTournamentTree().getTeams();
+    public static ArrayList<Team> allTeams = new ArrayList<>();
     public static HashMap<Team, Integer> ranking = new HashMap<>();
 
-    public ScoreKeeper() {
-    }
+    public ScoreKeeper() {}
 
     public static void sortAndRank() {
         insertionSortTeamsByScore();
@@ -20,8 +19,6 @@ public class ScoreKeeper {
 
     public static HashMap<Team, Integer> getTop3Teams() {
         HashMap<Team, Integer> top3Teams = new HashMap<>();
-        int currentRank = 1;
-
         for (Team team : ranking.keySet()) {
             if (ranking.get(team) <= 3) {
                 top3Teams.put(team, ranking.get(team));
@@ -60,6 +57,4 @@ public class ScoreKeeper {
             ranking.put(allTeams.get(index), rankNumber++);
         }
     }
-
-
 }
