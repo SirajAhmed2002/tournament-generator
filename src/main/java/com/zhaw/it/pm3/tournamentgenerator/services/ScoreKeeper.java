@@ -24,12 +24,11 @@ public class ScoreKeeper {
 
         for (Team team : ranking.keySet()) {
             if (ranking.get(team) <= 3) {
-                top3Teams.put(team, currentRank);
+                top3Teams.put(team, ranking.get(team));
             } else {
                 break;
             }
         }
-
         return top3Teams;
     }
 

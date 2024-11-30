@@ -14,8 +14,10 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
+import javafx.scene.text.Text;
 
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.Map;
 
 import static com.zhaw.it.pm3.tournamentgenerator.controller.BaseMainController.openNextPage;
@@ -46,7 +48,17 @@ public class WinnerPodestController {
     @FXML
     private Button returnButton;
 
+    @FXML
+    private Text textFirstPlace;
+
+    @FXML
+    private Text textSecondPlace;
+
+    @FXML
+    private Text textThirdPlace;
+
     private ObservableList<RankedTeam> allData = FXCollections.observableArrayList();
+    private HashMap<Team, Integer> top3Teams = new HashMap<>();
 
     @FXML
     public void initialize() {
@@ -73,9 +85,43 @@ public class WinnerPodestController {
         convertRankingToObservableList();
         tableViewRanking.setItems(allData);
         tableViewRanking.getSortOrder().add(columnRank);
-        //labelFirstPlace.setText(ScoreKeeper.getTop3Teams().get(1).getName());
-        //labelSecondPlace.setText(ScoreKeeper.getTop3Teams().get(2).getName());
-        //labelThirdPlace.setText(ScoreKeeper.getTop3Teams().get(3).getName());
+
+        top3Teams = ScoreKeeper.getTop3Teams();
+        int countFirstPlace = 0;
+        int countSecondPlace = 0;
+        int countThirdPlace = 0;
+        StringBuilder firstPlace = new StringBuilder();
+        StringBuilder secondPlace = new StringBuilder();
+        StringBuilder thirdPlace = new StringBuilder();
+        for (Map.Entry<Team, Integer> entry : top3Teams.entrySet()) {
+            if (entry.getValue() == 1) {
+                firstPlace.append(entry.getKey().getName()).append("\n");
+                countFirstPlace++;
+            } else if (entry.getValue() == 2) {
+                secondPlace.append(entry.getKey().getName()).append("\n");
+                countSecondPlace++;
+            } else if (entry.getValue() == 3) {
+                thirdPlace.append(entry.getKey().getName()).append("\n");
+                countThirdPlace++;
+            }
+        }
+
+        if(countFirstPlace > 1){
+            for (int count = 0; count < countFirstPlace; count++) {
+                textFirstPlace.setY(textFirstPlace.getY() - 10);
+            }
+        } else if(countSecondPlace > 1){
+            for (int count = 0; count < countSecondPlace; count++) {
+                textSecondPlace.setY(textSecondPlace.getY() - 10);
+            }
+        } else if(countThirdPlace > 1){
+            for (int count = 0; count < countThirdPlace; count++) {
+                textThirdPlace.setY(textThirdPlace.getY() - 10);
+            }
+        }
+        textFirstPlace.setText(firstPlace.toString());
+        textSecondPlace.setText(secondPlace.toString());
+        textThirdPlace.setText(thirdPlace.toString());
     }
 
     @FXML
