@@ -52,6 +52,7 @@ public class WinnerPodestController {
 
     @FXML
     public void initialize() {
+        /*
         Team team1 = new Team("Team A");
         team1.setPoints(4);
         Team team2 = new Team("Team B");
@@ -60,13 +61,17 @@ public class WinnerPodestController {
         team3.setPoints(3);
         Team team4 = new Team("Team D");
         team4.setPoints(1);
+        Team team5 = new Team("Team E");
+        team5.setPoints(0);
 
         ScoreKeeper.allTeams.add(team1);
         ScoreKeeper.allTeams.add(team2);
         ScoreKeeper.allTeams.add(team3);
         ScoreKeeper.allTeams.add(team4);
+        ScoreKeeper.allTeams.add(team5);
 
         ScoreKeeper.sortAndRank();
+        */
 
         columnRank.setCellValueFactory(new PropertyValueFactory<>("rank"));
         columnTeam.setCellValueFactory(new PropertyValueFactory<>("teamName"));

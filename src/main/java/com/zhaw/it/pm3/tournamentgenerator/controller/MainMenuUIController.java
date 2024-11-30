@@ -134,7 +134,7 @@ public class MainMenuUIController extends BaseMainController {
             Pane pageRoot = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.getScene().setRoot(pageRoot);
-            stage.setMinWidth(650);
+            stage.setMinWidth(664);
             stage.setMinHeight(400);
             stage.show();
         } catch (IOException e) {
