@@ -4,7 +4,6 @@ import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
 import com.zhaw.it.pm3.tournamentgenerator.domain.TournamentTree;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import javafx.application.Platform;
-import javafx.scene.layout.Pane;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -28,13 +27,12 @@ public class TreeUIControllerTest {
     @BeforeEach
     public void setUp() {
         treeUIController = new TreeUIController();
-        treeUIController.setTournamentPane(new Pane());
     }
 
     @Test
     public void testSetTournament() {
         Tournament mockTournament = createMockTournament();
-        treeUIController.setTournament(mockTournament);
+        treeUIController.init(mockTournament);
 
         assertNotNull(treeUIController.getTournamentPane().getChildren());
     }

@@ -26,10 +26,18 @@ dependencies {
     testImplementation("org.mockito:mockito-core:3.10.0")
     testImplementation("org.mockito:mockito-junit-jupiter:3.10.0")
 
+    // Add JavaFX dependencies
     implementation("org.openjfx:javafx-base:$javafxVersion")
     implementation("org.openjfx:javafx-controls:$javafxVersion")
     implementation("org.openjfx:javafx-graphics:$javafxVersion")
     implementation("org.openjfx:javafx-fxml:$javafxVersion")
+
+
+    // Add the Javax mail dependency
+    implementation("com.sun.mail:javax.mail:1.6.2")
+
+    implementation ("com.google.code.gson:gson:2.11.0")
+
 }
 
 javafx {
