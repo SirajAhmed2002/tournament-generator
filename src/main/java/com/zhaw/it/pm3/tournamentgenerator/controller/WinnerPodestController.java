@@ -69,54 +69,58 @@ public class WinnerPodestController {
         ScoreKeeper.allTeams.add(team3);
         ScoreKeeper.allTeams.add(team4);
         ScoreKeeper.allTeams.add(team5);
-
-        ScoreKeeper.sortAndRank();
         */
+        if (!ScoreKeeper.allTeams.isEmpty()) {
+            ScoreKeeper.sortAndRank();
 
-        columnRank.setCellValueFactory(new PropertyValueFactory<>("rank"));
-        columnTeam.setCellValueFactory(new PropertyValueFactory<>("teamName"));
-        columnScore.setCellValueFactory(new PropertyValueFactory<>("points"));
+            columnRank.setCellValueFactory(new PropertyValueFactory<>("rank"));
+            columnTeam.setCellValueFactory(new PropertyValueFactory<>("teamName"));
+            columnScore.setCellValueFactory(new PropertyValueFactory<>("points"));
 
-        convertRankingToObservableList();
-        tableViewRanking.setItems(allData);
-        tableViewRanking.getSortOrder().add(columnRank);
+            convertRankingToObservableList();
+            tableViewRanking.setItems(allData);
+            tableViewRanking.getSortOrder().add(columnRank);
 
-        top3Teams = ScoreKeeper.getTop3Teams();
-        int countFirstPlace = 0;
-        int countSecondPlace = 0;
-        int countThirdPlace = 0;
-        StringBuilder firstPlace = new StringBuilder();
-        StringBuilder secondPlace = new StringBuilder();
-        StringBuilder thirdPlace = new StringBuilder();
-        for (Map.Entry<Team, Integer> entry : top3Teams.entrySet()) {
-            if (entry.getValue() == 1) {
-                firstPlace.append(entry.getKey().getName()).append("\n");
-                countFirstPlace++;
-            } else if (entry.getValue() == 2) {
-                secondPlace.append(entry.getKey().getName()).append("\n");
-                countSecondPlace++;
-            } else if (entry.getValue() == 3) {
-                thirdPlace.append(entry.getKey().getName()).append("\n");
-                countThirdPlace++;
+            top3Teams.clear();
+            top3Teams = ScoreKeeper.getTop3Teams();
+            int countFirstPlace = 0;
+            int countSecondPlace = 0;
+            int countThirdPlace = 0;
+            StringBuilder firstPlace = new StringBuilder();
+            StringBuilder secondPlace = new StringBuilder();
+            StringBuilder thirdPlace = new StringBuilder();
+
+            for (Map.Entry<Team, Integer> entry : top3Teams.entrySet()) {
+                if (entry.getValue() == 1) {
+                    firstPlace.append(entry.getKey().getName()).append("\n");
+                    countFirstPlace++;
+                } else if (entry.getValue() == 2) {
+                    secondPlace.append(entry.getKey().getName()).append("\n");
+                    countSecondPlace++;
+                } else if (entry.getValue() == 3) {
+                    thirdPlace.append(entry.getKey().getName()).append("\n");
+                    countThirdPlace++;
+                }
             }
+
+            if (countFirstPlace > 1) {
+                for (int count = 0; count < countFirstPlace; count++) {
+                    textFirstPlace.setY(textFirstPlace.getY() - 10);
+                }
+            } else if (countSecondPlace > 1) {
+                for (int count = 0; count < countSecondPlace; count++) {
+                    textSecondPlace.setY(textSecondPlace.getY() - 10);
+                }
+            } else if (countThirdPlace > 1) {
+                for (int count = 0; count < countThirdPlace; count++) {
+                    textThirdPlace.setY(textThirdPlace.getY() - 10);
+                }
+            }
+
+            textFirstPlace.setText(firstPlace.toString());
+            textSecondPlace.setText(secondPlace.toString());
+            textThirdPlace.setText(thirdPlace.toString());
         }
-
-        if(countFirstPlace > 1){
-            for (int count = 0; count < countFirstPlace; count++) {
-                textFirstPlace.setY(textFirstPlace.getY() - 10);
-            }
-        } else if(countSecondPlace > 1){
-            for (int count = 0; count < countSecondPlace; count++) {
-                textSecondPlace.setY(textSecondPlace.getY() - 10);
-            }
-        } else if(countThirdPlace > 1){
-            for (int count = 0; count < countThirdPlace; count++) {
-                textThirdPlace.setY(textThirdPlace.getY() - 10);
-            }
-        }
-        textFirstPlace.setText(firstPlace.toString());
-        textSecondPlace.setText(secondPlace.toString());
-        textThirdPlace.setText(thirdPlace.toString());
     }
 
     @FXML

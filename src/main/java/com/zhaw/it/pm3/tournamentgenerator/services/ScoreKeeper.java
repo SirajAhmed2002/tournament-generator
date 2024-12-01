@@ -4,6 +4,7 @@ import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Map;
 
 public class ScoreKeeper {
 
@@ -19,11 +20,9 @@ public class ScoreKeeper {
 
     public static HashMap<Team, Integer> getTop3Teams() {
         HashMap<Team, Integer> top3Teams = new HashMap<>();
-        for (Team team : ranking.keySet()) {
-            if (ranking.get(team) <= 3) {
-                top3Teams.put(team, ranking.get(team));
-            } else {
-                break;
+        for (Map.Entry<Team, Integer> entry : ranking.entrySet()) {
+            if (entry.getValue() <= 3) {
+                top3Teams.put(entry.getKey(), entry.getValue());
             }
         }
         return top3Teams;
