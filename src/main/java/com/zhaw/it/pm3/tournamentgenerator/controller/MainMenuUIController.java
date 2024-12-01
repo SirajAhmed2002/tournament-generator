@@ -4,7 +4,6 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
-import javafx.scene.control.Button;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
@@ -13,7 +12,7 @@ import java.io.IOException;
 public class MainMenuUIController extends BaseMainController {
 
     @FXML
-    private Button exitButton;
+    private javafx.scene.control.Button exitButton;
 
     public void openTournamentConfig(ActionEvent event) {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/createNewTournamentUI.fxml"));

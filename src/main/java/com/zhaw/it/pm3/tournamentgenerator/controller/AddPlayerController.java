@@ -2,17 +2,14 @@ package com.zhaw.it.pm3.tournamentgenerator.controller;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
 import com.zhaw.it.pm3.tournamentgenerator.persons.Player;
-import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
-import java.io.IOException;
 
 public class AddPlayerController extends BaseMainController {
 
@@ -35,7 +32,7 @@ public class AddPlayerController extends BaseMainController {
         if (name == null || name.isEmpty()) {
             errorLabel.setText("Player name cannot be empty");
             errorLabel.setVisible(true);
-        } else if(!name.matches("[a-zA-Z\\s]+")){
+        } else if (!name.matches("[a-zA-Z\\s]+")) {
             errorLabel.setText("Please enter a valid name");
             errorLabel.setVisible(true);
         } else {

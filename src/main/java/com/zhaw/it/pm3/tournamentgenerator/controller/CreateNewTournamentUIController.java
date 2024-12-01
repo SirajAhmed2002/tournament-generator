@@ -10,12 +10,11 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
+import com.zhaw.it.pm3.tournamentgenerator.domain.DataModel;
+
 import java.io.IOException;
 
 public class CreateNewTournamentUIController {
-
-    @FXML
-    private TextField groupCountTextField;
 
     @FXML
     private TextField teamCountTextField;
@@ -26,26 +25,49 @@ public class CreateNewTournamentUIController {
     @FXML
     private TextField tournamentNameTextField;
 
+    private DataModel dataModel;
+
+    @FXML
+    public void initialize() {
+        dataModel = DataModel.getInstance();
+
+        // Load existing data into text fields
+        if (dataModel.getTournamentName() != null) {
+            tournamentNameTextField.setText(dataModel.getTournamentName());
+        }
+        if (dataModel.getCreatorId() != null) {
+            creatorIdTextField.setText(dataModel.getCreatorId());
+        }
+        if (dataModel.getTeamCount() > 0) {
+            teamCountTextField.setText(String.valueOf(dataModel.getTeamCount()));
+        }
+    }
+
     @FXML
     private void switchToPlayerAssignment(ActionEvent event) {
         // Validate inputs
-        String groupCountText = groupCountTextField.getText();
-        if (groupCountText == null || groupCountText.isEmpty()) {
-            showAlert("Invalid Input", "Number of Groups is required.");
+        String teamCountText = teamCountTextField.getText();
+        if (teamCountText == null || teamCountText.isEmpty()) {
+            showAlert("Invalid Input", "Number of Teams is required.");
             return;
         }
 
-        int groupCount;
+        int teamCount;
         try {
-            groupCount = Integer.parseInt(groupCountText);
-            if (groupCount <= 0) {
-                showAlert("Invalid Input", "Number of Groups must be greater than zero.");
+            teamCount = Integer.parseInt(teamCountText);
+            if (teamCount <= 0) {
+                showAlert("Invalid Input", "Number of Teams must be greater than zero.");
                 return;
             }
         } catch (NumberFormatException e) {
-            showAlert("Invalid Input", "Number of Groups must be a valid integer.");
+            showAlert("Invalid Input", "Number of Teams must be a valid integer.");
             return;
         }
+
+        // Save data to DataModel
+        dataModel.setTournamentName(tournamentNameTextField.getText());
+        dataModel.setCreatorId(creatorIdTextField.getText());
+        dataModel.setTeamCount(teamCount);
 
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/PlayerAssignment.fxml"));
@@ -53,8 +75,7 @@ public class CreateNewTournamentUIController {
 
             // Get the controller of the next scene
             PlayerAssignmentController controller = loader.getController();
-            // Pass the number of groups to the controller
-            controller.setGroupCount(groupCount);
+            // No need to pass teamCount; it will be retrieved from DataModel
 
             Scene playerAssignmentUIScene = new Scene(playerAssignmentUIParent);
 

@@ -53,13 +53,6 @@
                            style="-fx-background-color: #ECEFF4; -fx-border-color: #D8DEE9; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 6; -fx-font-size: 14px;" />
             </VBox>
 
-            <!-- Number of Groups -->
-            <VBox spacing="10">
-                <Label text="Number of Groups" style="-fx-font-size: 14px; -fx-text-fill: #4C566A;" />
-                <TextField fx:id="groupCountTextField" promptText="e.g., 2, 4, 8..."
-                           style="-fx-background-color: #ECEFF4; -fx-border-color: #D8DEE9; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 6; -fx-font-size: 14px;" />
-            </VBox>
-
             <!-- Tournament Creator -->
             <VBox spacing="10">
                 <Label text="Tournament Creator" style="-fx-font-size: 14px; -fx-text-fill: #4C566A;" />
