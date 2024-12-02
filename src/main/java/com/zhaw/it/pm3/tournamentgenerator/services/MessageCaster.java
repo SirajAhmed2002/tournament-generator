@@ -1,20 +1,35 @@
 package com.zhaw.it.pm3.tournamentgenerator.services;
 
+import com.zhaw.it.pm3.tournamentgenerator.controller.TreeUIController;
+import javafx.application.Platform;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.SnapshotParameters;
+import javafx.scene.image.WritableImage;
+import javafx.scene.layout.Pane;
+
+import java.io.File;
+import java.io.IOException;
 import java.util.Properties;
+import java.util.concurrent.CountDownLatch;
+import javax.activation.DataHandler;
+import javax.activation.FileDataSource;
+import javax.imageio.ImageIO;
 import javax.mail.*;
 import javax.mail.internet.*;
+import javafx.embed.swing.SwingFXUtils;
+
 
 public class MessageCaster {
 
-    private final String senderEmail;
-    private final String senderPassword;
+    private static  String senderEmail;
+    private static  String senderPassword ;
 
     public MessageCaster(String senderEmail, String senderPassword) {
         this.senderEmail = senderEmail;
         this.senderPassword = senderPassword;
     }
 
-    public void sendEmail(String recipientEmail, String subject, String messageBody) throws MessagingException {
+    public static void sendEmail(String recipientEmail, String filePath, Pane pane) throws MessagingException, IOException {
         Properties properties = new Properties();
         properties.put("mail.smtp.host", "smtp.gmail.com");
         properties.put("mail.smtp.port", "587");
@@ -28,12 +43,48 @@ public class MessageCaster {
             }
         });
 
+        //setup email message
         Message message = new MimeMessage(session);
         message.setFrom(new InternetAddress(senderEmail));
         message.setRecipient(Message.RecipientType.TO, new InternetAddress(recipientEmail));
-        message.setSubject(subject);
-        message.setText(messageBody);
+        message.setSubject("Tournament Tree");
+
+        //create a multipart message
+        Multipart multipart = new MimeMultipart();
+
+        //create a message body part
+        MimeBodyPart textPart = new MimeBodyPart();
+        textPart.setText("Please find the tournament tree attached.");
+        multipart.addBodyPart(textPart);
+
+        //attach the tournament tree
+        MimeBodyPart attachmentPart = new MimeBodyPart();
+        captureTournamentTree(pane);
+        attachmentPart.setDataHandler(new DataHandler(new FileDataSource(filePath)));
+        attachmentPart.setFileName("tournament_tree.png");
+        multipart.addBodyPart(attachmentPart);
+
+        message.setContent(multipart);
 
         Transport.send(message);
+        System.out.println("Sending email to " + recipientEmail);
     }
+
+    public static void captureTournamentTree(Pane pane) throws  IOException {
+        Platform.runLater(() -> {
+
+            File file = new File("tournament_tree.png");
+            System.out.println("Saving image to: " + file.getAbsolutePath());
+
+            WritableImage image = pane.snapshot(new SnapshotParameters(), null);
+            try {
+                ImageIO.write(SwingFXUtils.fromFXImage(image, null), "png", file);
+            } catch (IOException e) {
+                e.printStackTrace();
+
+            }
+        });
+    }
+
+
 }

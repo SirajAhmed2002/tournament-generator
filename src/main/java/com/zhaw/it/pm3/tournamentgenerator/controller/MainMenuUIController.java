@@ -1,5 +1,6 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
+import com.zhaw.it.pm3.tournamentgenerator.services.MessageCaster;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -10,6 +11,7 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
+import javax.mail.MessagingException;
 import java.io.IOException;
 
 public class MainMenuUIController extends BaseMainController {
@@ -53,11 +55,16 @@ public class MainMenuUIController extends BaseMainController {
             controller.init(null);
             pageRoot.setPrefHeight(controller.getPaneHeight());
             pageRoot.setPrefWidth(controller.getPaneWidth());
+            //MessageCaster messageCaster = new MessageCaster("igelguzi2.0@gmail.com","dlal mxgw qbez hjtj");
+            //messageCaster.sendEmail("tom.meier@kfnmail.ch","C:\\Users\\Thomas\\IdeaProjects\\TournamentGenerator\\tournament_tree.png", pageRoot);
             openNextPage(loader, actionEvent, pageRoot);
 
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+//        catch (MessagingException e) {
+//            throw new RuntimeException(e);
+//        }
     }
 
     @FXML
