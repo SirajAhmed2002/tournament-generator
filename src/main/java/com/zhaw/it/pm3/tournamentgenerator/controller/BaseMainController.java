@@ -74,4 +74,12 @@ public abstract class BaseMainController {
         return result.isPresent() && result.get() == ButtonType.OK;
     }
 
+    protected void showErrorDialog(String header, String content){
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText(header);
+        alert.setContentText(content);
+        alert.showAndWait();
+    }
+
 }
