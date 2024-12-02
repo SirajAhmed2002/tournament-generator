@@ -1,5 +1,6 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
+import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -57,6 +58,10 @@ public class NewAccountController extends BaseMainController{
             errorLabel.setVisible(true);
         } else{
             if(showConfirmationDialog()){
+                Administrator admin = new Administrator(username);
+                admin.setPassword(password);
+                SignInController.currentAdmin = admin; // Update the currentAdmin
+                SignInController.currentAdminName = username; // Update the currentAdminName
                 cancelButton.setDisable(true);
                 confirmButton.setDisable(true);
                 errorLabel.setStyle("-fx-text-fill: green");
