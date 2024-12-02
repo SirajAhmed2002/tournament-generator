@@ -80,6 +80,9 @@ public class Tournament {
         return config.getCreatorId();
     }
 
+    public int getRoundsPlayed() {
+        return roundsPlayed;
+    }
 }
 
 

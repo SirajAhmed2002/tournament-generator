@@ -6,7 +6,8 @@ import com.zhaw.it.pm3.tournamentgenerator.domain.TournamentTree;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.geometry.Pos;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToolBar;
@@ -17,6 +18,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.shape.Line;
 import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -404,26 +406,24 @@ public class TreeUIController extends BaseMainController {
         drawTournamentTree();
     }
 
-    public void openPlayTournament(ActionEvent actionEvent) {
-        //        //Todo: set correct page destination
-//        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/treeUI.fxml"));
-//
-//        try {
-//            Pane pageRoot = loader.load();
-//            //Todo: set correct controller
-//            TreeUIController controller = loader.getController();
-//
-//            pageRoot.setPrefHeight(controller.getPaneHeight());
-//            pageRoot.setPrefWidth(controller.getPaneWidth());
-//
-//            //Done manually here, to pass stage reference to controller
-//            Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-//            controller.setStage(stage);
-//            stage.getScene().setRoot(pageRoot);
-////            -controller.init(null);
-//            stage.show();
-//        } catch (IOException e) {
-//            throw new RuntimeException(e);
-//        }
+    @FXML
+    void openPlayTournament(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/scoreTreeUI.fxml"));
+            Pane pageRoot = loader.load();
+            ScoreTreeUIController controller = loader.getController();
+
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            controller.setStage(stage);
+            controller.setTournament(tournament);
+            controller.init(tournament);
+
+            stage.getScene().setRoot(pageRoot);
+            stage.setMinWidth(1000);
+            stage.setMinHeight(402);
+            stage.show();
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to load the FXML file.", e);
+        }
     }
 }
