@@ -8,6 +8,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -188,16 +189,19 @@ public class ScoreTreeUIController extends BaseMainController {
 
     private void drawMatch(Match match, double x, double y) {
         VBox matchBox = new VBox();
+        matchBox.setId("match-" + match.hashCode());
         matchBox.setLayoutX(x);
         matchBox.setLayoutY(y);
         matchBox.setPrefSize(BOXWIDTH, BOXHEIGHT);
         matchBox.setStyle("-fx-border-color: black; -fx-alignment: center;");
 
         Label team1Label = new Label(match.getTeam1() != null ? match.getTeam1().getName() : "TBD");
+        team1Label.setId("team1-" + match.hashCode());
         team1Label.setWrapText(true);
         team1Label.setPrefWidth(BOXWIDTH - 20);
 
         Label team2Label = new Label(match.getTeam2() != null ? match.getTeam2().getName() : "TBD");
+        team2Label.setId("team2-" + match.hashCode());
         team2Label.setWrapText(true);
         team2Label.setPrefWidth(BOXWIDTH - 20);
 
@@ -211,12 +215,14 @@ public class ScoreTreeUIController extends BaseMainController {
 
         if (!"TBD".equals(team1Label.getText())) {
             TextField team1Score = new TextField();
+            team1Score.setId("score1-" + match.hashCode());
             team1Score.setPrefWidth(50);
             team1Box.getChildren().add(team1Score);
         }
 
         if (!"TBD".equals(team2Label.getText())) {
             TextField team2Score = new TextField();
+            team2Score.setId("score2-" + match.hashCode());
             team2Score.setPrefWidth(50);
             team2Box.getChildren().add(team2Score);
         }
@@ -376,37 +382,166 @@ public class ScoreTreeUIController extends BaseMainController {
         ArrayList<Match> matches = rounds.get(currentRound);
 
         for (Match match : matches) {
-            HBox matchBox = (HBox) tournamentPane.lookup("#match-" + match.hashCode());
-            if (matchBox != null) {
-                TextField team1ScoreField = (TextField) matchBox.lookup("#score1-" + match.hashCode());
-                TextField team2ScoreField = (TextField) matchBox.lookup("#score2-" + match.hashCode());
+            // Überprüfen, ob beide Teams bekannt sind
+            if (match.getTeam1() == null || match.getTeam2() == null) {
+                continue; // Überspringen, wenn Teams nicht festgelegt sind
+            }
 
-                if (team1ScoreField != null && team2ScoreField != null) {
-                    try {
-                        int team1Score = Integer.parseInt(team1ScoreField.getText());
-                        int team2Score = Integer.parseInt(team2ScoreField.getText());
+            VBox matchBox = (VBox) tournamentPane.lookup("#match-" + match.hashCode());
+            if (matchBox == null) {
+                continue;
+            }
 
-                        match.playMatch(team1Score, team2Score);
+            // Suche nach den Textfeldern für die Ergebnisse
+            TextField team1ScoreField = (TextField) matchBox.lookup("#score1-" + match.hashCode());
+            TextField team2ScoreField = (TextField) matchBox.lookup("#score2-" + match.hashCode());
 
-                        Label team1Label = (Label) matchBox.lookup("#team1-" + match.hashCode());
-                        Label team2Label = (Label) matchBox.lookup("#team2-" + match.hashCode());
+            if (team1ScoreField != null && team2ScoreField != null) {
+                try {
+                    int team1Score = Integer.parseInt(team1ScoreField.getText());
+                    int team2Score = Integer.parseInt(team2ScoreField.getText());
 
-                        if (team1Label != null && team2Label != null) {
-                            if (team1Score > team2Score) {
-                                team2Label.setStyle("-fx-text-fill: red; -fx-strikethrough: true;");
-                            } else {
-                                team1Label.setStyle("-fx-text-fill: red; -fx-strikethrough: true;");
-                            }
+                    // Match-Ergebnis verarbeiten
+                    match.playMatch(team1Score, team2Score);
+
+                    // Gewinner bestimmen und an das nächste Match weiterleiten
+                    if (match.getNextMatch() != null) {
+                        if (team1Score > team2Score) {
+                            match.getNextMatch().setTeam1(match.getTeam1());
+                        } else {
+                            match.getNextMatch().setTeam1(match.getTeam2());
                         }
-                    } catch (NumberFormatException e) {
-                        updateErrorMessage("Invalid score input. Please enter valid numbers.");
-                        return;
                     }
+
+                    // Textfelder durch Labels ersetzen
+                    replaceTextFieldWithLabel(matchBox, team1ScoreField, String.valueOf(team1Score),
+                            "score1-" + match.hashCode(), match.getTeam1().getName());
+                    replaceTextFieldWithLabel(matchBox, team2ScoreField, String.valueOf(team2Score),
+                            "score2-" + match.hashCode(), match.getTeam2().getName());
+                } catch (NumberFormatException e) {
+                    updateErrorMessage("Invalid score input. Please enter valid numbers.");
+                    return;
                 }
             }
         }
 
+        // Startet die nächste Runde
         this.tournament.startNextRound();
-        drawTournamentTree();
+
+        // Aktualisierung des Turnierbaums
+        updateTournamentTree();
+    }
+
+
+
+    /**
+     * Hilfsmethode: Ersetzt ein Textfeld in der GUI durch ein Label mit dem gleichen Inhalt.
+     */
+    private void replaceTextFieldWithLabel(VBox matchBox, TextField textField, String value, String labelId, String teamName) {
+        HBox parentBox = (HBox) textField.getParent();
+        if (parentBox != null) {
+            parentBox.getChildren().clear();
+
+            // Create a label for the team name and result, including the colon
+            Label teamLabel = new Label(teamName + ": " + value);
+            teamLabel.setId(labelId);
+            teamLabel.setPrefWidth(100); // Adjust the width as needed
+            teamLabel.setStyle("-fx-font-weight: bold;"); // Optional: make it bold
+
+            parentBox.getChildren().add(teamLabel);
+        }
+    }
+
+
+    /**
+     * Aktualisiert den Turnierbaum, ohne die bestehenden Änderungen zu überschreiben.
+     */
+    private void updateTournamentTree() {
+        for (Node node : tournamentPane.getChildren()) {
+            if (node instanceof VBox) {
+                VBox matchBox = (VBox) node;
+                String matchId = matchBox.getId();
+                if (matchId != null && matchId.startsWith("match-")) {
+                    Match match = findMatchById(matchId);
+                    if (match != null) {
+                        matchBox.getChildren().clear(); // Alte Inhalte entfernen
+                        updateMatchBox(matchBox, match);
+                    }
+                }
+            }
+        }
+    }
+
+
+    /**
+     * Sucht ein Match anhand seiner ID.
+     */
+    private Match findMatchById(String matchId) {
+        for (ArrayList<Match> round : this.tournament.getTournamentTree().getMatches()) {
+            for (Match match : round) {
+                if (("match-" + match.hashCode()).equals(matchId)) {
+                    return match;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Aktualisiert die Inhalte eines Match-Containers (z. B. Labels für Gewinner und Verlierer).
+     */
+    private void updateMatchBox(VBox matchBox, Match match) {
+        matchBox.getChildren().clear(); // Clear the current content of the matchBox
+
+        String team1Text = match.getTeam1() != null && !"TBD".equals(match.getTeam1().getName()) ? match.getTeam1().getName() + ": " : "TBD";
+        String team2Text = match.getTeam2() != null && !"TBD".equals(match.getTeam2().getName()) ? match.getTeam2().getName() + ": " : "TBD";
+
+        Label team1Label = new Label(team1Text);
+        team1Label.setId("team1-" + match.hashCode());
+        team1Label.setWrapText(true);
+        team1Label.setPrefWidth(BOXWIDTH - 20);
+
+        Label team2Label = new Label(team2Text);
+        team2Label.setId("team2-" + match.hashCode());
+        team2Label.setWrapText(true);
+        team2Label.setPrefWidth(BOXWIDTH - 20);
+
+        HBox team1Box = new HBox(team1Label);
+        team1Box.setSpacing(10);
+        team1Box.setAlignment(Pos.CENTER);
+
+        HBox team2Box = new HBox(team2Label);
+        team2Box.setSpacing(10);
+        team2Box.setAlignment(Pos.CENTER);
+
+        // Only add text fields if both teams are present and not "TBD"
+        if (match.getTeam1() != null && match.getTeam2() != null &&
+                !"TBD".equals(match.getTeam1().getName()) && !"TBD".equals(match.getTeam2().getName())) {
+            if (match.isPlayed()) {
+                // If the match has been played, show the result
+                Label team1ScoreLabel = new Label(String.valueOf(match.getTeam1Score()));
+                team1ScoreLabel.setId("score1-" + match.hashCode());
+                team1ScoreLabel.setPrefWidth(50);
+                team1Box.getChildren().add(team1ScoreLabel);
+
+                Label team2ScoreLabel = new Label(String.valueOf(match.getTeam2Score()));
+                team2ScoreLabel.setId("score2-" + match.hashCode());
+                team2ScoreLabel.setPrefWidth(50);
+                team2Box.getChildren().add(team2ScoreLabel);
+            } else {
+                // If the match has not been played, add text fields
+                TextField team1Score = new TextField();
+                team1Score.setId("score1-" + match.hashCode());
+                team1Score.setPrefWidth(50);
+                team1Box.getChildren().add(team1Score);
+
+                TextField team2Score = new TextField();
+                team2Score.setId("score2-" + match.hashCode());
+                team2Score.setPrefWidth(50);
+                team2Box.getChildren().add(team2Score);
+            }
+        }
+
+        matchBox.getChildren().addAll(team1Box, team2Box);
     }
 }

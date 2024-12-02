@@ -1,11 +1,13 @@
 package com.zhaw.it.pm3.tournamentgenerator.domain;
 
 import com.zhaw.it.pm3.tournamentgenerator.configurations.Config;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import com.zhaw.it.pm3.tournamentgenerator.services.Database;
 import com.zhaw.it.pm3.tournamentgenerator.services.MessageCaster;
 import com.zhaw.it.pm3.tournamentgenerator.ui.Leaderboard;
 
 import javax.mail.MessagingException;
+import java.util.ArrayList;
 
 public class Tournament {
 
@@ -40,15 +42,17 @@ public class Tournament {
     }
 
     public void startNextRound() {
-        if (roundsPlayed == tournamentTree.getNumberOfRounds()) {
+        if (roundsPlayed >= tournamentTree.getNumberOfRounds()) {
             endTournament();
-
         } else if (tournamentTree.isRoundFinished(roundsPlayed)) {
             roundsPlayed++;
-//            config.getTournamentMode().playNextRound(tournamentTree, roundsPlayed);
-            //Todo finish once caster exists
-            //caster.notifyAllParticipants(tournamentTree);
-            //Todo persist round played, once DB Service exists
+            ArrayList<Team> winners = tournamentTree.getWinnersForRound(roundsPlayed - 1);
+            ArrayList<Match> matches = tournamentTree.getMatchesForRound(roundsPlayed);
+            for (int i = 0; i < matches.size(); i++) {
+                matches.get(i).setTeam1(winners.get(i * 2));
+                matches.get(i).setTeam2(winners.get(i * 2 + 1));
+            }
+            // Notify participants and persist round played if necessary
         } else {
             throw new IllegalStateException("Round is not finished yet");
         }
