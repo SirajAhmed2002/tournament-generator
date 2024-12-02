@@ -1,4 +1,7 @@
+// ScoreTreeUIController.java
 package com.zhaw.it.pm3.tournamentgenerator.controller;
+
+import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.SingleElimination;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Match;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
@@ -26,7 +29,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-// ScoreTreeUIController.java
 public class ScoreTreeUIController extends BaseMainController {
 
     @FXML
@@ -55,6 +57,8 @@ public class ScoreTreeUIController extends BaseMainController {
     private Match finalMatch;
     private Tournament tournament;
     private Stage stage;
+
+    private SingleElimination singleElimination = new SingleElimination();
 
     public void init(Tournament tournament) {
         this.tournament = createMockTournament4();
@@ -382,9 +386,8 @@ public class ScoreTreeUIController extends BaseMainController {
         ArrayList<Match> matches = rounds.get(currentRound);
 
         for (Match match : matches) {
-            // Überprüfen, ob beide Teams bekannt sind
             if (match.getTeam1() == null || match.getTeam2() == null) {
-                continue; // Überspringen, wenn Teams nicht festgelegt sind
+                continue;
             }
 
             VBox matchBox = (VBox) tournamentPane.lookup("#match-" + match.hashCode());
@@ -392,7 +395,6 @@ public class ScoreTreeUIController extends BaseMainController {
                 continue;
             }
 
-            // Suche nach den Textfeldern für die Ergebnisse
             TextField team1ScoreField = (TextField) matchBox.lookup("#score1-" + match.hashCode());
             TextField team2ScoreField = (TextField) matchBox.lookup("#score2-" + match.hashCode());
 
@@ -401,10 +403,8 @@ public class ScoreTreeUIController extends BaseMainController {
                     int team1Score = Integer.parseInt(team1ScoreField.getText());
                     int team2Score = Integer.parseInt(team2ScoreField.getText());
 
-                    // Match-Ergebnis verarbeiten
                     match.playMatch(team1Score, team2Score);
 
-                    // Gewinner bestimmen und an das nächste Match weiterleiten
                     if (match.getNextMatch() != null) {
                         if (team1Score > team2Score) {
                             match.getNextMatch().setTeam1(match.getTeam1());
@@ -413,7 +413,6 @@ public class ScoreTreeUIController extends BaseMainController {
                         }
                     }
 
-                    // Textfelder durch Labels ersetzen
                     replaceTextFieldWithLabel(matchBox, team1ScoreField, String.valueOf(team1Score),
                             "score1-" + match.hashCode(), match.getTeam1().getName());
                     replaceTextFieldWithLabel(matchBox, team2ScoreField, String.valueOf(team2Score),
@@ -425,37 +424,27 @@ public class ScoreTreeUIController extends BaseMainController {
             }
         }
 
-        // Startet die nächste Runde
         this.tournament.startNextRound();
 
-        // Aktualisierung des Turnierbaums
+        singleElimination.playNextRound(this.tournament.getTournamentTree(), currentRound + 1);
+
         updateTournamentTree();
     }
 
-
-
-    /**
-     * Hilfsmethode: Ersetzt ein Textfeld in der GUI durch ein Label mit dem gleichen Inhalt.
-     */
     private void replaceTextFieldWithLabel(VBox matchBox, TextField textField, String value, String labelId, String teamName) {
         HBox parentBox = (HBox) textField.getParent();
         if (parentBox != null) {
             parentBox.getChildren().clear();
 
-            // Create a label for the team name and result, including the colon
             Label teamLabel = new Label(teamName + ": " + value);
             teamLabel.setId(labelId);
-            teamLabel.setPrefWidth(100); // Adjust the width as needed
-            teamLabel.setStyle("-fx-font-weight: bold;"); // Optional: make it bold
+            teamLabel.setPrefWidth(100);
+            teamLabel.setStyle("-fx-font-weight: bold;");
 
             parentBox.getChildren().add(teamLabel);
         }
     }
 
-
-    /**
-     * Aktualisiert den Turnierbaum, ohne die bestehenden Änderungen zu überschreiben.
-     */
     private void updateTournamentTree() {
         for (Node node : tournamentPane.getChildren()) {
             if (node instanceof VBox) {
@@ -464,7 +453,7 @@ public class ScoreTreeUIController extends BaseMainController {
                 if (matchId != null && matchId.startsWith("match-")) {
                     Match match = findMatchById(matchId);
                     if (match != null) {
-                        matchBox.getChildren().clear(); // Alte Inhalte entfernen
+                        matchBox.getChildren().clear();
                         updateMatchBox(matchBox, match);
                     }
                 }
@@ -472,10 +461,6 @@ public class ScoreTreeUIController extends BaseMainController {
         }
     }
 
-
-    /**
-     * Sucht ein Match anhand seiner ID.
-     */
     private Match findMatchById(String matchId) {
         for (ArrayList<Match> round : this.tournament.getTournamentTree().getMatches()) {
             for (Match match : round) {
