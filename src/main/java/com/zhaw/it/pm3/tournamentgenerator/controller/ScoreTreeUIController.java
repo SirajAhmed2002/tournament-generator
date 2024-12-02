@@ -45,6 +45,8 @@ public class ScoreTreeUIController extends BaseMainController {
     public Button startTournamentButton;
     @FXML
     public HBox buttonContainer;
+    @FXML
+    private Label warningLabel;
 
     private double paneWidth = tournamentPane.getPrefWidth();
     private double paneHeight = tournamentPane.getPrefHeight();
@@ -385,6 +387,48 @@ public class ScoreTreeUIController extends BaseMainController {
 
         ArrayList<Match> matches = rounds.get(currentRound);
 
+        // Check for draws and invalid inputs first
+        for (Match match : matches) {
+            if (match.getTeam1() == null || match.getTeam2() == null) {
+                continue;
+            }
+
+            VBox matchBox = (VBox) tournamentPane.lookup("#match-" + match.hashCode());
+            if (matchBox == null) {
+                continue;
+            }
+
+            TextField team1ScoreField = (TextField) matchBox.lookup("#score1-" + match.hashCode());
+            TextField team2ScoreField = (TextField) matchBox.lookup("#score2-" + match.hashCode());
+
+            if (team1ScoreField != null && team2ScoreField != null) {
+                try {
+                    String team1ScoreText = team1ScoreField.getText();
+                    String team2ScoreText = team2ScoreField.getText();
+
+                    if (team1ScoreText.isEmpty() || team2ScoreText.isEmpty()) {
+                        warningLabel.setText("Scores cannot be empty. Please enter valid scores.");
+                        warningLabel.setVisible(true);
+                        return;
+                    }
+
+                    int team1Score = Integer.parseInt(team1ScoreText);
+                    int team2Score = Integer.parseInt(team2ScoreText);
+
+                    if (team1Score == team2Score) {
+                        warningLabel.setText("Draw not allowed. Please enter different scores.");
+                        warningLabel.setVisible(true);
+                        return;
+                    }
+                } catch (NumberFormatException e) {
+                    warningLabel.setText("Invalid score input. Please enter valid numbers.");
+                    warningLabel.setVisible(true);
+                    return;
+                }
+            }
+        }
+
+        // Process matches if no draws or invalid inputs are found
         for (Match match : matches) {
             if (match.getTeam1() == null || match.getTeam2() == null) {
                 continue;
@@ -425,9 +469,7 @@ public class ScoreTreeUIController extends BaseMainController {
         }
 
         this.tournament.startNextRound();
-
         singleElimination.playNextRound(this.tournament.getTournamentTree(), currentRound + 1);
-
         updateTournamentTree();
     }
 
@@ -513,6 +555,15 @@ public class ScoreTreeUIController extends BaseMainController {
                 team2ScoreLabel.setId("score2-" + match.hashCode());
                 team2ScoreLabel.setPrefWidth(50);
                 team2Box.getChildren().add(team2ScoreLabel);
+
+                // Set colors based on the match result
+                if (match.getTeam1Score() > match.getTeam2Score()) {
+                    team1Label.setStyle("-fx-text-fill: green;");
+                    team2Label.setStyle("-fx-text-fill: red;");
+                } else {
+                    team1Label.setStyle("-fx-text-fill: red;");
+                    team2Label.setStyle("-fx-text-fill: green;");
+                }
             } else {
                 // If the match has not been played, add text fields
                 TextField team1Score = new TextField();
