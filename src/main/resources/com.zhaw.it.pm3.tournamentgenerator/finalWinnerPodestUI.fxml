@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0"
+            prefWidth="660.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.zhaw.it.pm3.tournamentgenerator.controller.WinnerPodestController">
+   <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="145.0" layoutX="147.0" layoutY="126.0"
+              stroke="BLACK" strokeType="INSIDE" width="106.0"/>
+   <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="92.0" layoutX="41.0" layoutY="178.0"
+              stroke="BLACK" strokeType="INSIDE" width="106.0"/>
+   <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="58.0" layoutX="253.0" layoutY="212.0"
+              stroke="BLACK" strokeType="INSIDE" width="106.0"/>
+   <Text layoutX="189.0" layoutY="209.0" strokeType="OUTSIDE" strokeWidth="0.0" text="1." textAlignment="CENTER"
+         wrappingWidth="22.13671875">
+      <font>
+         <Font name="System Bold" size="26.0"/>
+      </font>
+   </Text>
+   <Text layoutX="83.0" layoutY="234.0" strokeType="OUTSIDE" strokeWidth="0.0" text="2." textAlignment="CENTER"
+         wrappingWidth="22.13671875">
+      <font>
+         <Font name="System Bold" size="26.0"/>
+      </font>
+   </Text>
+   <Text layoutX="295.0" layoutY="250.0" strokeType="OUTSIDE" strokeWidth="0.0" text="3." textAlignment="CENTER"
+         wrappingWidth="22.13671875">
+      <font>
+         <Font name="System Bold" size="26.0"/>
+      </font>
+   </Text>
+   <Button fx:id="returnButton" layoutX="470.0" layoutY="356.0" onAction="#returnToMainMenu"
+           style="-fx-background-color: transparent; -fx-text-fill: #4C566A; -fx-font-size: 14px; -fx-underline: true;"
+           text="Return to menu" AnchorPane.bottomAnchor="14.399999999999999"
+           AnchorPane.rightAnchor="14.400000000000006"/>
+   <TableView fx:id="tableViewRanking" layoutX="382.0" layoutY="25.0" prefHeight="316.0" prefWidth="243.0"
+              AnchorPane.bottomAnchor="58.80000000000001" AnchorPane.leftAnchor="382.0"
+              AnchorPane.rightAnchor="24.80000000000001" AnchorPane.topAnchor="25.0">
+      <columns>
+         <TableColumn fx:id="columnRank" prefWidth="53.2000732421875" text="Rank"/>
+         <TableColumn fx:id="columnTeam" prefWidth="124.79995727539062" text="Team"/>
+         <TableColumn fx:id="columnScore" prefWidth="64.0" text="Score"/>
+      </columns>
+   </TableView>
+   <Text fx:id="textFirstPlace" layoutX="147.0" layoutY="115.0" strokeType="OUTSIDE" strokeWidth="0.0" text="..."
+         textAlignment="CENTER" wrappingWidth="106.0"/>
+   <Text fx:id="textThirdPlace" layoutX="253.0" layoutY="203.0" strokeType="OUTSIDE" strokeWidth="0.0" text="..."
+         textAlignment="CENTER" wrappingWidth="106.0"/>
+   <Text fx:id="textSecondPlace" layoutX="41.0" layoutY="166.0" strokeType="OUTSIDE" strokeWidth="0.0" text="..."
+         textAlignment="CENTER" wrappingWidth="106.0"/>
+</AnchorPane>
