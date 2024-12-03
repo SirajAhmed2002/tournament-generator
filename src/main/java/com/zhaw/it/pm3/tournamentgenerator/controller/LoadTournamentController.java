@@ -7,6 +7,7 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
@@ -16,8 +17,6 @@ import javafx.stage.Stage;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
-
-import static com.zhaw.it.pm3.tournamentgenerator.controller.BaseMainController.openNextPage;
 
 public class LoadTournamentController {
 
@@ -71,8 +70,11 @@ public class LoadTournamentController {
     void loadJSONFile(ActionEvent event) {
         readFilepath = textfieldFile.getText();
 
-        if (readFilepath == null || readFilepath.trim().isEmpty()) {
-            System.out.println("Bitte einen gültigen Dateipfad angeben.");
+        if (readFilepath.isEmpty() || readFilepath.trim().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Warnung");
+            alert.setHeaderText("Bitte einen gueltigen Dateipfad angeben.");
+            alert.showAndWait();
             return;
         }
 
@@ -95,8 +97,14 @@ public class LoadTournamentController {
 
             try {
                 Pane pageRoot = loader.load();
-                openNextPage(loader, event, pageRoot);
+                Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+                stage.getScene().setRoot(pageRoot);
+                stage.setMaxWidth(600);
+                stage.setMinHeight(400);
+                stage.show();
 
+                LoadTournamentController loadTournamentController = loader.getController();
+                loadTournamentController.setLabelAdminID(SignInController.currentAdminName);
                 if (SignInController.isLoginSuccessful) {
                     MainMenuUIController mainMenuUIController = loader.getController();
                     mainMenuUIController.enableLoadTournamentButton();
