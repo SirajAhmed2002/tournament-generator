@@ -77,7 +77,9 @@ public class LoadTournamentController {
         }
 
         PersistenceTournaments.overwriteTournaments(readFilepath);
-        tournamentList = FXCollections.observableArrayList(PersistenceTournaments.currentTournaments);
+        PersistenceTournaments.creatorIDtournaments = PersistenceTournaments.findAllTournamentsFromCreatorID(labelAdminID.getText());
+
+        tournamentList = FXCollections.observableArrayList(PersistenceTournaments.creatorIDtournaments);
 
         columnID.setCellValueFactory(new PropertyValueFactory<>("id"));
         columnName.setCellValueFactory(new PropertyValueFactory<>("name"));
@@ -157,7 +159,7 @@ public class LoadTournamentController {
 
     @FXML
     void resetSearch(ActionEvent event) {
-        tournamentList = FXCollections.observableArrayList(PersistenceTournaments.currentTournaments);
+        tournamentList = FXCollections.observableArrayList(PersistenceTournaments.creatorIDtournaments);
         tableViewTournament.setItems(tournamentList);
 
         resetButton.setVisible(false);
