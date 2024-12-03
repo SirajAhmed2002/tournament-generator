@@ -148,7 +148,7 @@ public class ScoreTreeUIController extends BaseMainController {
                                   double xRight, double ySpacing, int matchesInRound) {
         for (int matchIndex = matchesInRound / 2; matchIndex < matchesInRound; matchIndex++) {
             Match match = matches.get(matchIndex);
-            double y = (-ySpacing / 2) + ySpacing * ((matchIndex - matchesInRound / 2) + 1);
+            double y = (-ySpacing / 2) + ySpacing * ((matchIndex - (double) matchesInRound / 2) + 1);
 
             drawMatch(match, xRight, y);
             matchPositions.put(match, new double[]{xRight, y});
@@ -186,11 +186,10 @@ public class ScoreTreeUIController extends BaseMainController {
             if (nextMatch.equals(finalMatch)) {
                 if (startPos[0] < centerX) {
                     endX = endPos[0];
-                    endY = endPos[1] + BOXHEIGHT / 2;
                 } else {
                     endX = endPos[0] + BOXWIDTH;
-                    endY = endPos[1] + BOXHEIGHT / 2;
                 }
+                endY = endPos[1] + BOXHEIGHT / 2;
             } else {
                 if (endPos[0] < centerX) {
                     endX = endPos[0];
