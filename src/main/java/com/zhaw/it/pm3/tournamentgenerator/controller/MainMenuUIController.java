@@ -21,16 +21,7 @@ public class MainMenuUIController extends BaseMainController {
     private Button loadTournamentButton;
 
     @FXML
-    private Button loginButton;
-
-    @FXML
-    private Button signInButton;
-
-    @FXML
     private Button startTournamentButton;
-
-    @FXML
-    private Button treeUIButton;
 
     @FXML
     private Button winnersButton;
