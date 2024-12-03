@@ -1,15 +1,22 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
+import com.zhaw.it.pm3.tournamentgenerator.Persistence.PersistenceTournaments;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+
+import java.io.IOException;
 
 
 public class SignInController extends BaseMainController {
@@ -32,14 +39,22 @@ public class SignInController extends BaseMainController {
     @FXML
     private Button cancelButton;
 
+    @FXML
+    private Button confirmButton;
+
+    @FXML
+    private Label noAccountAvailable;
+
     public static boolean isLoginSuccessful = false;
+
+    public static Administrator currentAdmin;
 
     public static String currentAdminName;
 
     private MainMenuUIController mainMenuUIController;
 
 
-    public void setSignInController(MainMenuUIController controller) {
+    public void setSignInController(MainMenuUIController controller){
         this.mainMenuUIController = controller;
     }
 
@@ -49,51 +64,75 @@ public class SignInController extends BaseMainController {
     private void confirmUser(ActionEvent event){
         String username = usernameTextField.getText();
         String password = userPasswordField.getText();
-        String senderEmail = senderEmailTextField.getText();
-        String AppPassword = AppPasswordField.getText();
 
-        if ((username == null || username.isEmpty()) || (password == null || password.isEmpty())) {
-            errorLabel.setText("Please enter a valid username and password");
-            errorLabel.setVisible(true);
-        } else if(senderEmail.isEmpty() && AppPassword.isEmpty()){ // if both fields are empty
-            if (showConfirmationDialog()) {
-                mainMenuUIController.enableLoadTournamentButton();
-                cancelButton.setDisable(true);
-                errorLabel.setStyle("-fx-text-fill: green");
-                errorLabel.setText("Sign In successful");
-                errorLabel.setVisible(true);
-
-                currentAdminName = username;
-                PauseTransition pause = new PauseTransition(Duration.seconds(3));
-                pause.setOnFinished(e -> ((Stage) ((Node) event.getSource()).getScene().getWindow()).close());
-                pause.play();
+        if(isInputValid(username, password)){
+            if(PersistenceTournaments.validateAdminCredentials(username, password)){
+                handleSuccessfulLogin(username, password);
+                closeStageAfterDelay(event);
+            } else{
+                showError("Invalid username or password");
             }
-        } else if (senderEmail.isEmpty() && !AppPassword.isEmpty()) {
-            errorLabel.setText("Please enter a valid sender email");
-            errorLabel.setVisible(true);
-        } else if (!senderEmail.isEmpty() && AppPassword.isEmpty()) {
-            errorLabel.setText("Please enter a valid App Password");
-            errorLabel.setVisible(true);
-        } else {
-            if (showConfirmationDialog()) {
-                mainMenuUIController.enableLoadTournamentButton();
-                cancelButton.setDisable(true);
-                errorLabel.setStyle("-fx-text-fill: green");
-                errorLabel.setText("Sign In successful");
-                errorLabel.setVisible(true);
-
-                currentAdminName = username;
-                //TODO: Implement the admin email and password
-                PauseTransition pause = new PauseTransition(Duration.seconds(3));
-                pause.setOnFinished(e -> ((Stage) ((Node) event.getSource()).getScene().getWindow()).close());
-                pause.play();
-            }
-
+        } else{
+            showError("Please enter a valid username and password");
         }
     }
 
     @FXML
-    private void backToMainMenu(ActionEvent event) {
+    private void openNewAccountUI(){
+        Stage oldStage = (Stage) noAccountAvailable.getScene().getWindow();
+        oldStage.close();
+
+        try{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/NewAccountUI.fxml"));
+            Parent loginUIParent = loader.load();
+
+            NewAccountController loginController = loader.getController();
+            loginController.setNewAccountController(this);
+            loginController.setMainMenuUIController(mainMenuUIController);
+
+            Stage stage = new Stage();
+            stage.setScene(new Scene(loginUIParent));
+            stage.show();
+        } catch(IOException e){
+            e.printStackTrace();
+            showErrorDialog("Error loading the UI", e.getMessage());
+        }
+    }
+
+    @FXML
+    private void backToMainMenu(ActionEvent event){
         ((Stage) ((Node) event.getSource()).getScene().getWindow()).close();
+    }
+
+    private boolean isInputValid(String username, String password){
+        return username!=null && ! username.isEmpty() && password!=null && ! password.isEmpty();
+    }
+
+    private void handleSuccessfulLogin(String username, String password){
+        mainMenuUIController.enableLoadTournamentButton();
+        mainMenuUIController.enableStartTournamentButton();
+        cancelButton.setDisable(true);
+        confirmButton.setDisable(true);
+        noAccountAvailable.setDisable(true);
+        errorLabel.setStyle("-fx-text-fill: green");
+        errorLabel.setText("Sign In successful");
+        errorLabel.setVisible(true);
+        currentAdminName = username;
+        currentAdmin = new Administrator(username);
+        currentAdmin.setPassword(password);
+
+        PersistenceTournaments.selectedTournament.getConfig().setCreatorId(username);
+        PersistenceTournaments.selectedTournament.getConfig().setPassword(password);
+    }
+
+    private void closeStageAfterDelay(ActionEvent event){
+        PauseTransition pause = new PauseTransition(Duration.seconds(1));
+        pause.setOnFinished(e -> ((Stage) ((Node) event.getSource()).getScene().getWindow()).close());
+        pause.play();
+    }
+
+    private void showError(String message){
+        errorLabel.setText(message);
+        errorLabel.setVisible(true);
     }
 }
