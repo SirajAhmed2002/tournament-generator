@@ -52,24 +52,29 @@ public class WinnerPodestController {
 
     @FXML
     public void initialize() {
+
         /*
         Team team1 = new Team("Team A");
         team1.setPoints(4);
         Team team2 = new Team("Team B");
-        team2.setPoints(4);
+        team2.setPoints(3);
         Team team3 = new Team("Team C");
-        team3.setPoints(3);
+        team3.setPoints(2);
         Team team4 = new Team("Team D");
         team4.setPoints(1);
         Team team5 = new Team("Team E");
         team5.setPoints(0);
+        Team team6 = new Team("Team F");
+        team6.setPoints(0);
 
         ScoreKeeper.allTeams.add(team1);
         ScoreKeeper.allTeams.add(team2);
         ScoreKeeper.allTeams.add(team3);
         ScoreKeeper.allTeams.add(team4);
         ScoreKeeper.allTeams.add(team5);
+        ScoreKeeper.allTeams.add(team6);
         */
+
         if (!ScoreKeeper.allTeams.isEmpty()) {
             ScoreKeeper.sortAndRank();
 
@@ -107,11 +112,15 @@ public class WinnerPodestController {
                 for (int count = 0; count < countFirstPlace; count++) {
                     textFirstPlace.setY(textFirstPlace.getY() - 10);
                 }
-            } else if (countSecondPlace > 1) {
+            }
+
+            if (countSecondPlace > 1) {
                 for (int count = 0; count < countSecondPlace; count++) {
                     textSecondPlace.setY(textSecondPlace.getY() - 10);
                 }
-            } else if (countThirdPlace > 1) {
+            }
+
+            if (countThirdPlace > 1) {
                 for (int count = 0; count < countThirdPlace; count++) {
                     textThirdPlace.setY(textThirdPlace.getY() - 10);
                 }

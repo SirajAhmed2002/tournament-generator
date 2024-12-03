@@ -11,7 +11,8 @@ public class ScoreKeeper {
     public static ArrayList<Team> allTeams = new ArrayList<>();
     public static HashMap<Team, Integer> ranking = new HashMap<>();
 
-    public ScoreKeeper() {}
+    public ScoreKeeper() {
+    }
 
     public static void sortAndRank() {
         insertionSortTeamsByScore();
@@ -41,19 +42,13 @@ public class ScoreKeeper {
 
     private static void rankTeamsByScore() {
         ranking.clear();
-        int rankNumber = 1;
-        boolean isSameRank = false;
-        ranking.put(allTeams.get(0), rankNumber);
-        for (int index = 1; index < allTeams.size(); index++) {
-            while ((index < allTeams.size() - 1) && (allTeams.get(index - 1).getPoints() == allTeams.get(index).getPoints())) {
-                ranking.put(allTeams.get(index++), rankNumber);
-                isSameRank = true;
+        int rankNumber = 0;
+        for (int index = 0; index < allTeams.size(); index++) {
+            if (index > 0 && allTeams.get(index - 1).getPoints() == allTeams.get(index).getPoints()) {
+                ranking.put(allTeams.get(index), rankNumber);
+            } else {
+                ranking.put(allTeams.get(index), ++rankNumber);
             }
-            if(isSameRank){
-                rankNumber++;
-                isSameRank = false;
-            }
-            ranking.put(allTeams.get(index), rankNumber++);
         }
     }
 }
