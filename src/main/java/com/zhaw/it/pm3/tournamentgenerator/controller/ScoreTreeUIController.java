@@ -9,7 +9,6 @@ import com.zhaw.it.pm3.tournamentgenerator.domain.TournamentTree;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -23,7 +22,6 @@ import javafx.scene.layout.VBox;
 import javafx.scene.shape.Line;
 import javafx.stage.Stage;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -420,6 +418,11 @@ public class ScoreTreeUIController extends BaseMainController {
                         warningLabel.setVisible(true);
                         return;
                     }
+                    if (team1Score < 0 || team2Score < 0) {
+                        warningLabel.setText("Scores cannot be negative. Please enter valid scores.");
+                        warningLabel.setVisible(true);
+                        return;
+                    }
                 } catch (NumberFormatException e) {
                     warningLabel.setText("Invalid score input. Please enter valid numbers.");
                     warningLabel.setVisible(true);
@@ -468,6 +471,14 @@ public class ScoreTreeUIController extends BaseMainController {
             }
         }
 
+        // Handle the final match explicitly
+        if (currentRound == rounds.size() - 1 && this.finalMatch != null) {
+            VBox matchBox = (VBox) tournamentPane.lookup("#match-" + this.finalMatch.hashCode());
+            if (matchBox != null) {
+                updateMatchBox(matchBox, this.finalMatch);
+            }
+        }
+
         this.tournament.startNextRound();
         singleElimination.playNextRound(this.tournament.getTournamentTree(), currentRound + 1);
         updateTournamentTree();
@@ -481,7 +492,6 @@ public class ScoreTreeUIController extends BaseMainController {
             Label teamLabel = new Label(teamName + ": " + value);
             teamLabel.setId(labelId);
             teamLabel.setPrefWidth(100);
-            teamLabel.setStyle("-fx-font-weight: bold;");
 
             parentBox.getChildren().add(teamLabel);
         }
