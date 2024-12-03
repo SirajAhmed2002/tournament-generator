@@ -81,6 +81,7 @@ public class SignInController extends BaseMainController{
 
             NewAccountController loginController = loader.getController();
             loginController.setNewAccountController(this);
+            loginController.setMainMenuUIController(mainMenuUIController);
 
             Stage stage = new Stage();
             stage.setScene(new Scene(loginUIParent));
@@ -102,6 +103,7 @@ public class SignInController extends BaseMainController{
 
     private void handleSuccessfulLogin(String username, String password){
         mainMenuUIController.enableLoadTournamentButton();
+        mainMenuUIController.enableStartTournamentButton();
         cancelButton.setDisable(true);
         confirmButton.setDisable(true);
         noAccountAvailable.setDisable(true);

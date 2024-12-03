@@ -40,8 +40,14 @@ public class NewAccountController extends BaseMainController{
 
     private SignInController signInController;
 
+    private MainMenuUIController mainMenuUIController;
+
     public void setNewAccountController(SignInController controller){
         this.signInController = controller;
+    }
+
+    public void setMainMenuUIController(MainMenuUIController controller) {
+        this.mainMenuUIController = controller;
     }
 
     @FXML
@@ -67,6 +73,10 @@ public class NewAccountController extends BaseMainController{
                 errorLabel.setStyle("-fx-text-fill: green");
                 errorLabel.setText("Login successful");
                 errorLabel.setVisible(true);
+
+                if (mainMenuUIController != null) {
+                    mainMenuUIController.enableStartTournamentButton();
+                }
 
                 PauseTransition pause = new PauseTransition(Duration.seconds(1));
                 pause.setOnFinished(e -> ((Stage) ((Node) event.getSource()).getScene().getWindow()).close());
