@@ -3,11 +3,7 @@ package com.zhaw.it.pm3.tournamentgenerator.controller;
 
 import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.SingleElimination;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Match;
-import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
-import com.zhaw.it.pm3.tournamentgenerator.domain.TournamentTree;
-import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -15,7 +11,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToolBar;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
@@ -32,15 +27,9 @@ public class ScoreTreeUIController extends BaseMainController {
     @FXML
     public ToolBar toolBar;
     @FXML
-    public AnchorPane anchorPane;
-    @FXML
     public Button nextRoundButton;
     @FXML
     private Pane tournamentPane = new Pane();
-    @FXML
-    public Button generateNewTreeButton;
-    @FXML
-    public Button startTournamentButton;
     @FXML
     public HBox buttonContainer;
     @FXML
@@ -51,22 +40,21 @@ public class ScoreTreeUIController extends BaseMainController {
 
     private final double BOXWIDTH = 100;
     private final double BOXHEIGHT = 50;
-    private final double TOOLBARHEIGHT = 60;
 
-    private ObservableList<Team> unassignedTeams;
     private Match finalMatch;
     private Tournament tournament;
     private Stage stage;
 
-    private SingleElimination singleElimination = new SingleElimination();
+    private final SingleElimination singleElimination = new SingleElimination();
 
     public void init(Tournament tournament) {
-        this.tournament = createMockTournament4();
+        this.tournament = tournament;
 
         if (this.tournament == null) {
             updateErrorMessage("Tournament data is missing.");
             return;
         }
+
 
         initComponents();
         drawTournamentTree();
@@ -79,6 +67,7 @@ public class ScoreTreeUIController extends BaseMainController {
         this.paneWidth = numberOfRounds * 266;
 
         stage.setMaxWidth(paneWidth);
+        double TOOLBARHEIGHT = 60;
         stage.setMaxHeight(paneHeight + TOOLBARHEIGHT);
         stage.setHeight(paneHeight + TOOLBARHEIGHT);
         stage.setWidth(paneWidth);
@@ -127,19 +116,17 @@ public class ScoreTreeUIController extends BaseMainController {
             for (int matchIndex = 0; matchIndex < matchesInRound / 2; matchIndex++) {
                 Match match = matches.get(matchIndex);
                 double y = (-ySpacing / 2) + ySpacing * (matchIndex + 1);
-                double x = xLeft;
 
-                drawMatch(match, x, y);
-                matchPositions.put(match, new double[]{x, y});
+                drawMatch(match, xLeft, y);
+                matchPositions.put(match, new double[]{xLeft, y});
             }
 
             for (int matchIndex = matchesInRound / 2; matchIndex < matchesInRound; matchIndex++) {
                 Match match = matches.get(matchIndex);
-                double y = (-ySpacing / 2) + ySpacing * ((matchIndex - matchesInRound / 2) + 1);
-                double x = xRight;
+                double y = (-ySpacing / 2) + ySpacing * ((matchIndex - (double) matchesInRound / 2) + 1);
 
-                drawMatch(match, x, y);
-                matchPositions.put(match, new double[]{x, y});
+                drawMatch(match, xRight, y);
+                matchPositions.put(match, new double[]{xRight, y});
             }
         }
 
@@ -166,11 +153,10 @@ public class ScoreTreeUIController extends BaseMainController {
                         if (nextMatch.equals(finalMatch)) {
                             if (startPos[0] < centerX) {
                                 endX = endPos[0];
-                                endY = endPos[1] + BOXHEIGHT / 2;
                             } else {
                                 endX = endPos[0] + BOXWIDTH;
-                                endY = endPos[1] + BOXHEIGHT / 2;
                             }
+                            endY = endPos[1] + BOXHEIGHT / 2;
                         } else {
                             if (endPos[0] < centerX) {
                                 endX = endPos[0];
@@ -244,137 +230,16 @@ public class ScoreTreeUIController extends BaseMainController {
         tournamentPane.getChildren().add(line);
     }
 
-    public double getPaneWidth() {
-        return this.paneWidth;
-    }
-
-    public double getPaneHeight() {
-        return this.paneHeight;
-    }
-
-    public Pane getTournamentPane() {
-        return tournamentPane;
-    }
-
     public void setStage(Stage stage) {
         this.stage = stage;
-    }
-
-    public void generateNewTree(ActionEvent actionEvent) {
-        tournament.generateTree();
-        drawTournamentTree();
-    }
-
-    public void openPlayTournament(ActionEvent actionEvent) {
-        // Implementation for opening the next stage or handling the tournament play
-    }
-
-    public void updateStartTournamentButtonText(String text) {
-        startTournamentButton.setText(text);
     }
 
     public void setTournament(Tournament tournament) {
         this.tournament = tournament;
     }
 
-    public void setTreeUIController(TreeUIController treeUIController) {
-        // Implementation if needed
-    }
-
-    private Tournament createMockTournament4() {
-        Tournament mockTournament = new Tournament();
-        TournamentTree mockTree = new TournamentTree();
-
-        Team team1 = new Team("Team 1");
-        Team team2 = new Team("Team 2");
-        Team team3 = new Team("Team 3");
-        Team team4 = new Team("Team 4");
-        Team team5 = new Team("Team 5");
-        Team team6 = new Team("Team 6");
-        Team team7 = new Team("Team 7");
-        Team team8 = new Team("Team 8");
-        Team team9 = new Team("Team 9");
-        Team team10 = new Team("Team 10");
-        Team team11 = new Team("Team 11");
-        Team team12 = new Team("Team 12");
-        Team team13 = new Team("Team 13");
-        Team team14 = new Team("Team 14");
-        Team team15 = new Team("Team 15");
-        Team team16 = new Team("Team 16");
-
-        Match match1 = new Match(team1, team2);
-        Match match2 = new Match(team3, team4);
-        Match match3 = new Match(team5, team6);
-        Match match4 = new Match(team7, team8);
-        Match match5 = new Match(team9, team10);
-        Match match6 = new Match(team11, team12);
-        Match match7 = new Match(team13, team14);
-        Match match8 = new Match(team15, team16);
-
-        Match quarterFinalLeft1 = new Match();
-        Match quarterFinalRight1 = new Match();
-        Match quarterFinalLeft2 = new Match();
-        Match quarterFinalRight2 = new Match();
-
-        Match semiFinalLeft = new Match();
-        Match semiFinalRight = new Match();
-
-        Match finalMatch = new Match();
-
-        match1.setNextMatch(quarterFinalLeft1);
-        match2.setNextMatch(quarterFinalLeft1);
-        match3.setNextMatch(quarterFinalLeft2);
-        match4.setNextMatch(quarterFinalLeft2);
-        match5.setNextMatch(quarterFinalRight1);
-        match6.setNextMatch(quarterFinalRight1);
-        match7.setNextMatch(quarterFinalRight2);
-        match8.setNextMatch(quarterFinalRight2);
-
-        quarterFinalLeft1.setNextMatch(semiFinalLeft);
-        quarterFinalLeft2.setNextMatch(semiFinalLeft);
-        quarterFinalRight1.setNextMatch(semiFinalRight);
-        quarterFinalRight2.setNextMatch(semiFinalRight);
-
-        semiFinalLeft.setNextMatch(finalMatch);
-        semiFinalRight.setNextMatch(finalMatch);
-
-        ArrayList<Match> firstRound = new ArrayList<>();
-        firstRound.add(match1);
-        firstRound.add(match2);
-        firstRound.add(match3);
-        firstRound.add(match4);
-        firstRound.add(match5);
-        firstRound.add(match6);
-        firstRound.add(match7);
-        firstRound.add(match8);
-
-        ArrayList<Match> secondRound = new ArrayList<>();
-        secondRound.add(quarterFinalLeft1);
-        secondRound.add(quarterFinalLeft2);
-        secondRound.add(quarterFinalRight1);
-        secondRound.add(quarterFinalRight2);
-
-        ArrayList<Match> thirdRound = new ArrayList<>();
-        thirdRound.add(semiFinalLeft);
-        thirdRound.add(semiFinalRight);
-
-        ArrayList<Match> finalRound = new ArrayList<>();
-        finalRound.add(finalMatch);
-
-        ArrayList<ArrayList<Match>> rounds = new ArrayList<>();
-        rounds.add(firstRound);
-        rounds.add(secondRound);
-        rounds.add(thirdRound);
-        rounds.add(finalRound);
-
-        mockTree.setMatches(rounds);
-        mockTournament.setTournamentTree(mockTree);
-
-        return mockTournament;
-    }
-
     @FXML
-    public void generateNextRound(ActionEvent actionEvent) {
+    public void generateNextRound() {
         ArrayList<ArrayList<Match>> rounds = this.tournament.getTournamentTree().getMatches();
         int currentRound = this.tournament.getRoundsPlayed();
 
@@ -460,9 +325,9 @@ public class ScoreTreeUIController extends BaseMainController {
                         }
                     }
 
-                    replaceTextFieldWithLabel(matchBox, team1ScoreField, String.valueOf(team1Score),
+                    replaceTextFieldWithLabel(team1ScoreField, String.valueOf(team1Score),
                             "score1-" + match.hashCode(), match.getTeam1().getName());
-                    replaceTextFieldWithLabel(matchBox, team2ScoreField, String.valueOf(team2Score),
+                    replaceTextFieldWithLabel(team2ScoreField, String.valueOf(team2Score),
                             "score2-" + match.hashCode(), match.getTeam2().getName());
                 } catch (NumberFormatException e) {
                     updateErrorMessage("Invalid score input. Please enter valid numbers.");
@@ -484,7 +349,7 @@ public class ScoreTreeUIController extends BaseMainController {
         updateTournamentTree();
     }
 
-    private void replaceTextFieldWithLabel(VBox matchBox, TextField textField, String value, String labelId, String teamName) {
+    private void replaceTextFieldWithLabel(TextField textField, String value, String labelId, String teamName) {
         HBox parentBox = (HBox) textField.getParent();
         if (parentBox != null) {
             parentBox.getChildren().clear();
@@ -499,8 +364,7 @@ public class ScoreTreeUIController extends BaseMainController {
 
     private void updateTournamentTree() {
         for (Node node : tournamentPane.getChildren()) {
-            if (node instanceof VBox) {
-                VBox matchBox = (VBox) node;
+            if (node instanceof VBox matchBox) {
                 String matchId = matchBox.getId();
                 if (matchId != null && matchId.startsWith("match-")) {
                     Match match = findMatchById(matchId);
