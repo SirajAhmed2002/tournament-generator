@@ -1,7 +1,7 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
 import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
-import com.zhaw.it.pm3.tournamentgenerator.services.RankedTeam;
+import com.zhaw.it.pm3.tournamentgenerator.persons.RankedTeam;
 import com.zhaw.it.pm3.tournamentgenerator.services.ScoreKeeper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -52,7 +52,6 @@ public class WinnerPodestController {
 
     @FXML
     public void initialize() {
-
         /*
         Team team1 = new Team("Team A");
         team1.setPoints(4);

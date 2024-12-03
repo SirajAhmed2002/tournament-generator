@@ -1,4 +1,4 @@
-package com.zhaw.it.pm3.tournamentgenerator.services;
+package com.zhaw.it.pm3.tournamentgenerator.persons;
 
 public class RankedTeam {
     private int rank;
