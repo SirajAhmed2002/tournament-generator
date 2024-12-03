@@ -21,6 +21,9 @@ public class SignInController extends BaseMainController {
     private PasswordField userPasswordField;
 
     @FXML
+    private TextField senderEmailTextField;
+
+    @FXML
     private Label errorLabel;
 
     @FXML

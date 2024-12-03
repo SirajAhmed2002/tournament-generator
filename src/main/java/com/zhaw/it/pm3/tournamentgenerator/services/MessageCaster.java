@@ -1,32 +1,39 @@
 package com.zhaw.it.pm3.tournamentgenerator.services;
 
-import com.zhaw.it.pm3.tournamentgenerator.controller.TreeUIController;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Person;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Player;
 import javafx.application.Platform;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.SnapshotParameters;
 import javafx.scene.image.WritableImage;
 import javafx.scene.layout.Pane;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Properties;
-import java.util.concurrent.CountDownLatch;
 import javax.activation.DataHandler;
 import javax.activation.FileDataSource;
 import javax.imageio.ImageIO;
 import javax.mail.*;
 import javax.mail.internet.*;
+
 import javafx.embed.swing.SwingFXUtils;
 
 
 public class MessageCaster {
 
-    private static  String senderEmail;
-    private static  String senderPassword ;
+    private static String senderEmail;
+    private static String senderPassword;
 
     public MessageCaster(String senderEmail, String senderPassword) {
         this.senderEmail = senderEmail;
         this.senderPassword = senderPassword;
+    }
+
+    public void sendEmailToAllPlayers(Pane pane, String FilePath, ArrayList<Player> players) throws MessagingException, IOException {
+        for (Player player : players) {
+            if (player.getEmail() != null) sendEmail(player.getEmail(), FilePath, pane);
+        }
     }
 
     public static void sendEmail(String recipientEmail, String filePath, Pane pane) throws MessagingException, IOException {
@@ -70,7 +77,7 @@ public class MessageCaster {
         System.out.println("Sending email to " + recipientEmail);
     }
 
-    public static void captureTournamentTree(Pane pane) throws  IOException {
+    public static void captureTournamentTree(Pane pane) throws IOException {
         Platform.runLater(() -> {
 
             File file = new File("tournament_tree.png");

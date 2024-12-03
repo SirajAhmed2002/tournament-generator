@@ -2,10 +2,8 @@ package com.zhaw.it.pm3.tournamentgenerator.domain;
 
 import com.zhaw.it.pm3.tournamentgenerator.configurations.Config;
 import com.zhaw.it.pm3.tournamentgenerator.services.Database;
-import com.zhaw.it.pm3.tournamentgenerator.services.MessageCaster;
 import com.zhaw.it.pm3.tournamentgenerator.ui.Leaderboard;
 
-import javax.mail.MessagingException;
 
 public class Tournament {
 
@@ -56,11 +54,11 @@ public class Tournament {
         }
     }
 
-    public void sendEmail(String email, String message) throws MessagingException {
-        String subject = "Tournament Update";
-        MessageCaster messageCaster = new MessageCaster("",""); //put in gmail sender address and app pw
-        messageCaster.sendEmail(email, subject, message);
-    }
+//    public void sendEmail(String email) throws MessagingException, IOException {
+//        MessageCaster messageCaster = new MessageCaster("igelguzi2.0@gmail.com","dlal mxgw qbez hjtj"); //put in gmail sender address and app pw
+//        messageCaster.captureTournamentTree();
+//        messageCaster.sendEmail(email,"C:\\Users\\Thomas\\IdeaProjects\\TournamentGenerator\\tournament_tree.png");
+//    }
 
     public Leaderboard endTournament() {
         return null;
