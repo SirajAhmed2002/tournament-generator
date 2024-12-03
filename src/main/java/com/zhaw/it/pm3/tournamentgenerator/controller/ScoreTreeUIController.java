@@ -93,9 +93,19 @@ public class ScoreTreeUIController extends BaseMainController {
         int totalRounds = rounds.size();
         double xSpacing = paneWidth / (2 * rounds.size() - 1);
 
+        // Zeichnet Matches für jede Runde
+        drawRounds(rounds, matchPositions, centerX, centerY, totalRounds, xSpacing);
+
+        // Verbindet Matches mit Linien
+        connectMatches(rounds, matchPositions, centerX);
+    }
+
+    private void drawRounds(ArrayList<ArrayList<Match>> rounds, Map<Match, double[]> matchPositions,
+                            double centerX, double centerY, int totalRounds, double xSpacing) {
         for (int roundIndex = 0; roundIndex < totalRounds; roundIndex++) {
             List<Match> matches = rounds.get(roundIndex);
             int matchesInRound = matches.size();
+
             double xDifferencePerRound = xSpacing * ((totalRounds - 1) - roundIndex);
 
             double xLeft = centerX - xDifferencePerRound - BOXWIDTH / 2;
@@ -104,76 +114,97 @@ public class ScoreTreeUIController extends BaseMainController {
             double ySpacing = paneHeight / ((double) matchesInRound / 2);
 
             if (roundIndex == totalRounds - 1) {
-                double x = centerX - BOXWIDTH / 2;
-                double y = centerY - BOXHEIGHT / 2;
-                Match finalMatch = matches.get(0);
-                drawMatch(finalMatch, x, y);
-                matchPositions.put(finalMatch, new double[]{x, y});
-                this.finalMatch = finalMatch;
-                continue;
-            }
-
-            for (int matchIndex = 0; matchIndex < matchesInRound / 2; matchIndex++) {
-                Match match = matches.get(matchIndex);
-                double y = (-ySpacing / 2) + ySpacing * (matchIndex + 1);
-
-                drawMatch(match, xLeft, y);
-                matchPositions.put(match, new double[]{xLeft, y});
-            }
-
-            for (int matchIndex = matchesInRound / 2; matchIndex < matchesInRound; matchIndex++) {
-                Match match = matches.get(matchIndex);
-                double y = (-ySpacing / 2) + ySpacing * ((matchIndex - (double) matchesInRound / 2) + 1);
-
-                drawMatch(match, xRight, y);
-                matchPositions.put(match, new double[]{xRight, y});
+                // Zeichnet das Finalspiel
+                drawFinalMatch(matches.get(0), centerX, centerY, matchPositions);
+            } else {
+                // Zeichnet die Matches auf der linken und rechten Seite
+                drawLeftMatches(matches, matchPositions, xLeft, ySpacing, matchesInRound);
+                drawRightMatches(matches, matchPositions, xRight, ySpacing, matchesInRound);
             }
         }
+    }
 
+    private void drawFinalMatch(Match finalMatch, double centerX, double centerY, Map<Match, double[]> matchPositions) {
+        double x = centerX - BOXWIDTH / 2;
+        double y = centerY - BOXHEIGHT / 2;
+
+        drawMatch(finalMatch, x, y);
+        matchPositions.put(finalMatch, new double[]{x, y});
+        this.finalMatch = finalMatch;
+    }
+
+    private void drawLeftMatches(List<Match> matches, Map<Match, double[]> matchPositions,
+                                 double xLeft, double ySpacing, int matchesInRound) {
+        for (int matchIndex = 0; matchIndex < matchesInRound / 2; matchIndex++) {
+            Match match = matches.get(matchIndex);
+            double y = (-ySpacing / 2) + ySpacing * (matchIndex + 1);
+
+            drawMatch(match, xLeft, y);
+            matchPositions.put(match, new double[]{xLeft, y});
+        }
+    }
+
+    private void drawRightMatches(List<Match> matches, Map<Match, double[]> matchPositions,
+                                  double xRight, double ySpacing, int matchesInRound) {
+        for (int matchIndex = matchesInRound / 2; matchIndex < matchesInRound; matchIndex++) {
+            Match match = matches.get(matchIndex);
+            double y = (-ySpacing / 2) + ySpacing * ((matchIndex - matchesInRound / 2) + 1);
+
+            drawMatch(match, xRight, y);
+            matchPositions.put(match, new double[]{xRight, y});
+        }
+    }
+
+    private void connectMatches(ArrayList<ArrayList<Match>> rounds, Map<Match, double[]> matchPositions, double centerX) {
         for (ArrayList<Match> round : rounds) {
             for (Match match : round) {
                 Match nextMatch = match.getNextMatch();
                 if (nextMatch != null) {
-                    double[] startPos = matchPositions.get(match);
-                    double[] endPos = matchPositions.get(nextMatch);
-
-                    if (startPos != null && endPos != null) {
-                        double startX, startY, endX, endY;
-
-                        if (startPos[0] < centerX) {
-                            startX = startPos[0] + BOXWIDTH;
-                            startY = startPos[1] + BOXHEIGHT / 2;
-                        } else if (startPos[0] > centerX) {
-                            startX = startPos[0];
-                            startY = startPos[1] + BOXHEIGHT / 2;
-                        } else {
-                            continue;
-                        }
-
-                        if (nextMatch.equals(finalMatch)) {
-                            if (startPos[0] < centerX) {
-                                endX = endPos[0];
-                            } else {
-                                endX = endPos[0] + BOXWIDTH;
-                            }
-                            endY = endPos[1] + BOXHEIGHT / 2;
-                        } else {
-                            if (endPos[0] < centerX) {
-                                endX = endPos[0];
-                                endY = endPos[1] + BOXHEIGHT / 2;
-                            } else if (endPos[0] > centerX) {
-                                endX = endPos[0] + BOXWIDTH;
-                                endY = endPos[1] + BOXHEIGHT / 2;
-                            } else {
-                                endX = endPos[0];
-                                endY = endPos[1] + BOXHEIGHT / 2;
-                            }
-                        }
-
-                        drawLine(startX, startY, endX, endY);
-                    }
+                    drawConnection(match, nextMatch, matchPositions, centerX);
                 }
             }
+        }
+    }
+
+    private void drawConnection(Match match, Match nextMatch, Map<Match, double[]> matchPositions, double centerX) {
+        double[] startPos = matchPositions.get(match);
+        double[] endPos = matchPositions.get(nextMatch);
+
+        if (startPos != null && endPos != null) {
+            double startX, startY, endX, endY;
+
+            if (startPos[0] < centerX) {
+                startX = startPos[0] + BOXWIDTH;
+                startY = startPos[1] + BOXHEIGHT / 2;
+            } else if (startPos[0] > centerX) {
+                startX = startPos[0];
+                startY = startPos[1] + BOXHEIGHT / 2;
+            } else {
+                return;
+            }
+
+            if (nextMatch.equals(finalMatch)) {
+                if (startPos[0] < centerX) {
+                    endX = endPos[0];
+                    endY = endPos[1] + BOXHEIGHT / 2;
+                } else {
+                    endX = endPos[0] + BOXWIDTH;
+                    endY = endPos[1] + BOXHEIGHT / 2;
+                }
+            } else {
+                if (endPos[0] < centerX) {
+                    endX = endPos[0];
+                    endY = endPos[1] + BOXHEIGHT / 2;
+                } else if (endPos[0] > centerX) {
+                    endX = endPos[0] + BOXWIDTH;
+                    endY = endPos[1] + BOXHEIGHT / 2;
+                } else {
+                    endX = endPos[0];
+                    endY = endPos[1] + BOXHEIGHT / 2;
+                }
+            }
+
+            drawLine(startX, startY, endX, endY);
         }
     }
 
@@ -220,6 +251,7 @@ public class ScoreTreeUIController extends BaseMainController {
         matchBox.getChildren().addAll(team1Box, team2Box);
         tournamentPane.getChildren().add(matchBox);
     }
+
 
     private void drawLine(double startX, double startY, double endX, double endY) {
         Line line = new Line();
