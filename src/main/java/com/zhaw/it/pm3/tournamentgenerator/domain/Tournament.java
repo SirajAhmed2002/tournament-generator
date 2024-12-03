@@ -82,6 +82,10 @@ public class Tournament {
         return config.getCreatorId();
     }
 
+    public Config getConfig() {
+        return config;
+    }
+
 }
 
 

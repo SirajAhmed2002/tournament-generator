@@ -6,56 +6,65 @@ import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 
 import java.util.ArrayList;
 
-public class Config {
+public class Config{
 
     private String tournamentName;
     private String creatorId;
+    private String password;
     private TournamentMode tournamentMode;
     private ArrayList<Team> teams;
     private Game game;
 
-    public Config() {
+    public Config(){
     }
 
     //Getters
-    public String getTournamentName() {
+    public String getTournamentName(){
         return tournamentName;
     }
 
-    public String getCreatorId() {
+    public String getCreatorId(){
         return creatorId;
     }
 
-    public TournamentMode getTournamentMode() {
+    public String getPassword(){
+        return password;
+    }
+
+    public TournamentMode getTournamentMode(){
         return tournamentMode;
     }
 
-    public ArrayList<Team> getTeams() {
+    public ArrayList<Team> getTeams(){
         return teams;
     }
 
-    public Game getGame() {
+    public Game getGame(){
         return game;
     }
 
     //Setters
-    public void setTournamentName(String tournamentName) {
+    public void setTournamentName(String tournamentName){
         this.tournamentName = tournamentName;
     }
 
-    public void setCreatorId(String creatorId) {
+    public void setCreatorId(String creatorId){
         this.creatorId = creatorId;
     }
 
-    public void setTournamentMode(TournamentMode tournamentMode) {
+    public void setPassword(String password){
+        this.password = password;
+    }
+
+    public void setTournamentMode(TournamentMode tournamentMode){
         this.tournamentMode = tournamentMode;
     }
 
-    public void setTeams(ArrayList<Team> teams) {
+    public void setTeams(ArrayList<Team> teams){
         this.teams = teams;
     }
 
-    public void setGame(Game game) {
+    public void setGame(Game game){
         this.game = game;
     }
 }

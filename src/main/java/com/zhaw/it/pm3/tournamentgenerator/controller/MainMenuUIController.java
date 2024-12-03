@@ -33,6 +33,9 @@ public class MainMenuUIController extends BaseMainController {
             Pane pageRoot = loader.load();
             openNextPage(loader, event, pageRoot);
 
+            CreateNewTournamentUIController createNewTournamentUIController = loader.getController();
+            createNewTournamentUIController.setAdminLabel(SignInController.currentAdminName);
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -40,6 +43,10 @@ public class MainMenuUIController extends BaseMainController {
 
     public void enableLoadTournamentButton() {
         loadTournamentButton.setDisable(false);
+    }
+
+    public void enableStartTournamentButton() {
+        startTournamentButton.setDisable(false);
     }
 
     @FXML
@@ -77,23 +84,6 @@ public class MainMenuUIController extends BaseMainController {
 
             Stage stage = new Stage();
             stage.setScene(new Scene(signInUIParent));
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    @FXML
-    private void openLoginUI(ActionEvent event) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/LoginUI.fxml"));
-            Parent loginUIParent = loader.load();
-
-            LoginController loginController = loader.getController();
-            loginController.setLoginController(this);
-
-            Stage stage = new Stage();
-            stage.setScene(new Scene(loginUIParent));
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();
