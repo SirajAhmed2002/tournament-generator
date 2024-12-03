@@ -44,6 +44,24 @@
          </children>
       </VBox>
 
+
+        <!-- Email Input Field -->
+        <VBox spacing="10">
+            <Label style="-fx-font-size: 14px; -fx-text-fill: #4C566A;" text="Enter your Email" />
+            <TextField fx:id="senderEmailField" promptText="Enter Email" style="-fx-background-color: #ECEFF4; -fx-border-color: #D8DEE9; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 8; -fx-font-size: 14px;" />
+        </VBox>
+
+        <VBox prefHeight="66.0" prefWidth="175.0">
+            <children>
+                <Label style="-fx-font-size: 14px; -fx-text-fill: #4C566A;" text="Enter the App Password of your Email">
+                    <padding>
+                        <Insets bottom="5.0" />
+                    </padding>
+                </Label>
+                <PasswordField fx:id="appPasswordField" promptText="Enter App password" style="-fx-background-color: #ECEFF4; -fx-border-color: #D8DEE9; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 8; -fx-font-size: 14px;" />
+            </children>
+        </VBox>
+
         <!-- Error Label -->
         <Label fx:id="errorLabel" alignment="CENTER" pickOnBounds="false" prefHeight="17.0" prefWidth="358.0" style="-fx-text-fill: #BF616A; -fx-font-size: 12px;" text="Error message" textAlignment="CENTER" textFill="RED" visible="false" />
 

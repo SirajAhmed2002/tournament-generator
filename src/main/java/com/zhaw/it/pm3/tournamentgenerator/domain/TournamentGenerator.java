@@ -2,7 +2,7 @@ package com.zhaw.it.pm3.tournamentgenerator.domain;
 
 
 import com.zhaw.it.pm3.tournamentgenerator.configurations.Config;
-import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.*;
+import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.TournamentMode;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 
 import java.util.ArrayList;
@@ -43,7 +43,7 @@ public class TournamentGenerator {
         for (int i = 0; i < totalParticipants; i += 2) {
             if (firstRoundByes > 0) {
                 Match match = new Match(config.getTeams().get(i), new Team("Bye"));
-                match.playMatch(1,0);
+                match.playMatch(1, 0);
                 firstRound.add(match);
                 firstRoundByes--;
                 i--;
@@ -69,7 +69,7 @@ public class TournamentGenerator {
     }
 
     private TournamentTree createDoubleEliminationTree() {
-        //TODO: Is not working right for odd number of teams
+//        //TODO: Is not working right for odd number of teams
 //        TournamentTree tournamentTreeDoubleElimination = new TournamentTree();
 //        TournamentTree winnerBracketTree = this.createSingleEliminationTree();
 //        ArrayList<ArrayList<Match>> winnerBracketMatches = winnerBracketTree.getMatches();
@@ -105,9 +105,11 @@ public class TournamentGenerator {
 //        combinedMatches.add(finalMatch);
 //        tournamentTreeDoubleElimination.setParticipants(config.getTeams());
 //        tournamentTreeDoubleElimination.setMatches(combinedMatches);
-        return null;//tournamentTreeDoubleElimination;
-    }
+//        return tournamentTreeDoubleElimination;
 
+//    }
+        return null;
+    }
 
     private TournamentTree createSwissTree() {
         return null;
@@ -117,4 +119,4 @@ public class TournamentGenerator {
         return null;
     }
 
-    }
+}

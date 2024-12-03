@@ -15,11 +15,20 @@ public class Administrator extends Person {
         userRights = UserRights.ADMIN;
     }
 
-    public Administrator(String name, String SenderEmail, String SenderPassword) {
-        super(name);
+    public String getSenderEmail(){
+        return SenderEmail;
+    }
+
+    public void setSenderEmail(String SenderEmail){
         this.SenderEmail = SenderEmail;
+    }
+
+    public String getSenderPassword(){
+        return SenderPassword;
+    }
+
+    public void setSenderPassword(String SenderPassword){
         this.SenderPassword = SenderPassword;
-        userRights = UserRights.ADMIN;
     }
 
     public String getPassword(){
