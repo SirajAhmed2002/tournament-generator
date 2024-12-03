@@ -1,14 +1,18 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
+import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.SingleElimination;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Match;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
 import com.zhaw.it.pm3.tournamentgenerator.domain.TournamentTree;
+import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToolBar;
 import javafx.scene.layout.AnchorPane;
@@ -45,11 +49,12 @@ public class TreeUIController extends BaseMainController {
     private double              paneWidth = tournamentPane.getPrefWidth();
     private double              paneHeight = tournamentPane.getPrefHeight();
 
-    private final double        BOXWIDTH = 100;
-    private final double        BOXHEIGHT = 50;
+    private final double        BOXWIDTH = 120;
+    private final double        BOXHEIGHT = 60;
     private final double        TOOLBARHEIGHT = 60;
 
-    private ObservableList<Team> unassignedTeams;
+    private ObservableList<Team> observableListTeams;
+    private final HashMap<Team, Boolean> teamStatus = new HashMap<>();
     private Match finalMatch;
     private Tournament tournament;
     private Stage stage;
@@ -62,12 +67,22 @@ public class TreeUIController extends BaseMainController {
             updateErrorMessage("Tournament data is missing.");
             return;
         }
+        Team unassigned = new Team("Nicht zugewiesen");
+        ArrayList<Team> unassignedTeams = new ArrayList<>();
+        unassignedTeams.add(unassigned);
+
+        this.tournament.config.getTeams().forEach(team -> teamStatus.put(team, true));
+
+        this.observableListTeams = FXCollections.observableList(unassignedTeams);
 
         initComponents();
         // Draw the tournament tree based on the rounds
         drawTournamentTree();
     }
 
+    public void updateTeams(){
+        int i = 0;
+    }
     public void initComponents(){
         int numberOfRounds = this.tournament.getTournamentTree().getNumberOfRounds();
 
@@ -93,6 +108,7 @@ public class TreeUIController extends BaseMainController {
     private Tournament createMockTournament3() {
         Tournament mockTournament = new Tournament();
         TournamentTree mockTree = new TournamentTree();
+        mockTournament.config.setTournamentMode(new SingleElimination());
 
         Team team1 = new Team("Team 1");
         Team team2 = new Team("Team 2");
@@ -148,6 +164,7 @@ public class TreeUIController extends BaseMainController {
     private Tournament createMockTournament4() {
         Tournament mockTournament = new Tournament();
         TournamentTree mockTree = new TournamentTree();
+        mockTournament.config.setTournamentMode(new SingleElimination());
 
         Team team1 = new Team("Team 1");
         Team team2 = new Team("Team 2");
@@ -165,6 +182,24 @@ public class TreeUIController extends BaseMainController {
         Team team14 = new Team("Team 14");
         Team team15 = new Team("Team 15");
         Team team16 = new Team("Team 16");
+        ArrayList<Team> teams = new ArrayList<>();
+        teams.add(team1);
+        teams.add(team2);
+        teams.add(team3);
+        teams.add(team4);
+        teams.add(team5);
+        teams.add(team6);
+        teams.add(team7);
+        teams.add(team8);
+        teams.add(team9);
+        teams.add(team10);
+        teams.add(team11);
+        teams.add(team12);
+        teams.add(team13);
+        teams.add(team14);
+        teams.add(team15);
+        teams.add(team16);
+        mockTournament.config.setTeams(teams);
 
         Match match1 = new Match(team1, team2);
         Match match2 = new Match(team3, team4);
@@ -358,6 +393,18 @@ public class TreeUIController extends BaseMainController {
         }
     }
 
+    public void updateMatchStatus(){
+        teamStatus.forEach((team, status) -> {
+            if(!team.getName().equals("Nicht zugewiesen")){
+                if(!status) {
+                    observableListTeams.add(team);
+                } else {
+                    observableListTeams.remove(team);
+                }
+            }
+        });
+    }
+
     private void drawMatch(Match match, double x, double y) {
         VBox matchBox = new VBox();
         matchBox.setLayoutX(x);
@@ -365,15 +412,34 @@ public class TreeUIController extends BaseMainController {
         matchBox.setPrefSize(BOXWIDTH, BOXHEIGHT);
         matchBox.setStyle("-fx-border-color: black; -fx-alignment: center;");
 
-        Label team1Label = new Label(match.getTeam1() != null ? match.getTeam1().getName() : "TBD");
-        Label team2Label = new Label(match.getTeam2() != null ? match.getTeam2().getName() : "TBD");
-    //    ComboBox team1ComboBox = new ComboBox(unassignedTeams);
-    //    team1ComboBox.setPlaceholder(team1Label);
-    //    ComboBox team2ComboBox = new ComboBox(unassignedTeams);
-    //    team1ComboBox.setPlaceholder(team2Label);
+        Team team1 = match.getTeam1();
+        Team team2 = match.getTeam2();
 
-        matchBox.getChildren().addAll(team1Label, team2Label);
-            tournamentPane.getChildren().add(matchBox);
+        if(team1.getName().equals("TBD")){
+            Label team1Label = new Label(team1 != null ? team1.getName() : "TBD");
+            Label team2Label = new Label(team2 != null ? team2.getName() : "TBD");
+            matchBox.getChildren().addAll(team1Label, team2Label);
+        } else {
+            ComboBox<Team> team1ComboBox = new ComboBox<>(observableListTeams);
+            team1ComboBox.setMaxWidth(100);
+            team1ComboBox.setValue(team1);
+            //Hier und unten muss irgendwie das alte elemnent in der statusliste auf false gesetzt werden, dann funktionierts
+            team1ComboBox.setOnAction(e -> {
+                teamStatus.put(team1ComboBox.getValue(), true);
+                updateMatchStatus();
+            });
+
+            ComboBox<Team> team2ComboBox = new ComboBox<>(observableListTeams);
+            team2ComboBox.setMaxWidth(100);
+            team2ComboBox.setValue(team2);
+            team2ComboBox.setOnAction(e -> {
+                teamStatus.put(team2ComboBox.getValue(), true);
+                updateMatchStatus();
+            });
+
+            matchBox.getChildren().addAll(team1ComboBox, team2ComboBox);
+        }
+        tournamentPane.getChildren().add(matchBox);
         }
 
     private void drawLine(double startX, double startY, double endX, double endY) {
@@ -403,6 +469,7 @@ public class TreeUIController extends BaseMainController {
 
     public void generateNewTree(ActionEvent actionEvent) {
         tournament.generateTree();
+        this.tournament.config.getTeams().forEach(team -> teamStatus.put(team, true));
         drawTournamentTree();
     }
 

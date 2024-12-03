@@ -59,10 +59,6 @@ public class Team {
     }
 
     public String toString() {
-        return "Team{" +
-                "name='" + name + '\'' +
-                ", points=" + points +
-                ", players=" + players +
-                '}';
+        return name;
     }
 }
