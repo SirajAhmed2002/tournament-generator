@@ -67,9 +67,9 @@ public class TreeUIController extends BaseMainController {
         ArrayList<Team> unassignedTeams = new ArrayList<>();
         unassignedTeams.add(unassigned);
 
-        this.tournament.config.getTeams().forEach(team -> teamStatus.put(team, true));
+        this.tournament.getConfig().getTeams().forEach(team -> teamStatus.put(team, true));
 
-        this.observableAllTeams = FXCollections.observableArrayList(this.tournament.config.getTeams());
+        this.observableAllTeams = FXCollections.observableArrayList(this.tournament.getConfig().getTeams());
         this.observableAllTeams.add(unassigned);
 
         initComponents();
@@ -104,7 +104,7 @@ public class TreeUIController extends BaseMainController {
     private Tournament createMockTournament3() {
         Tournament mockTournament = new Tournament();
         TournamentTree mockTree = new TournamentTree();
-        mockTournament.config.setTournamentMode(new SingleElimination());
+        mockTournament.getConfig().setTournamentMode(new SingleElimination());
 
         Team team1 = new Team("Team 1");
         Team team2 = new Team("Team 2");
@@ -160,7 +160,7 @@ public class TreeUIController extends BaseMainController {
     private Tournament createMockTournament4() {
         Tournament mockTournament = new Tournament();
         TournamentTree mockTree = new TournamentTree();
-        mockTournament.config.setTournamentMode(new SingleElimination());
+        mockTournament.getConfig().setTournamentMode(new SingleElimination());
 
         Team team1 = new Team("Team 1");
         Team team2 = new Team("Team 2");
@@ -195,7 +195,7 @@ public class TreeUIController extends BaseMainController {
         teams.add(team14);
         teams.add(team15);
         teams.add(team16);
-        mockTournament.config.setTeams(teams);
+        mockTournament.getConfig().setTeams(teams);
 
         Match match1 = new Match(team1, team2);
         Match match2 = new Match(team3, team4);
@@ -559,7 +559,7 @@ public class TreeUIController extends BaseMainController {
 
     public void generateNewTree(ActionEvent actionEvent) {
         tournament.generateTree();
-        this.tournament.config.getTeams().forEach(team -> teamStatus.put(team, true));
+        this.tournament.getConfig().getTeams().forEach(team -> teamStatus.put(team, true));
         drawTournamentTree();
     }
 
