@@ -107,6 +107,12 @@ public class TournamentGenerator {
             }
         }
 
+        for (int i = 0; i < loserBracket.size()-1; i++) {
+            for (Match match : loserBracket.get(i)) {
+                match.setNextMatch(loserBracket.get(i + 1).get(loserBracket.get(i).indexOf(match) / 2));
+            }
+        }
+
         //add loser bracket to tournament tree
         tournamentTreeDoubleElimination.setMatches(winnerBracket);
         tournamentTreeDoubleElimination.getMatches().addAll(loserBracket);
@@ -116,6 +122,8 @@ public class TournamentGenerator {
         ArrayList<Match> finalRound = new ArrayList<>();
         finalRound.add(new Match(new Team("Final TBD"), new Team("Final TBD")));
         tournamentTreeDoubleElimination.getMatches().add(finalRound);
+        winnerBracket.get(winnerBracket.size()-1).get(0).setNextMatch(finalRound.get(0));
+        loserBracket.get(loserBracket.size()-1).get(0).setNextMatch(finalRound.get(0));
         return tournamentTreeDoubleElimination;
 
     }

@@ -2,6 +2,7 @@ package com.zhaw.it.pm3.tournamentgenerator.controller;
 
 import com.zhaw.it.pm3.tournamentgenerator.Persistence.PersistenceTournaments;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -55,6 +56,8 @@ public class LoadTournamentController {
 
     @FXML
     private Label labelAdminID;
+
+    private Administrator admin;
 
     /*
         private final ObservableList<Tournament> tournamentList = FXCollections.observableArrayList(
@@ -172,6 +175,10 @@ public class LoadTournamentController {
 
         resetButton.setVisible(false);
         searchIDButton.setVisible(true);
+    }
+
+    public void setAdmin(Administrator admin) {
+        this.admin = admin;
     }
 
     void setLabelAdminID(String id) {

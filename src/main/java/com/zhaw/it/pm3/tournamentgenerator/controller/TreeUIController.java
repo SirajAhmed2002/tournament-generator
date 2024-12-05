@@ -1,9 +1,13 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
+import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.DoubleElimination;
 import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.SingleElimination;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Match;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Player;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
 import com.zhaw.it.pm3.tournamentgenerator.domain.TournamentTree;
+import com.zhaw.it.pm3.tournamentgenerator.services.MessageCaster;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
@@ -19,7 +23,10 @@ import javafx.scene.layout.VBox;
 import javafx.scene.shape.Line;
 import javafx.stage.Stage;
 
+import javax.mail.MessagingException;
 import java.io.IOException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.*;
 
 public class TreeUIController extends BaseMainController {
@@ -39,6 +46,8 @@ public class TreeUIController extends BaseMainController {
     @FXML
     public HBox buttonContainer;
 
+    private Administrator admin;
+
 
     private double              paneWidth = tournamentPane.getPrefWidth();
     private double              paneHeight = tournamentPane.getPrefHeight();
@@ -57,7 +66,7 @@ public class TreeUIController extends BaseMainController {
     private Stage stage;
 
     public void init(Tournament tournament) {
-        this.tournament = createMockTournament4();
+        this.tournament = createMockTournament3();
 
         if (this.tournament == null) {
             updateErrorMessage("Tournament data is missing.");
@@ -103,56 +112,24 @@ public class TreeUIController extends BaseMainController {
 
     private Tournament createMockTournament3() {
         Tournament mockTournament = new Tournament();
-        TournamentTree mockTree = new TournamentTree();
-        mockTournament.getConfig().setTournamentMode(new SingleElimination());
+        mockTournament.getConfig().setTournamentMode(new DoubleElimination());
 
         Team team1 = new Team("Team 1");
         Team team2 = new Team("Team 2");
         Team team3 = new Team("Team 3");
         Team team4 = new Team("Team 4");
-        Team team5 = new Team("Team 5");
-        Team team6 = new Team("Team 6");
-        Team team7 = new Team("Team 7");
-        Team team8 = new Team("Team 8");
 
-        Match match1 = new Match(team1, team2);
-        Match match2 = new Match(team3, team4);
-        Match match3 = new Match(team5, team6);
-        Match match4 = new Match(team7, team8);
 
-        Match semiFinalLeft = new Match();
-        Match semiFinalRight = new Match();
+        ArrayList<Team> teams = new ArrayList<>();
+        teams.add(team1);
+        teams.add(team2);
+        teams.add(team3);
+        teams.add(team4);
 
-        Match finalMatch = new Match();
+        mockTournament.getConfig().setTeams(teams);
 
-        match1.setNextMatch(semiFinalLeft);
-        match2.setNextMatch(semiFinalLeft);
-        match3.setNextMatch(semiFinalRight);
-        match4.setNextMatch(semiFinalRight);
-
-        semiFinalLeft.setNextMatch(finalMatch);
-        semiFinalRight.setNextMatch(finalMatch);
-
-        ArrayList<Match> firstRound = new ArrayList<>();
-        firstRound.add(match1);
-        firstRound.add(match2);
-        firstRound.add(match3);
-        firstRound.add(match4);
-
-        ArrayList<Match> secondRound = new ArrayList<>();
-        secondRound.add(semiFinalLeft);
-        secondRound.add(semiFinalRight);
-
-        ArrayList<Match> finalRound = new ArrayList<>();
-        finalRound.add(finalMatch);
-
-        ArrayList<ArrayList<Match>> rounds = new ArrayList<>();
-        rounds.add(firstRound);
-        rounds.add(secondRound);
-        rounds.add(finalRound);
-
-        mockTree.setMatches(rounds);
-        mockTournament.setTournamentTree(mockTree);
+        mockTournament.generateTree();
+        System.out.println(mockTournament.getTournamentTree());
 
         return mockTournament;
     }
@@ -161,6 +138,9 @@ public class TreeUIController extends BaseMainController {
         Tournament mockTournament = new Tournament();
         TournamentTree mockTree = new TournamentTree();
         mockTournament.getConfig().setTournamentMode(new SingleElimination());
+
+        Tournament tournament = new Tournament();
+        tournament.getConfig().setTournamentMode(new SingleElimination());
 
         Team team1 = new Team("Team 1");
         Team team2 = new Team("Team 2");
@@ -196,6 +176,7 @@ public class TreeUIController extends BaseMainController {
         teams.add(team15);
         teams.add(team16);
         mockTournament.getConfig().setTeams(teams);
+        tournament.getConfig().setTeams(teams);
 
         Match match1 = new Match(team1, team2);
         Match match2 = new Match(team3, team4);
@@ -264,6 +245,12 @@ public class TreeUIController extends BaseMainController {
 
         mockTree.setMatches(rounds);
         mockTournament.setTournamentTree(mockTree);
+        System.out.println(mockTournament.getTournamentTree());
+
+        tournament.generateTree();
+        System.out.println(tournament.getTournamentTree());
+
+
 
         return mockTournament;
     }
@@ -334,7 +321,6 @@ public class TreeUIController extends BaseMainController {
                 if (nextMatch != null) {
                     double[] startPos = matchPositions.get(match);
                     double[] endPos = matchPositions.get(nextMatch);
-
                     if (startPos != null && endPos != null) {
                         double startX, startY, endX, endY;
 
@@ -576,11 +562,23 @@ public class TreeUIController extends BaseMainController {
             controller.init(tournament);
 
             stage.getScene().setRoot(pageRoot);
+
+            if (admin.getSenderEmail() != null || admin.getSenderPassword() != null ) {
+                MessageCaster messageCaster = new MessageCaster(admin.getSenderEmail(),admin.getSenderPassword());
+                messageCaster.sendEmailToAllPlayers(pageRoot,Paths.get( "tournament_tree.png").toString(), tournament.getConfig().getTeams());
+            }
+
             stage.setMinWidth(1000);
             stage.setMinHeight(402);
             stage.show();
         } catch (IOException e) {
             throw new RuntimeException("Failed to load the FXML file.", e);
+        } catch (MessagingException e) {
+            throw new RuntimeException(e);
         }
+    }
+
+    public void setAdmin(Administrator admin){
+        this.admin = admin;
     }
 }

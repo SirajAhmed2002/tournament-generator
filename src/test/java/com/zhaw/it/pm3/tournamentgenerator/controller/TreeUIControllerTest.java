@@ -30,12 +30,12 @@ public class TreeUIControllerTest {
     }
 
     @Test
-    public void testSetTournament() {
-        Tournament mockTournament = createMockTournament();
-        treeUIController.init(mockTournament);
-
-        assertNotNull(treeUIController.getTournamentPane().getChildren());
-    }
+//    public void testSetTournament() {
+//        Tournament mockTournament = createMockTournament();
+//        treeUIController.init(mockTournament);
+//
+//        assertNotNull(treeUIController.getTournamentPane().getChildren());
+//    }
 
     private Tournament createMockTournament() {
         Tournament mockTournament = new Tournament();

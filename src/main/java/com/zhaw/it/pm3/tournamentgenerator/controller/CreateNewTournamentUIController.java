@@ -1,5 +1,6 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
+import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -26,6 +27,8 @@ public class CreateNewTournamentUIController {
 
     @FXML
     private TextField tournamentNameTextField;
+
+    private Administrator admin;
 
     @FXML
     private void switchToPlayerAssignment(ActionEvent event) {
@@ -77,7 +80,14 @@ public class CreateNewTournamentUIController {
         alert.showAndWait();
     }
 
+
+
+
     public void setAdminLabel(String adminName) {
         creatorIdLabel.setText(adminName);
+    }
+
+    public void setAdmin(Administrator currentAdmin) {
+        this.admin = currentAdmin;
     }
 }
