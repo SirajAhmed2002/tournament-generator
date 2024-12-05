@@ -1,69 +1,110 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
-
+import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.SingleElimination;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Match;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
 import com.zhaw.it.pm3.tournamentgenerator.domain.TournamentTree;
+import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.control.*;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Line;
+import javafx.stage.Stage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.io.IOException;
+import java.util.*;
 
 public class TreeUIController extends BaseMainController {
 
     @FXML
+    public ToolBar toolBar;
+    @FXML
+    public AnchorPane anchorPane;
+
+    @FXML
     private Pane tournamentPane = new Pane();
+
+    @FXML
+    public Button generateNewTreeButton;
+    @FXML
+    public Button startTournamentButton;
+    @FXML
+    public HBox buttonContainer;
+
+
+    private double              paneWidth = tournamentPane.getPrefWidth();
+    private double              paneHeight = tournamentPane.getPrefHeight();
+
+    private final double        BOXWIDTH = 120;
+    private final double        BOXHEIGHT = 60;
+    private final double        TOOLBARHEIGHT = 60;
+
+    private ObservableList<Team> observableListTeams;
+    private final HashMap<Team, Boolean> teamStatus = new HashMap<>();
+    private ObservableList<Team> observableAllTeams;
+    private Map<ComboBox<Team>, Team> comboBoxTeamMap = new HashMap<>();
+    private Set<Team> selectedTeams = new HashSet<>();
     private Match finalMatch;
-
-    private final double BOXWIDTH = 100;
-    private final double BOXHEIGHT = 50;
-    private double PANEWIDTH = tournamentPane.getPrefWidth();
-    private double PANEHEIGHT = tournamentPane.getPrefHeight();
-
-
-    private ObservableList<Team> unassignedTeams;
-
     private Tournament tournament;
+    private Stage stage;
 
     public void init(Tournament tournament) {
-            this.tournament = createMockTournament4();
+        this.tournament = createMockTournament4();
 
-        // Check if the Tournament object is not null
         if (this.tournament == null) {
             updateErrorMessage("Tournament data is missing.");
             return;
         }
+        Team unassigned = new Team("Nicht zugewiesen");
+        ArrayList<Team> unassignedTeams = new ArrayList<>();
+        unassignedTeams.add(unassigned);
 
-        // Extract rounds from the Tournament object
-        ArrayList<ArrayList<Match>> rounds = this.tournament.getTournamentTree().getMatches();
+        this.tournament.config.getTeams().forEach(team -> teamStatus.put(team, true));
 
-        if (rounds == null || rounds.isEmpty()) {
-            updateErrorMessage("No matches available to display.");
-            return;
-        }
+        this.observableAllTeams = FXCollections.observableArrayList(this.tournament.config.getTeams());
+        this.observableAllTeams.add(unassigned);
 
+        initComponents();
+        drawTournamentTree();
+    }
+
+    public void updateTeams(){
+        int i = 0;
+    }
+    public void initComponents(){
         int numberOfRounds = this.tournament.getTournamentTree().getNumberOfRounds();
 
-        //Dynamically set Pane size
-        this.PANEHEIGHT = numberOfRounds * 200;
-        this.PANEWIDTH = numberOfRounds * 266;
-        tournamentPane.setPrefWidth(PANEWIDTH);
-        tournamentPane.setPrefHeight(PANEHEIGHT);
+        this.paneHeight = numberOfRounds * 200;
+        this.paneWidth = numberOfRounds * 266;
 
-        // Draw the tournament tree based on the rounds
-        drawTournamentTree(rounds);
+        stage.setMaxWidth(paneWidth);
+        stage.setMaxHeight(paneHeight + TOOLBARHEIGHT);
+        stage.setHeight(paneHeight + TOOLBARHEIGHT);
+        stage.setWidth(paneWidth);
+
+        tournamentPane.setPrefWidth(paneWidth);
+        tournamentPane.setPrefHeight(paneHeight);
+        tournamentPane.setLayoutY(TOOLBARHEIGHT);
+
+        toolBar.setPrefHeight(TOOLBARHEIGHT);
+        toolBar.setLayoutY(0);
+        toolBar.prefWidthProperty().bind(tournamentPane.prefWidthProperty());
+
+//        buttonContainer.setPrefWidth(paneWidth);
     }
 
     private Tournament createMockTournament3() {
         Tournament mockTournament = new Tournament();
         TournamentTree mockTree = new TournamentTree();
+        mockTournament.config.setTournamentMode(new SingleElimination());
 
         Team team1 = new Team("Team 1");
         Team team2 = new Team("Team 2");
@@ -119,6 +160,7 @@ public class TreeUIController extends BaseMainController {
     private Tournament createMockTournament4() {
         Tournament mockTournament = new Tournament();
         TournamentTree mockTree = new TournamentTree();
+        mockTournament.config.setTournamentMode(new SingleElimination());
 
         Team team1 = new Team("Team 1");
         Team team2 = new Team("Team 2");
@@ -136,6 +178,24 @@ public class TreeUIController extends BaseMainController {
         Team team14 = new Team("Team 14");
         Team team15 = new Team("Team 15");
         Team team16 = new Team("Team 16");
+        ArrayList<Team> teams = new ArrayList<>();
+        teams.add(team1);
+        teams.add(team2);
+        teams.add(team3);
+        teams.add(team4);
+        teams.add(team5);
+        teams.add(team6);
+        teams.add(team7);
+        teams.add(team8);
+        teams.add(team9);
+        teams.add(team10);
+        teams.add(team11);
+        teams.add(team12);
+        teams.add(team13);
+        teams.add(team14);
+        teams.add(team15);
+        teams.add(team16);
+        mockTournament.config.setTeams(teams);
 
         Match match1 = new Match(team1, team2);
         Match match2 = new Match(team3, team4);
@@ -208,16 +268,17 @@ public class TreeUIController extends BaseMainController {
         return mockTournament;
     }
 
-    private void drawTournamentTree(ArrayList<ArrayList<Match>> rounds) {
+    private void drawTournamentTree() {
         tournamentPane.getChildren().clear(); // Clear previous contents
+        ArrayList<ArrayList<Match>> rounds = this.tournament.getTournamentTree().getMatches();
 
         Map<Match, double[]> matchPositions = new HashMap<>();
 
-        double centerX = PANEWIDTH / 2;
-        double centerY = PANEHEIGHT / 2;
+        double centerX = paneWidth / 2;
+        double centerY = paneHeight / 2;
 
         int totalRounds = rounds.size();
-        double xSpacing = PANEWIDTH / (2 * rounds.size() - 1);
+        double xSpacing = paneWidth / (2 * rounds.size() - 1);
 
         for (int roundIndex = 0; roundIndex < totalRounds; roundIndex++) {
             List<Match> matches = rounds.get(roundIndex);
@@ -229,7 +290,7 @@ public class TreeUIController extends BaseMainController {
             double xRight = centerX + xDifferencePerRound - BOXWIDTH / 2;
 
             // Calculate vertical spacing between matches
-            double ySpacing = PANEHEIGHT / ((double) matchesInRound / 2);
+            double ySpacing = paneHeight / ((double) matchesInRound / 2);
 
             // Final Round
             if (roundIndex == totalRounds - 1) {
@@ -328,22 +389,147 @@ public class TreeUIController extends BaseMainController {
         }
     }
 
-private void drawMatch(Match match, double x, double y) {
-    VBox matchBox = new VBox();
-    matchBox.setLayoutX(x);
-    matchBox.setLayoutY(y);
-    matchBox.setPrefSize(BOXWIDTH, BOXHEIGHT);
-    matchBox.setStyle("-fx-border-color: black; -fx-alignment: center;");
+    public void updateMatchStatus(){
+        teamStatus.forEach((team, status) -> {
+            if(!team.getName().equals("Nicht zugewiesen")){
+                if(!status) {
+                    observableListTeams.add(team);
+                } else {
+                    observableListTeams.remove(team);
+                }
+            }
+        });
+    }
 
-    Label team1Label = new Label(match.getTeam1() != null ? match.getTeam1().getName() : "TBD");
-    Label team2Label = new Label(match.getTeam2() != null ? match.getTeam2().getName() : "TBD");
-//    ComboBox team1ComboBox = new ComboBox(unassignedTeams);
-//    team1ComboBox.setPlaceholder(team1Label);
-//    ComboBox team2ComboBox = new ComboBox(unassignedTeams);
-//    team1ComboBox.setPlaceholder(team2Label);
+    private void drawMatch(Match match, double x, double y) {
+        VBox matchBox = new VBox();
+        matchBox.setLayoutX(x);
+        matchBox.setLayoutY(y);
+        matchBox.setPrefSize(BOXWIDTH, BOXHEIGHT);
+        matchBox.setStyle("-fx-border-color: black; -fx-alignment: center;");
 
-    matchBox.getChildren().addAll(team1Label, team2Label);
+        Team team1 = match.getTeam1();
+        Team team2 = match.getTeam2();
+
+        if (team1.getName().equals("TBD") || team2.getName().equals("TBD")) {
+            Label team1Label = new Label(team1 != null ? team1.getName() : "TBD");
+            Label team2Label = new Label(team2 != null ? team2.getName() : "TBD");
+            matchBox.getChildren().addAll(team1Label, team2Label);
+        } else {
+            // Team 1 ComboBox
+            ComboBox<Team> team1ComboBox = new ComboBox<>(observableAllTeams);
+            team1ComboBox.setMaxWidth(100);
+            team1ComboBox.setValue(team1);
+            comboBoxTeamMap.put(team1ComboBox, team1);
+            if (!team1.getName().equals("Nicht zugewiesen")) {
+                selectedTeams.add(team1);
+            }
+
+            team1ComboBox.setCellFactory(lv -> new ListCell<Team>() {
+                @Override
+                protected void updateItem(Team item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        setText(null);
+                        setDisable(false);
+                    } else {
+                        setText(item.getName());
+                        boolean isItemSelectedElsewhere = selectedTeams.contains(item) && !item.equals(team1ComboBox.getValue());
+                        setDisable(isItemSelectedElsewhere && !item.getName().equals("Nicht zugewiesen"));
+                    }
+                }
+            });
+
+            team1ComboBox.setButtonCell(new ListCell<Team>() {
+                @Override
+                protected void updateItem(Team item, boolean empty) {
+                    super.updateItem(item, empty);
+                    setText(item == null ? null : item.getName());
+                }
+            });
+
+            team1ComboBox.setOnAction(e -> {
+                Team oldTeam = comboBoxTeamMap.get(team1ComboBox);
+                Team newTeam = team1ComboBox.getValue();
+                if (oldTeam != null && !oldTeam.getName().equals("Nicht zugewiesen")) {
+                    selectedTeams.remove(oldTeam);
+                }
+                if (newTeam != null && !newTeam.getName().equals("Nicht zugewiesen")) {
+                    selectedTeams.add(newTeam);
+                }
+                comboBoxTeamMap.put(team1ComboBox, newTeam);
+                match.setTeam1(newTeam);
+                updateComboBoxDisableStates();
+            });
+
+            // Team 2 ComboBox
+            ComboBox<Team> team2ComboBox = new ComboBox<>(observableAllTeams);
+            team2ComboBox.setMaxWidth(100);
+            team2ComboBox.setValue(team2);
+            comboBoxTeamMap.put(team2ComboBox, team2);
+            if (!team2.getName().equals("Nicht zugewiesen")) {
+                selectedTeams.add(team2);
+            }
+
+            team2ComboBox.setCellFactory(lv -> new ListCell<Team>() {
+                @Override
+                protected void updateItem(Team item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        setText(null);
+                        setDisable(false);
+                    } else {
+                        setText(item.getName());
+                        boolean isItemSelectedElsewhere = selectedTeams.contains(item) && !item.equals(team2ComboBox.getValue());
+                        setDisable(isItemSelectedElsewhere && !item.getName().equals("Nicht zugewiesen"));
+                    }
+                }
+            });
+
+            team2ComboBox.setButtonCell(new ListCell<Team>() {
+                @Override
+                protected void updateItem(Team item, boolean empty) {
+                    super.updateItem(item, empty);
+                    setText(item == null ? null : item.getName());
+                }
+            });
+
+            team2ComboBox.setOnAction(e -> {
+                Team oldTeam = comboBoxTeamMap.get(team2ComboBox);
+                Team newTeam = team2ComboBox.getValue();
+                if (oldTeam != null && !oldTeam.getName().equals("Nicht zugewiesen")) {
+                    selectedTeams.remove(oldTeam);
+                }
+                if (newTeam != null && !newTeam.getName().equals("Nicht zugewiesen")) {
+                    selectedTeams.add(newTeam);
+                }
+                comboBoxTeamMap.put(team2ComboBox, newTeam);
+                match.setTeam2(newTeam);
+                updateComboBoxDisableStates();
+            });
+
+            matchBox.getChildren().addAll(team1ComboBox, team2ComboBox);
+        }
         tournamentPane.getChildren().add(matchBox);
+    }
+
+    private void updateComboBoxDisableStates() {
+        for (ComboBox<Team> comboBox : comboBoxTeamMap.keySet()) {
+            comboBox.setCellFactory(lv -> new ListCell<Team>() {
+                @Override
+                protected void updateItem(Team item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        setText(null);
+                        setDisable(false);
+                    } else {
+                        setText(item.getName());
+                        boolean isItemSelectedElsewhere = selectedTeams.contains(item) && !item.equals(comboBox.getValue());
+                        setDisable(isItemSelectedElsewhere && !item.getName().equals("Nicht zugewiesen"));
+                    }
+                }
+            });
+        }
     }
 
     private void drawLine(double startX, double startY, double endX, double endY) {
@@ -356,14 +542,45 @@ private void drawMatch(Match match, double x, double y) {
     }
 
     public double getPaneWidth(){
-        return this.PANEWIDTH;
+        return this.paneWidth;
     }
 
     public double getPaneHeight(){
-        return this.PANEHEIGHT;
+        return this.paneHeight;
     }
 
     public Pane getTournamentPane() {
         return tournamentPane;
+    }
+
+    public void setStage(Stage stage){
+        this.stage = stage;
+    }
+
+    public void generateNewTree(ActionEvent actionEvent) {
+        tournament.generateTree();
+        this.tournament.config.getTeams().forEach(team -> teamStatus.put(team, true));
+        drawTournamentTree();
+    }
+
+    @FXML
+    void openPlayTournament(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/scoreTreeUI.fxml"));
+            Pane pageRoot = loader.load();
+            ScoreTreeUIController controller = loader.getController();
+
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            controller.setStage(stage);
+            controller.setTournament(tournament);
+            controller.init(tournament);
+
+            stage.getScene().setRoot(pageRoot);
+            stage.setMinWidth(1000);
+            stage.setMinHeight(402);
+            stage.show();
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to load the FXML file.", e);
+        }
     }
 }
