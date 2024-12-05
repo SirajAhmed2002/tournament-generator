@@ -17,7 +17,7 @@
          <font>
             <Font size="11.0" />
          </font></Button>
-      <TextField fx:id="textfieldFile" layoutX="44.0" layoutY="21.0" prefHeight="49.0" prefWidth="191.0" text="Add Filepath..." AnchorPane.leftAnchor="44.0" AnchorPane.topAnchor="21.0" />
+      <TextField fx:id="textfieldFile" layoutX="44.0" layoutY="21.0" prefHeight="49.0" prefWidth="191.0" AnchorPane.leftAnchor="44.0" AnchorPane.topAnchor="21.0" />
       <Button fx:id="searchFileButton" layoutX="255.0" layoutY="21.0" onAction="#searchFile" prefHeight="49.0" prefWidth="147.0" style="-fx-background-color: #5E81AC; -fx-text-fill: #ECEFF4; -fx-font-size: 16px; -fx-padding: 12px 24px; -fx-background-radius: 4;" text="Search File..." AnchorPane.leftAnchor="255.0" AnchorPane.topAnchor="21.0">
          <font>
             <Font size="11.0" />
@@ -29,22 +29,13 @@
             <TableColumn fx:id="columnMode" prefWidth="200.0" text="Tournament Mode" />
         </columns>
       </TableView>
-      <Button fx:id="selectButton" layoutX="477.0" layoutY="342.0" onAction="#selectTournament" prefHeight="49.0" prefWidth="125.0" style="-fx-background-color: #5E81AC; -fx-text-fill: #ECEFF4; -fx-font-size: 16px; -fx-padding: 12px 24px; -fx-background-radius: 4;" text="Select" AnchorPane.bottomAnchor="10.800000000000011" AnchorPane.leftAnchor="477.0">
-         <font>
-            <Font size="11.0" />
-         </font>
-      </Button>
-      <Button fx:id="searchIDButton" layoutX="316.0" layoutY="342.0" onAction="#searchTournamentByID" prefHeight="49.0" prefWidth="154.0" style="-fx-background-color: #5E81AC; -fx-text-fill: #ECEFF4; -fx-font-size: 16px; -fx-padding: 12px 24px; -fx-background-radius: 4;" text="Search by ID" AnchorPane.bottomAnchor="10.800000000000011" AnchorPane.leftAnchor="316.0">
-         <font>
-            <Font size="11.0" />
-         </font>
-      </Button>
-      <Button fx:id="resetButton" layoutX="316.0" layoutY="342.0" onAction="#resetSearch" prefHeight="49.0" prefWidth="154.0" style="-fx-background-color: #5E81AC; -fx-text-fill: #ECEFF4; -fx-font-size: 16px; -fx-padding: 12px 24px; -fx-background-radius: 4;" text="Refresh" visible="false" AnchorPane.bottomAnchor="10.799999999999997" AnchorPane.leftAnchor="316.0">
+      <Button fx:id="selectButton" layoutX="308.0" layoutY="342.0" onAction="#selectTournament" prefHeight="49.0" prefWidth="125.0" style="-fx-background-color: #5E81AC; -fx-text-fill: #ECEFF4; -fx-font-size: 16px; -fx-padding: 12px 24px; -fx-background-radius: 4;" text="Select" AnchorPane.bottomAnchor="10.800000000000011" AnchorPane.leftAnchor="308.0">
          <font>
             <Font size="11.0" />
          </font>
       </Button>
       <Label fx:id="labelAdminID" layoutX="146.0" layoutY="358.0" text="..." AnchorPane.bottomAnchor="26.80000000000001" AnchorPane.leftAnchor="146.0" />
       <Label fx:id="labelAdminID1" layoutX="27.0" layoutY="358.0" text="Current Admin ID :" AnchorPane.bottomAnchor="26.80000000000001" AnchorPane.leftAnchor="27.0" />
+      <Label layoutX="44.0" layoutY="5.0" text="Filepath:" AnchorPane.leftAnchor="44.0" AnchorPane.topAnchor="5.0" />
    </children>
 </AnchorPane>

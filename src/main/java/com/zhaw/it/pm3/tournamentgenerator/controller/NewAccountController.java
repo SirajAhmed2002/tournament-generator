@@ -1,5 +1,6 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
+import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -39,8 +40,14 @@ public class NewAccountController extends BaseMainController{
 
     private SignInController signInController;
 
+    private MainMenuUIController mainMenuUIController;
+
     public void setNewAccountController(SignInController controller){
         this.signInController = controller;
+    }
+
+    public void setMainMenuUIController(MainMenuUIController controller) {
+        this.mainMenuUIController = controller;
     }
 
     @FXML
@@ -57,11 +64,19 @@ public class NewAccountController extends BaseMainController{
             errorLabel.setVisible(true);
         } else{
             if(showConfirmationDialog()){
+                Administrator admin = new Administrator(username);
+                admin.setPassword(password);
+                SignInController.currentAdmin = admin; // Update the currentAdmin
+                SignInController.currentAdminName = username; // Update the currentAdminName
                 cancelButton.setDisable(true);
                 confirmButton.setDisable(true);
                 errorLabel.setStyle("-fx-text-fill: green");
                 errorLabel.setText("Login successful");
                 errorLabel.setVisible(true);
+
+                if (mainMenuUIController != null) {
+                    mainMenuUIController.enableStartTournamentButton();
+                }
 
                 PauseTransition pause = new PauseTransition(Duration.seconds(1));
                 pause.setOnFinished(e -> ((Stage) ((Node) event.getSource()).getScene().getWindow()).close());

@@ -11,16 +11,14 @@ import java.util.ArrayList;
 
 public class Tournament {
 
-    private TournamentTree                  tournamentTree;
+    private TournamentTree tournamentTree;
+    // TODO: private final ScoreKeeper scoreKeeper = new ScoreKeeper(tournamentName);
+    // private final MessageCaster caster = new MessageCaster();
+    // private final ScoreKeeper scoreKeeper = new ScoreKeeper(tournamentName);
+    private final Database db = new Database();
+    private Config config = new Config();
 
-
-    // todo private final ScoreKeeper   scoreKeeper = new ScoreKeeper(tournamentName);
-    //private final MessageCaster             caster = new MessageCaster();
-    //private final ScoreKeeper             scoreKeeper = new ScoreKeeper(tournamentName);
-    private final Database                  db = new Database();
-    public Config                           config = new Config();
-
-    private int                             roundsPlayed = 0;
+    private int roundsPlayed = 0;
 
     public Tournament() {}
 
@@ -31,14 +29,14 @@ public class Tournament {
 
     public void generateTree() {
         System.out.println("Creating Tournament: " + config.getTournamentName() + " with game mode " + config.getTournamentMode());
-        //db.fetchUserPreferences(creatorID) for possible presets in config UI
-        TournamentGenerator tournamentGenerator = new TournamentGenerator(config); //, config);
+        // db.fetchUserPreferences(creatorID) für mögliche Voreinstellungen in der Config-UI
+        TournamentGenerator tournamentGenerator = new TournamentGenerator(config);
         this.tournamentTree = tournamentGenerator.createTournamentTree();
     }
 
-    public void saveTournamentState(){
+    public void saveTournamentState() {
         System.out.println("Attempting to save tournament: " + config.getTournamentName());
-        //db.saveTournamentState(this);
+        // db.saveTournamentState(this);
     }
 
     public void startNextRound() {
@@ -52,7 +50,7 @@ public class Tournament {
                 matches.get(i).setTeam1(winners.get(i * 2));
                 matches.get(i).setTeam2(winners.get(i * 2 + 1));
             }
-            // Notify participants and persist round played if necessary
+            // Teilnehmer benachrichtigen und Runde speichern, falls nötig
         } else {
             throw new IllegalStateException("Round is not finished yet");
         }
@@ -60,7 +58,7 @@ public class Tournament {
 
     public void sendEmail(String email, String message) throws MessagingException {
         String subject = "Tournament Update";
-        MessageCaster messageCaster = new MessageCaster("",""); //put in gmail sender address and app pw
+        MessageCaster messageCaster = new MessageCaster("", ""); // Gmail-Absenderadresse und App-Passwort einfügen
         messageCaster.sendEmail(email, subject, message);
     }
 
@@ -87,6 +85,8 @@ public class Tournament {
     public int getRoundsPlayed() {
         return roundsPlayed;
     }
+
+    public Config getConfig() {
+        return config;
+    }
 }
-
-

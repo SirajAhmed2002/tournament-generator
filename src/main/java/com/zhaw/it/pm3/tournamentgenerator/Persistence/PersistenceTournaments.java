@@ -12,7 +12,8 @@ import java.util.ArrayList;
 
 public class PersistenceTournaments {
     static String filePathJSON = "src/main/resources/tournament.json";
-    public static ArrayList<Tournament> currentTournaments = new ArrayList<>();
+    private static ArrayList<Tournament> currentTournaments = new ArrayList<>();
+    public static  ArrayList<Tournament> creatorIDtournaments = new ArrayList<>();
     public static Tournament selectedTournament;
 
     public static void writeTournamentsToJSON() {
@@ -48,6 +49,25 @@ public class PersistenceTournaments {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public static boolean validateAdminCredentials(String username, String password) {
+        try (Reader reader = new FileReader(filePathJSON)) {
+            Gson gson = new Gson();
+            Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {}.getType();
+            ArrayList<Tournament> allTournaments = gson.fromJson(reader, tournamentListType);
+            for (Tournament tournament : allTournaments) {
+                String storedUsername = tournament.getConfig().getCreatorId();
+                String storedPassword = tournament.getConfig().getPassword();
+                if (username.equals(storedUsername) && password.equals(storedPassword)) {
+                    selectedTournament = tournament;
+                    return true;
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return false;
     }
 
 
@@ -123,8 +143,6 @@ public class PersistenceTournaments {
         return sameGameTournaments;
     }
 
-
-
     public static void main(String[] args) {
         ArrayList<Team> teams = new ArrayList<>();
         teams.add(new Team("Team 1"));
@@ -134,13 +152,27 @@ public class PersistenceTournaments {
         Tournament tournament1 = new Tournament();
         tournament1.config.setTournamentName("Tournament1");
         tournament1.config.setCreatorId("Creator1");
+        tournament1.config.setPassword("password1");
 
         Tournament tournament2 = new Tournament();
         tournament2.config.setTournamentName("Tournament2");
         tournament2.config.setCreatorId("Creator2");
+        tournament2.config.setPassword("password2");
+
+        Tournament tournament3 = new Tournament();
+        tournament3.config.setTournamentName("Tournament3");
+        tournament3.config.setCreatorId("Creator3");
+        tournament3.config.setPassword("password3");
+
+        Tournament tournament4 = new Tournament();
+        tournament3.config.setTournamentName("Tournament4");
+        tournament3.config.setCreatorId("Creator1");
+        tournament3.config.setPassword("password1");
 
         currentTournaments.add(tournament1);
         currentTournaments.add(tournament2);
+        currentTournaments.add(tournament3);
+        currentTournaments.add(tournament4);
 
         writeTournamentsToJSON();
 

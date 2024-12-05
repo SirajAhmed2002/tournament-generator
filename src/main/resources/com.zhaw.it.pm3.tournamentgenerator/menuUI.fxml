@@ -12,7 +12,7 @@
           AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
 
         <!-- Start New Tournament Button -->
-        <Button fx:id="startTournamentButton" onAction="#openTournamentConfig"
+        <Button fx:id="startTournamentButton" disable="true" onAction="#openTournamentConfig"
                 style="-fx-background-color: #5E81AC; -fx-text-fill: #ECEFF4; -fx-font-size: 16px;
                 -fx-padding: 12px 24px; -fx-background-radius: 4;" text="Start New Tournament" />
 
