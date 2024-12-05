@@ -16,8 +16,8 @@ public class TournamentGenerator {
         this.config = config;
     }
 
-    public TournamentTree createTournamentTree(TournamentMode tournamentMode) {
-        return switch (tournamentMode.toString()) {
+    public TournamentTree createTournamentTree() {
+        return switch (config.getTournamentMode().toString()) {
             case "Single Elimination" -> createSingleEliminationTree();
             case "Double Elimination" -> createDoubleEliminationTree();
             case "RoundRobin" -> createRoundRobinTree();
