@@ -10,11 +10,13 @@ public abstract class Person {
     protected UserRights userRights;
     private ObservableList<Player> players;
 
+
     public Person(String name) {
         this.name = name;
         this.players = FXCollections.observableArrayList();
         this.Id = System.currentTimeMillis();
     }
+
 
     public UserRights getUserRights() {
         return userRights;

@@ -2,7 +2,7 @@ package com.zhaw.it.pm3.tournamentgenerator.domain;
 
 
 import com.zhaw.it.pm3.tournamentgenerator.configurations.Config;
-import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.*;
+import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.TournamentMode;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 
 import java.util.ArrayList;
@@ -43,7 +43,7 @@ public class TournamentGenerator {
         for (int i = 0; i < totalParticipants; i += 2) {
             if (firstRoundByes > 0) {
                 Match match = new Match(config.getTeams().get(i), new Team("Bye"));
-                match.playMatch(1,0);
+                match.playMatch(1, 0);
                 firstRound.add(match);
                 firstRoundByes--;
                 i--;
@@ -69,43 +69,50 @@ public class TournamentGenerator {
     }
 
     private TournamentTree createDoubleEliminationTree() {
-        //TODO: Is not working right for odd number of teams
-//        TournamentTree tournamentTreeDoubleElimination = new TournamentTree();
-//        TournamentTree winnerBracketTree = this.createSingleEliminationTree();
-//        ArrayList<ArrayList<Match>> winnerBracketMatches = winnerBracketTree.getMatches();
-//        ArrayList<ArrayList<Match>> loserBracketMatches = new ArrayList<>();
-//
-//        int numTeams = config.getTeams().size();
-//        int totalRounds = winnerBracketMatches.size() - 1;
-//
-//        for (int round = 0; round < totalRounds; round++) {
-//            ArrayList<Match> roundMatches = new ArrayList<>();
-//            int numMatches = (int) Math.ceil(numTeams / Math.pow(2, round + 1)); // Calculate matches per round
-//
-//            for (int i = 0; i < numMatches; i++) {
-//                Match match = new Match(new Team("Loser TBD"), new Team("Loser TBD"));
-//                if (numMatches % 2 != 0 && i == numMatches - 1) {
-//                    match = new Match(new Team("Loser Bye"), new Team("Loser TBD"));
-//                }
-//                roundMatches.add(match);
-//            }
-//            loserBracketMatches.add(roundMatches);
-//        }
-//
-//        ArrayList<Match> finalMatch = new ArrayList<>();
-//        finalMatch.add(new Match());
-//
-//        ArrayList<ArrayList<Match>> combinedMatches = new ArrayList<>();
-//        for (int i = 0; i < loserBracketMatches.size(); i++) {
-//            ArrayList<Match> combinedRound = new ArrayList<>();
-//            combinedRound.addAll(winnerBracketMatches.get(i));
-//            combinedRound.addAll(loserBracketMatches.get(i));
-//            combinedMatches.add(combinedRound);
-//        }
-//        combinedMatches.add(finalMatch);
-//        tournamentTreeDoubleElimination.setParticipants(config.getTeams());
-//        tournamentTreeDoubleElimination.setMatches(combinedMatches);
-        return null;//tournamentTreeDoubleElimination;
+        //TODO: Works for 4,8,16 teams only
+        TournamentTree tournamentTreeDoubleElimination = new TournamentTree();
+        TournamentTree winnerBracketTree = this.createSingleEliminationTree();
+        ArrayList<ArrayList<Match>> winnerBracket = winnerBracketTree.getMatches();
+        ArrayList<ArrayList<Match>> loserBracket = new ArrayList<>();
+
+        //create loser bracket
+        int numLoserBracketRounds = 0;
+        numLoserBracketRounds = switch (this.config.getTeams().size()) {
+            case 4 -> 2;
+            case 8 -> 4;
+            case 16 -> 6;
+            default -> numLoserBracketRounds;
+        };
+
+        for (int i = 0; i < numLoserBracketRounds; i++) {
+            loserBracket.add(new ArrayList<>());
+        }
+        for (int i = 0; i < numLoserBracketRounds; i++) {
+            Match match = new Match(new Team("Loser TBD"), new Team("Loser TBD"));
+            if (i<2){
+                loserBracket.get(numLoserBracketRounds-i-1).add(match);
+            } else if (i<4) {
+                loserBracket.get(numLoserBracketRounds-i-1).add(match);
+                loserBracket.get(numLoserBracketRounds-i-1).add(match);
+            }else {
+                loserBracket.get(numLoserBracketRounds-i-1).add(match);
+                loserBracket.get(numLoserBracketRounds-i-1).add(match);
+                loserBracket.get(numLoserBracketRounds-i-1).add(match);
+                loserBracket.get(numLoserBracketRounds-i-1).add(match);
+            }
+        }
+
+        //add loser bracket to tournament tree
+        tournamentTreeDoubleElimination.setMatches(winnerBracket);
+        tournamentTreeDoubleElimination.getMatches().addAll(loserBracket);
+
+
+        //create final round
+        ArrayList<Match> finalRound = new ArrayList<>();
+        finalRound.add(new Match(new Team("Final TBD"), new Team("Final TBD")));
+        tournamentTreeDoubleElimination.getMatches().add(finalRound);
+        return tournamentTreeDoubleElimination;
+
     }
 
 
@@ -117,4 +124,4 @@ public class TournamentGenerator {
         return null;
     }
 
-    }
+}

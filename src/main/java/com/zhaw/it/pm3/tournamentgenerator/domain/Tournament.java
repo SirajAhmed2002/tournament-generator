@@ -56,11 +56,11 @@ public class Tournament {
         }
     }
 
-    public void sendEmail(String email, String message) throws MessagingException {
-        String subject = "Tournament Update";
-        MessageCaster messageCaster = new MessageCaster("", ""); // Gmail-Absenderadresse und App-Passwort einfügen
-        messageCaster.sendEmail(email, subject, message);
-    }
+//    public void sendEmail(String email, String message) throws MessagingException {
+//        String subject = "Tournament Update";
+//        MessageCaster messageCaster = new MessageCaster("", ""); // Gmail-Absenderadresse und App-Passwort einfügen
+//        messageCaster.sendEmail(email, subject, message);
+//    }
 
     public Leaderboard endTournament() {
         return null;

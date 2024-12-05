@@ -19,6 +19,8 @@ public class AddPlayerController extends BaseMainController {
     @FXML
     private TextField playerName;
     @FXML
+    private TextField playerEmail;
+    @FXML
     private Label errorLabel;
     @FXML
     private Button addPlayerButton;
@@ -32,14 +34,23 @@ public class AddPlayerController extends BaseMainController {
     @FXML
     private void addPlayerToList() {
         String name = playerName.getText();
+        String email = playerEmail.getText();
         if (name == null || name.isEmpty()) {
             errorLabel.setText("Player name cannot be empty");
             errorLabel.setVisible(true);
-        } else if(!name.matches("[a-zA-Z\\s]+")){
+        } else if (!name.matches("[a-zA-Z\\s]+")) {
             errorLabel.setText("Please enter a valid name");
             errorLabel.setVisible(true);
-        } else {
+        } else if (email.isEmpty() || email == null) {
             Player newPlayer = new Player(name);
+            playerAssignmentController.addAvailablePlayer(newPlayer);
+
+            addPlayerButton.getScene().getWindow().hide();
+        } else if (!email.matches("[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}")) {
+            errorLabel.setText("Please enter a valid email address");
+            errorLabel.setVisible(true);
+        } else {
+            Player newPlayer = new Player(name, email);
             playerAssignmentController.addAvailablePlayer(newPlayer);
 
             addPlayerButton.getScene().getWindow().hide();
