@@ -11,10 +11,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.ToolBar;
+import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
@@ -23,10 +20,7 @@ import javafx.scene.shape.Line;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class TreeUIController extends BaseMainController {
 
@@ -55,14 +49,16 @@ public class TreeUIController extends BaseMainController {
 
     private ObservableList<Team> observableListTeams;
     private final HashMap<Team, Boolean> teamStatus = new HashMap<>();
+    private ObservableList<Team> observableAllTeams;
+    private Map<ComboBox<Team>, Team> comboBoxTeamMap = new HashMap<>();
+    private Set<Team> selectedTeams = new HashSet<>();
     private Match finalMatch;
     private Tournament tournament;
     private Stage stage;
 
     public void init(Tournament tournament) {
-            this.tournament = createMockTournament4();
+        this.tournament = createMockTournament4();
 
-        // Check if the Tournament object is not null
         if (this.tournament == null) {
             updateErrorMessage("Tournament data is missing.");
             return;
@@ -73,10 +69,10 @@ public class TreeUIController extends BaseMainController {
 
         this.tournament.config.getTeams().forEach(team -> teamStatus.put(team, true));
 
-        this.observableListTeams = FXCollections.observableList(unassignedTeams);
+        this.observableAllTeams = FXCollections.observableArrayList(this.tournament.config.getTeams());
+        this.observableAllTeams.add(unassigned);
 
         initComponents();
-        // Draw the tournament tree based on the rounds
         drawTournamentTree();
     }
 
@@ -415,32 +411,126 @@ public class TreeUIController extends BaseMainController {
         Team team1 = match.getTeam1();
         Team team2 = match.getTeam2();
 
-        if(team1.getName().equals("TBD")){
+        if (team1.getName().equals("TBD") || team2.getName().equals("TBD")) {
             Label team1Label = new Label(team1 != null ? team1.getName() : "TBD");
             Label team2Label = new Label(team2 != null ? team2.getName() : "TBD");
             matchBox.getChildren().addAll(team1Label, team2Label);
         } else {
-            ComboBox<Team> team1ComboBox = new ComboBox<>(observableListTeams);
+            // Team 1 ComboBox
+            ComboBox<Team> team1ComboBox = new ComboBox<>(observableAllTeams);
             team1ComboBox.setMaxWidth(100);
             team1ComboBox.setValue(team1);
-            //Hier und unten muss irgendwie das alte elemnent in der statusliste auf false gesetzt werden, dann funktionierts
-            team1ComboBox.setOnAction(e -> {
-                teamStatus.put(team1ComboBox.getValue(), true);
-                updateMatchStatus();
+            comboBoxTeamMap.put(team1ComboBox, team1);
+            if (!team1.getName().equals("Nicht zugewiesen")) {
+                selectedTeams.add(team1);
+            }
+
+            team1ComboBox.setCellFactory(lv -> new ListCell<Team>() {
+                @Override
+                protected void updateItem(Team item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        setText(null);
+                        setDisable(false);
+                    } else {
+                        setText(item.getName());
+                        boolean isItemSelectedElsewhere = selectedTeams.contains(item) && !item.equals(team1ComboBox.getValue());
+                        setDisable(isItemSelectedElsewhere && !item.getName().equals("Nicht zugewiesen"));
+                    }
+                }
             });
 
-            ComboBox<Team> team2ComboBox = new ComboBox<>(observableListTeams);
+            team1ComboBox.setButtonCell(new ListCell<Team>() {
+                @Override
+                protected void updateItem(Team item, boolean empty) {
+                    super.updateItem(item, empty);
+                    setText(item == null ? null : item.getName());
+                }
+            });
+
+            team1ComboBox.setOnAction(e -> {
+                Team oldTeam = comboBoxTeamMap.get(team1ComboBox);
+                Team newTeam = team1ComboBox.getValue();
+                if (oldTeam != null && !oldTeam.getName().equals("Nicht zugewiesen")) {
+                    selectedTeams.remove(oldTeam);
+                }
+                if (newTeam != null && !newTeam.getName().equals("Nicht zugewiesen")) {
+                    selectedTeams.add(newTeam);
+                }
+                comboBoxTeamMap.put(team1ComboBox, newTeam);
+                match.setTeam1(newTeam);
+                updateComboBoxDisableStates();
+            });
+
+            // Team 2 ComboBox
+            ComboBox<Team> team2ComboBox = new ComboBox<>(observableAllTeams);
             team2ComboBox.setMaxWidth(100);
             team2ComboBox.setValue(team2);
+            comboBoxTeamMap.put(team2ComboBox, team2);
+            if (!team2.getName().equals("Nicht zugewiesen")) {
+                selectedTeams.add(team2);
+            }
+
+            team2ComboBox.setCellFactory(lv -> new ListCell<Team>() {
+                @Override
+                protected void updateItem(Team item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        setText(null);
+                        setDisable(false);
+                    } else {
+                        setText(item.getName());
+                        boolean isItemSelectedElsewhere = selectedTeams.contains(item) && !item.equals(team2ComboBox.getValue());
+                        setDisable(isItemSelectedElsewhere && !item.getName().equals("Nicht zugewiesen"));
+                    }
+                }
+            });
+
+            team2ComboBox.setButtonCell(new ListCell<Team>() {
+                @Override
+                protected void updateItem(Team item, boolean empty) {
+                    super.updateItem(item, empty);
+                    setText(item == null ? null : item.getName());
+                }
+            });
+
             team2ComboBox.setOnAction(e -> {
-                teamStatus.put(team2ComboBox.getValue(), true);
-                updateMatchStatus();
+                Team oldTeam = comboBoxTeamMap.get(team2ComboBox);
+                Team newTeam = team2ComboBox.getValue();
+                if (oldTeam != null && !oldTeam.getName().equals("Nicht zugewiesen")) {
+                    selectedTeams.remove(oldTeam);
+                }
+                if (newTeam != null && !newTeam.getName().equals("Nicht zugewiesen")) {
+                    selectedTeams.add(newTeam);
+                }
+                comboBoxTeamMap.put(team2ComboBox, newTeam);
+                match.setTeam2(newTeam);
+                updateComboBoxDisableStates();
             });
 
             matchBox.getChildren().addAll(team1ComboBox, team2ComboBox);
         }
         tournamentPane.getChildren().add(matchBox);
+    }
+
+    private void updateComboBoxDisableStates() {
+        for (ComboBox<Team> comboBox : comboBoxTeamMap.keySet()) {
+            comboBox.setCellFactory(lv -> new ListCell<Team>() {
+                @Override
+                protected void updateItem(Team item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        setText(null);
+                        setDisable(false);
+                    } else {
+                        setText(item.getName());
+                        boolean isItemSelectedElsewhere = selectedTeams.contains(item) && !item.equals(comboBox.getValue());
+                        setDisable(isItemSelectedElsewhere && !item.getName().equals("Nicht zugewiesen"));
+                    }
+                }
+            });
         }
+    }
 
     private void drawLine(double startX, double startY, double endX, double endY) {
         Line line = new Line();
