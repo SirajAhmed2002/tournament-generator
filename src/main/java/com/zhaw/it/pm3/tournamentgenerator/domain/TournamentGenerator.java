@@ -63,6 +63,11 @@ public class TournamentGenerator {
             matches.add(nextRound);
             remainingParticipants /= 2;
         }
+        for (int i = 0; i < matches.size()-1; i++) {
+            for (Match match : matches.get(i)) {
+                match.setNextMatch(matches.get(i + 1).get(matches.get(i).indexOf(match) / 2));
+            }
+        }
         tournamentTree.setMatches(matches);
         tournamentTree.setParticipants(config.getTeams());
         return tournamentTree;
