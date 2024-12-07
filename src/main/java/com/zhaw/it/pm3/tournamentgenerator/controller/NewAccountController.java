@@ -48,6 +48,8 @@ public class NewAccountController extends BaseMainController{
 
     private MainMenuUIController mainMenuUIController;
 
+    public static boolean isNewAccountLoginSuccesful = false;
+
     public void setNewAccountController(SignInController controller){
         this.signInController = controller;
     }
@@ -86,9 +88,12 @@ public class NewAccountController extends BaseMainController{
                 errorLabel.setStyle("-fx-text-fill: green");
                 errorLabel.setText("Login successful");
                 errorLabel.setVisible(true);
+                isNewAccountLoginSuccesful = true;
+                SignInController.isLoginSuccessful = false;
 
                 if (mainMenuUIController != null) {
-                    mainMenuUIController.enableStartTournamentButton();
+                    mainMenuUIController.changeStartTournamentButton(false);
+                    mainMenuUIController.changeLoadTournamentButton(true);
                 }
 
                 PauseTransition pause = new PauseTransition(Duration.seconds(1));

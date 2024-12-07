@@ -109,14 +109,18 @@ public class SignInController extends BaseMainController {
     }
 
     private void handleSuccessfulLogin(String username, String password){
-        mainMenuUIController.enableLoadTournamentButton();
-        mainMenuUIController.enableStartTournamentButton();
+        mainMenuUIController.changeLoadTournamentButton(false);
+        mainMenuUIController.changeStartTournamentButton(false);
         cancelButton.setDisable(true);
         confirmButton.setDisable(true);
         noAccountAvailable.setDisable(true);
         errorLabel.setStyle("-fx-text-fill: green");
         errorLabel.setText("Sign In successful");
         errorLabel.setVisible(true);
+
+        isLoginSuccessful = true;
+        NewAccountController.isNewAccountLoginSuccesful = false;
+
         currentAdminName = username;
         currentAdmin = new Administrator(username);
         currentAdmin.setPassword(password);
