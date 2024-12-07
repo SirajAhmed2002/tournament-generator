@@ -27,8 +27,8 @@ public class PersistenceTournamentsTest {
     @Test
     void testAddTournamentToJSON() {
         Tournament tournament = new Tournament();
-        tournament.config.setTournamentName("TestTournament");
-        tournament.config.setCreatorId("TestCreator");
+        tournament.getConfig().setTournamentName("TestTournament");
+        tournament.getConfig().setCreatorId("TestCreator");
 
         PersistenceTournaments.addTournamentToJSON(tournament);
 

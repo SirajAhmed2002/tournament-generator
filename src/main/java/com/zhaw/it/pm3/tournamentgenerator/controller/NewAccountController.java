@@ -27,6 +27,12 @@ public class NewAccountController extends BaseMainController{
     private PasswordField userPasswordField;
 
     @FXML
+    private TextField senderEmailField;
+
+    @FXML
+    private PasswordField appPasswordField;
+
+    @FXML
     private PasswordField userConfirmPasswordField;
 
     @FXML
@@ -41,6 +47,8 @@ public class NewAccountController extends BaseMainController{
     private SignInController signInController;
 
     private MainMenuUIController mainMenuUIController;
+
+    public static boolean isNewAccountLoginSuccesful = false;
 
     public void setNewAccountController(SignInController controller){
         this.signInController = controller;
@@ -62,20 +70,30 @@ public class NewAccountController extends BaseMainController{
         } else if(! password.equals(confirmPassword)){
             errorLabel.setText("Passwords do not match!");
             errorLabel.setVisible(true);
+        } else if (hasEmailAndPassword() && !hasValidEmail()) {
+            errorLabel.setText("Please enter a valid email address");
+            errorLabel.setVisible(true);
         } else{
             if(showConfirmationDialog()){
                 Administrator admin = new Administrator(username);
                 admin.setPassword(password);
                 SignInController.currentAdmin = admin; // Update the currentAdmin
                 SignInController.currentAdminName = username; // Update the currentAdminName
+                if(hasEmailAndPassword()){
+                    admin.setSenderEmail(senderEmailField.getText());
+                    admin.setSenderPassword(appPasswordField.getText());
+                }
                 cancelButton.setDisable(true);
                 confirmButton.setDisable(true);
                 errorLabel.setStyle("-fx-text-fill: green");
                 errorLabel.setText("Login successful");
                 errorLabel.setVisible(true);
+                isNewAccountLoginSuccesful = true;
+                SignInController.isLoginSuccessful = false;
 
                 if (mainMenuUIController != null) {
-                    mainMenuUIController.enableStartTournamentButton();
+                    mainMenuUIController.changeStartTournamentButton(false);
+                    mainMenuUIController.changeLoadTournamentButton(true);
                 }
 
                 PauseTransition pause = new PauseTransition(Duration.seconds(1));
@@ -83,6 +101,14 @@ public class NewAccountController extends BaseMainController{
                 pause.play();
             }
         }
+    }
+
+    private boolean hasEmailAndPassword(){
+        return senderEmailField.getText() != null && !senderEmailField.getText().isEmpty() && appPasswordField.getText() != null && !appPasswordField.getText().isEmpty();
+    }
+
+    private boolean hasValidEmail(){
+        return senderEmailField.getText().matches("[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}");
     }
 
     @FXML
@@ -105,5 +131,7 @@ public class NewAccountController extends BaseMainController{
             showErrorDialog("Error loading the UI", e.getMessage());
         }
     }
+
+
 
 }

@@ -2,7 +2,7 @@ package com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes;
 
 public class DoubleElimination extends TournamentMode {
     @Override public String toString(){
-        return "DoubleElimination";
+        return "Double Elimination";
     }
 //    @Override
 //    public void playNextRound(ArrayList<Participant> participants, ArrayList<Match> parties) {
