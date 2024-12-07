@@ -20,7 +20,8 @@ public class Tournament {
 
     private int roundsPlayed = 0;
 
-    public Tournament() {}
+    public Tournament() {
+    }
 
     public Tournament(String id, String name) {
         config.setCreatorId(id);

@@ -100,8 +100,7 @@ public class ScoreTreeUIController extends BaseMainController {
         connectMatches(rounds, matchPositions, centerX);
     }
 
-    private void drawRounds(ArrayList<ArrayList<Match>> rounds, Map<Match, double[]> matchPositions,
-                            double centerX, double centerY, int totalRounds, double xSpacing) {
+    private void drawRounds(ArrayList<ArrayList<Match>> rounds, Map<Match, double[]> matchPositions, double centerX, double centerY, int totalRounds, double xSpacing) {
         for (int roundIndex = 0; roundIndex < totalRounds; roundIndex++) {
             List<Match> matches = rounds.get(roundIndex);
             int matchesInRound = matches.size();
@@ -133,8 +132,7 @@ public class ScoreTreeUIController extends BaseMainController {
         this.finalMatch = finalMatch;
     }
 
-    private void drawLeftMatches(List<Match> matches, Map<Match, double[]> matchPositions,
-                                 double xLeft, double ySpacing, int matchesInRound) {
+    private void drawLeftMatches(List<Match> matches, Map<Match, double[]> matchPositions, double xLeft, double ySpacing, int matchesInRound) {
         for (int matchIndex = 0; matchIndex < matchesInRound / 2; matchIndex++) {
             Match match = matches.get(matchIndex);
             double y = (-ySpacing / 2) + ySpacing * (matchIndex + 1);
@@ -144,8 +142,7 @@ public class ScoreTreeUIController extends BaseMainController {
         }
     }
 
-    private void drawRightMatches(List<Match> matches, Map<Match, double[]> matchPositions,
-                                  double xRight, double ySpacing, int matchesInRound) {
+    private void drawRightMatches(List<Match> matches, Map<Match, double[]> matchPositions, double xRight, double ySpacing, int matchesInRound) {
         for (int matchIndex = matchesInRound / 2; matchIndex < matchesInRound; matchIndex++) {
             Match match = matches.get(matchIndex);
             double y = (-ySpacing / 2) + ySpacing * ((matchIndex - (double) matchesInRound / 2) + 1);
@@ -356,10 +353,8 @@ public class ScoreTreeUIController extends BaseMainController {
                         }
                     }
 
-                    replaceTextFieldWithLabel(team1ScoreField, String.valueOf(team1Score),
-                            "score1-" + match.hashCode(), match.getTeam1().getName());
-                    replaceTextFieldWithLabel(team2ScoreField, String.valueOf(team2Score),
-                            "score2-" + match.hashCode(), match.getTeam2().getName());
+                    replaceTextFieldWithLabel(team1ScoreField, String.valueOf(team1Score), "score1-" + match.hashCode(), match.getTeam1().getName());
+                    replaceTextFieldWithLabel(team2ScoreField, String.valueOf(team2Score), "score2-" + match.hashCode(), match.getTeam2().getName());
                 } catch (NumberFormatException e) {
                     updateErrorMessage("Invalid score input. Please enter valid numbers.");
                     return;
@@ -447,8 +442,7 @@ public class ScoreTreeUIController extends BaseMainController {
         team2Box.setAlignment(Pos.CENTER);
 
         // Only add text fields if both teams are present and not "TBD"
-        if (match.getTeam1() != null && match.getTeam2() != null &&
-                !"TBD".equals(match.getTeam1().getName()) && !"TBD".equals(match.getTeam2().getName())) {
+        if (match.getTeam1() != null && match.getTeam2() != null && !"TBD".equals(match.getTeam1().getName()) && !"TBD".equals(match.getTeam2().getName())) {
             if (match.isPlayed()) {
                 // If the match has been played, show the result
                 Label team1ScoreLabel = new Label(String.valueOf(match.getTeam1Score()));

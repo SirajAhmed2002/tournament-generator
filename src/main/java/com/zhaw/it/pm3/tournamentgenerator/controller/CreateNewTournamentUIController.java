@@ -81,8 +81,6 @@ public class CreateNewTournamentUIController {
     }
 
 
-
-
     public void setAdminLabel(String adminName) {
         creatorIdLabel.setText(adminName);
     }

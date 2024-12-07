@@ -54,35 +54,34 @@ public class SignInController extends BaseMainController {
     private MainMenuUIController mainMenuUIController;
 
 
-    public void setSignInController(MainMenuUIController controller){
+    public void setSignInController(MainMenuUIController controller) {
         this.mainMenuUIController = controller;
     }
 
 
-
     @FXML
-    private void confirmUser(ActionEvent event){
+    private void confirmUser(ActionEvent event) {
         String username = usernameTextField.getText();
         String password = userPasswordField.getText();
 
-        if(isInputValid(username, password)){
-            if(PersistenceTournaments.validateAdminCredentials(username, password)){
+        if (isInputValid(username, password)) {
+            if (PersistenceTournaments.validateAdminCredentials(username, password)) {
                 handleSuccessfulLogin(username, password);
                 closeStageAfterDelay(event);
-            } else{
+            } else {
                 showError("Invalid username or password");
             }
-        } else{
+        } else {
             showError("Please enter a valid username and password");
         }
     }
 
     @FXML
-    private void openNewAccountUI(){
+    private void openNewAccountUI() {
         Stage oldStage = (Stage) noAccountAvailable.getScene().getWindow();
         oldStage.close();
 
-        try{
+        try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/NewAccountUI.fxml"));
             Parent loginUIParent = loader.load();
 
@@ -93,22 +92,22 @@ public class SignInController extends BaseMainController {
             Stage stage = new Stage();
             stage.setScene(new Scene(loginUIParent));
             stage.show();
-        } catch(IOException e){
+        } catch (IOException e) {
             e.printStackTrace();
             showErrorDialog("Error loading the UI", e.getMessage());
         }
     }
 
     @FXML
-    private void backToMainMenu(ActionEvent event){
+    private void backToMainMenu(ActionEvent event) {
         ((Stage) ((Node) event.getSource()).getScene().getWindow()).close();
     }
 
-    private boolean isInputValid(String username, String password){
-        return username!=null && ! username.isEmpty() && password!=null && ! password.isEmpty();
+    private boolean isInputValid(String username, String password) {
+        return username != null && !username.isEmpty() && password != null && !password.isEmpty();
     }
 
-    private void handleSuccessfulLogin(String username, String password){
+    private void handleSuccessfulLogin(String username, String password) {
         mainMenuUIController.enableLoadTournamentButton();
         mainMenuUIController.enableStartTournamentButton();
         cancelButton.setDisable(true);
@@ -125,13 +124,13 @@ public class SignInController extends BaseMainController {
         PersistenceTournaments.selectedTournament.getConfig().setPassword(password);
     }
 
-    private void closeStageAfterDelay(ActionEvent event){
+    private void closeStageAfterDelay(ActionEvent event) {
         PauseTransition pause = new PauseTransition(Duration.seconds(1));
         pause.setOnFinished(e -> ((Stage) ((Node) event.getSource()).getScene().getWindow()).close());
         pause.play();
     }
 
-    private void showError(String message){
+    private void showError(String message) {
         errorLabel.setText(message);
         errorLabel.setVisible(true);
     }

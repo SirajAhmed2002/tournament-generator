@@ -18,7 +18,7 @@ import javafx.util.Duration;
 import java.io.IOException;
 
 
-public class NewAccountController extends BaseMainController{
+public class NewAccountController extends BaseMainController {
 
     @FXML
     private TextField usernameTextField;
@@ -48,7 +48,7 @@ public class NewAccountController extends BaseMainController{
 
     private MainMenuUIController mainMenuUIController;
 
-    public void setNewAccountController(SignInController controller){
+    public void setNewAccountController(SignInController controller) {
         this.signInController = controller;
     }
 
@@ -57,27 +57,27 @@ public class NewAccountController extends BaseMainController{
     }
 
     @FXML
-    private void confirmLoginUser(ActionEvent event){
+    private void confirmLoginUser(ActionEvent event) {
         String username = usernameTextField.getText();
         String password = userPasswordField.getText();
         String confirmPassword = userConfirmPasswordField.getText();
 
-        if((username==null || username.isEmpty()) || (password==null || password.isEmpty()) || (confirmPassword==null || confirmPassword.isEmpty())){
+        if ((username == null || username.isEmpty()) || (password == null || password.isEmpty()) || (confirmPassword == null || confirmPassword.isEmpty())) {
             errorLabel.setText("Please enter a valid username and password");
             errorLabel.setVisible(true);
-        } else if(! password.equals(confirmPassword)){
+        } else if (!password.equals(confirmPassword)) {
             errorLabel.setText("Passwords do not match!");
             errorLabel.setVisible(true);
         } else if (hasEmailAndPassword() && !hasValidEmail()) {
             errorLabel.setText("Please enter a valid email address");
             errorLabel.setVisible(true);
-        } else{
-            if(showConfirmationDialog()){
+        } else {
+            if (showConfirmationDialog()) {
                 Administrator admin = new Administrator(username);
                 admin.setPassword(password);
                 SignInController.currentAdmin = admin; // Update the currentAdmin
                 SignInController.currentAdminName = username; // Update the currentAdminName
-                if(hasEmailAndPassword()){
+                if (hasEmailAndPassword()) {
                     admin.setSenderEmail(senderEmailField.getText());
                     admin.setSenderPassword(appPasswordField.getText());
                 }
@@ -98,20 +98,20 @@ public class NewAccountController extends BaseMainController{
         }
     }
 
-    private boolean hasEmailAndPassword(){
+    private boolean hasEmailAndPassword() {
         return senderEmailField.getText() != null && !senderEmailField.getText().isEmpty() && appPasswordField.getText() != null && !appPasswordField.getText().isEmpty();
     }
 
-    private boolean hasValidEmail(){
+    private boolean hasValidEmail() {
         return senderEmailField.getText().matches("[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}");
     }
 
     @FXML
-    private void backToSignInUI(ActionEvent event){
+    private void backToSignInUI(ActionEvent event) {
         Stage oldStage = (Stage) cancelButton.getScene().getWindow();
         oldStage.close();
 
-        try{
+        try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/SignInUI.fxml"));
             Parent signInUIParent = loader.load();
 
@@ -121,12 +121,11 @@ public class NewAccountController extends BaseMainController{
             Stage stage = new Stage();
             stage.setScene(new Scene(signInUIParent));
             stage.show();
-        } catch(IOException e){
+        } catch (IOException e) {
             e.printStackTrace();
             showErrorDialog("Error loading the UI", e.getMessage());
         }
     }
-
 
 
 }

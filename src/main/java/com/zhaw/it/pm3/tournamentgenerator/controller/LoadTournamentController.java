@@ -96,25 +96,25 @@ public class LoadTournamentController {
     @FXML
     void returnToMenu(ActionEvent event) {
 
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/menuUI.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/menuUI.fxml"));
 
-            try {
-                Pane pageRoot = loader.load();
-                Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-                stage.getScene().setRoot(pageRoot);
-                stage.setMaxWidth(600);
-                stage.setMinHeight(400);
-                stage.show();
+        try {
+            Pane pageRoot = loader.load();
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.getScene().setRoot(pageRoot);
+            stage.setMaxWidth(600);
+            stage.setMinHeight(400);
+            stage.show();
 
-                LoadTournamentController loadTournamentController = loader.getController();
-                loadTournamentController.setLabelAdminID(SignInController.currentAdminName);
-                if (SignInController.isLoginSuccessful) {
-                    MainMenuUIController mainMenuUIController = loader.getController();
-                    mainMenuUIController.enableLoadTournamentButton();
-                }
-            } catch (IOException e) {
-                throw new RuntimeException(e);
+            LoadTournamentController loadTournamentController = loader.getController();
+            loadTournamentController.setLabelAdminID(SignInController.currentAdminName);
+            if (SignInController.isLoginSuccessful) {
+                MainMenuUIController mainMenuUIController = loader.getController();
+                mainMenuUIController.enableLoadTournamentButton();
             }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML

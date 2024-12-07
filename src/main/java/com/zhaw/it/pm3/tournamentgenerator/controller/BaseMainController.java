@@ -19,22 +19,22 @@ public abstract class BaseMainController {
     @FXML
     private TextArea errorTextArea;
 
-    public BaseMainController(){
+    public BaseMainController() {
         errorTextArea = new TextArea();
     }
 
-    public void updateErrorMessage(String errorMessage){
+    public void updateErrorMessage(String errorMessage) {
         errorTextArea.setText(errorMessage);
     }
 
 
     @FXML
     protected static void openNextPage(FXMLLoader loader, ActionEvent actionEvent, Pane pageRoot) {
-            Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-            stage.getScene().setRoot(pageRoot);
-            stage.setHeight(pageRoot.getPrefHeight());
-            stage.setWidth(pageRoot.getPrefWidth());
-            stage.show();
+        Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+        stage.getScene().setRoot(pageRoot);
+        stage.setHeight(pageRoot.getPrefHeight());
+        stage.setWidth(pageRoot.getPrefWidth());
+        stage.show();
     }
 
     @FXML
@@ -74,7 +74,7 @@ public abstract class BaseMainController {
         return result.isPresent() && result.get() == ButtonType.OK;
     }
 
-    protected void showErrorDialog(String header, String content){
+    protected void showErrorDialog(String header, String content) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Error");
         alert.setHeaderText(header);

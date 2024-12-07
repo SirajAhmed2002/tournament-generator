@@ -19,6 +19,7 @@ public abstract class TournamentMode {
     public void playNextRound(TournamentTree tournamentTree, int round) {
         // to be implemented by the subclasses
     }
+
     public void setModeName(String modeName) {
         this.modeName = modeName;
     }

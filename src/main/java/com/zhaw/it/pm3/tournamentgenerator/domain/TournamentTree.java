@@ -75,14 +75,6 @@ public class TournamentTree {
         return matches.get(round).size();
     }
 
-    public ArrayList<Team> getParticipantsForRound(int round) {
-        ArrayList<Team> participants = new ArrayList<>();
-        for (Match match : matches.get(round)) {
-            participants.add(match.getTeam1());
-            participants.add(match.getTeam2());
-        }
-        return participants;
-    }
 
     public ArrayList<Match> getMatchesForParticipant(Team participant) {
         ArrayList<Match> participantMatches = new ArrayList<>();

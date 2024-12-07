@@ -1,15 +1,14 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
+
 import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.DoubleElimination;
 import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.SingleElimination;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Match;
-import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
-import com.zhaw.it.pm3.tournamentgenerator.persons.Player;
-import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
 import com.zhaw.it.pm3.tournamentgenerator.domain.TournamentTree;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import com.zhaw.it.pm3.tournamentgenerator.services.MessageCaster;
 import javafx.collections.FXCollections;
-import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -25,7 +24,6 @@ import javafx.stage.Stage;
 
 import javax.mail.MessagingException;
 import java.io.IOException;
-import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.*;
 
@@ -88,6 +86,7 @@ public class TreeUIController extends BaseMainController {
     public void updateTeams(){
         int i = 0;
     }
+
     public void initComponents(){
         int numberOfRounds = this.tournament.getTournamentTree().getNumberOfRounds();
 
