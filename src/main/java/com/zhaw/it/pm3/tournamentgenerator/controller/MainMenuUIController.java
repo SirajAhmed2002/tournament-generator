@@ -85,11 +85,16 @@ public class MainMenuUIController extends BaseMainController {
             Pane pageRoot = loader.load();
             TreeUIController controller = loader.getController();
             // Todo pass tournament correctly
-            controller.init(null);
+
             pageRoot.setPrefHeight(controller.getPaneHeight());
             pageRoot.setPrefWidth(controller.getPaneWidth());
-            openNextPage(loader, actionEvent, pageRoot);
 
+            //Done manually here, to pass stage reference to controller
+            Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+            controller.setStage(stage);
+            stage.getScene().setRoot(pageRoot);
+            controller.init(null);
+            stage.show();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
