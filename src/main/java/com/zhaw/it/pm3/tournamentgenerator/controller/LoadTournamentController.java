@@ -1,7 +1,7 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
-import com.zhaw.it.pm3.tournamentgenerator.persistence.PersistenceTournaments;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
+import com.zhaw.it.pm3.tournamentgenerator.persistence.PersistenceTournaments;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;

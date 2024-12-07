@@ -134,4 +134,20 @@ public class MainMenuUIController extends BaseMainController {
             throw new RuntimeException(e);
         }
     }
+
+    @FXML
+    void openWinnerPodestUI(ActionEvent event) {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/finalWinnerPodestUI.fxml"));
+        try {
+            Pane pageRoot = loader.load();
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.getScene().setRoot(pageRoot);
+            stage.setMinWidth(664);
+            stage.setMinHeight(400);
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            throw new RuntimeException("Fehler beim Laden der FXML-Datei: " + e.getMessage(), e);
+        }
+    }
 }

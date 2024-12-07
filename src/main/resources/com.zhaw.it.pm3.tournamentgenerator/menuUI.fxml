@@ -19,6 +19,8 @@
 
         <!-- Sign In Button -->
         <Button fx:id="signInButton" onAction="#openSignInUI" prefHeight="21.0" prefWidth="112.0" style="-fx-background-color: black; -fx-text-fill: #ECEFF4; -fx-font-size: 16px;                  -fx-padding: 12px 24px; -fx-background-radius: 4;" text="Sign in" />
+   
+       <Button fx:id="winnersButton" mnemonicParsing="false" onAction="#openWinnerPodestUI" text="Winners" />
       <Label fx:id="welcomeAccountLabel" text="Welcome" textAlignment="CENTER" visible="false">
          <font>
             <Font name="System Bold" size="18.0" />
