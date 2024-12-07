@@ -28,9 +28,6 @@ public class MainMenuUIController extends BaseMainController {
     private Button startTournamentButton;
 
     @FXML
-    private Button winnersButton;
-
-    @FXML
     private Label welcomeAccountLabel;
 
     @FXML
@@ -135,22 +132,6 @@ public class MainMenuUIController extends BaseMainController {
             loadTournamentController.setLabelAdminID(SignInController.currentAdminName);
         } catch (IOException e) {
             throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    void openWinnerPodestUI(ActionEvent event) {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/finalWinnerPodestUI.fxml"));
-        try {
-            Pane pageRoot = loader.load();
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.getScene().setRoot(pageRoot);
-            stage.setMinWidth(664);
-            stage.setMinHeight(400);
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-            throw new RuntimeException("Fehler beim Laden der FXML-Datei: " + e.getMessage(), e);
         }
     }
 }
