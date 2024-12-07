@@ -97,7 +97,7 @@ public class LoadTournamentController {
 
                 if (SignInController.isLoginSuccessful) {
                     MainMenuUIController mainMenuUIController = loader.getController();
-                    mainMenuUIController.enableLoadTournamentButton();
+                    mainMenuUIController.changeLoadTournamentButton(true);
                 }
             } catch (IOException e) {
                 throw new RuntimeException(e);
