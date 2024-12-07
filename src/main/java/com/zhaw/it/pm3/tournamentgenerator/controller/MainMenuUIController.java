@@ -119,7 +119,8 @@ public class MainMenuUIController extends BaseMainController {
             stage.setMinHeight(400);
             stage.show();
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
+            throw new RuntimeException("Fehler beim Laden der FXML-Datei: " + e.getMessage(), e);
         }
     }
 }

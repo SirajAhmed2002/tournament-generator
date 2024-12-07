@@ -1,7 +1,7 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
-import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import com.zhaw.it.pm3.tournamentgenerator.persons.RankedTeam;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import com.zhaw.it.pm3.tournamentgenerator.services.ScoreKeeper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -14,6 +14,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
 import javafx.scene.text.Text;
+import javafx.scene.text.TextAlignment;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -24,19 +25,19 @@ import static com.zhaw.it.pm3.tournamentgenerator.controller.BaseMainController.
 public class WinnerPodestController {
 
     @FXML
-    private TableView<RankedTeam> tableViewRanking;
-
-    @FXML
-    private TableColumn<RankedTeam, Integer> columnRank;
-
-    @FXML
-    private TableColumn<RankedTeam, String> columnTeam;
+    private TableColumn<RankedTeam, Object> columnRank;
 
     @FXML
     private TableColumn<RankedTeam, Integer> columnScore;
 
     @FXML
+    private TableColumn<RankedTeam, String> columnTeam;
+
+    @FXML
     private Button returnButton;
+
+    @FXML
+    private TableView<RankedTeam> tableViewRanking;
 
     @FXML
     private Text textFirstPlace;
@@ -47,7 +48,8 @@ public class WinnerPodestController {
     @FXML
     private Text textThirdPlace;
 
-    private ObservableList<RankedTeam> allData = FXCollections.observableArrayList();
+
+    private final ObservableList<RankedTeam> allData = FXCollections.observableArrayList();
     private HashMap<Team, Integer> top3Teams = new HashMap<>();
 
     @FXML
@@ -77,7 +79,7 @@ public class WinnerPodestController {
         if (!ScoreKeeper.allTeams.isEmpty()) {
             ScoreKeeper.sortAndRank();
 
-            columnRank.setCellValueFactory(new PropertyValueFactory<>("rank"));
+            columnRank.setCellValueFactory(new PropertyValueFactory<RankedTeam, Object>("rank"));
             columnTeam.setCellValueFactory(new PropertyValueFactory<>("teamName"));
             columnScore.setCellValueFactory(new PropertyValueFactory<>("points"));
 
@@ -126,8 +128,11 @@ public class WinnerPodestController {
             }
 
             textFirstPlace.setText(firstPlace.toString());
+            textFirstPlace.setTextAlignment(TextAlignment.CENTER);
             textSecondPlace.setText(secondPlace.toString());
+            textSecondPlace.setTextAlignment(TextAlignment.CENTER);
             textThirdPlace.setText(thirdPlace.toString());
+            textThirdPlace.setTextAlignment(TextAlignment.CENTER);
         }
     }
 
@@ -147,6 +152,7 @@ public class WinnerPodestController {
             throw new RuntimeException(e);
         }
     }
+
 
     private void convertRankingToObservableList() {
         for (Map.Entry<Team, Integer> entry : ScoreKeeper.ranking.entrySet()) {

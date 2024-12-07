@@ -1,4 +1,4 @@
-package com.zhaw.it.pm3.tournamentgenerator.persistence;
+package com.zhaw.it.pm3.tournamentgenerator.Persistence;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
@@ -48,6 +48,25 @@ public class PersistenceTournaments {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public static boolean validateAdminCredentials(String username, String password) {
+        try (Reader reader = new FileReader(filePathJSON)) {
+            Gson gson = new Gson();
+            Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {}.getType();
+            ArrayList<Tournament> allTournaments = gson.fromJson(reader, tournamentListType);
+            for (Tournament tournament : allTournaments) {
+                String storedUsername = tournament.getConfig().getCreatorId();
+                String storedPassword = tournament.getConfig().getPassword();
+                if (username.equals(storedUsername) && password.equals(storedPassword)) {
+                    selectedTournament = tournament;
+                    return true;
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return false;
     }
 
 
