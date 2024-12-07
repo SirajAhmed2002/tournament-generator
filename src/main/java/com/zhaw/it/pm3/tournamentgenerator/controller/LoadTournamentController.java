@@ -66,6 +66,7 @@ public class LoadTournamentController {
     private ObservableList<Tournament> tournamentList = FXCollections.observableArrayList();
     private String initialFilePath = System.getProperty("user.dir") + File.separator + "src" + File.separator + "main" + File.separator + "resources";
 
+
     @FXML
     void loadJSONFile(ActionEvent event) {
         readFilepath = textfieldFile.getText();
@@ -92,7 +93,6 @@ public class LoadTournamentController {
 
     @FXML
     void returnToMenu(ActionEvent event) {
-
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/menuUI.fxml"));
 
             try {
