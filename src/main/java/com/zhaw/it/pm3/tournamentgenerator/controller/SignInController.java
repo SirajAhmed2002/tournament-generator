@@ -1,6 +1,6 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
-import com.zhaw.it.pm3.tournamentgenerator.Persistence.PersistenceTournaments;
+import com.zhaw.it.pm3.tournamentgenerator.persistence.PersistenceTournaments;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
