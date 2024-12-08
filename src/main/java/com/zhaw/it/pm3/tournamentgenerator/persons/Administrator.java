@@ -1,4 +1,5 @@
 package com.zhaw.it.pm3.tournamentgenerator.persons;
+
 import com.zhaw.it.pm3.tournamentgenerator.persons.Person;
 import com.zhaw.it.pm3.tournamentgenerator.persons.UserRights;
 
@@ -10,32 +11,32 @@ public class Administrator extends Person {
 
     private String password;
 
-    public Administrator(String name){
+    public Administrator(String name) {
         super(name);
         userRights = UserRights.ADMIN;
     }
 
-    public String getSenderEmail(){
+    public String getSenderEmail() {
         return SenderEmail;
     }
 
-    public void setSenderEmail(String SenderEmail){
+    public void setSenderEmail(String SenderEmail) {
         this.SenderEmail = SenderEmail;
     }
 
-    public String getSenderPassword(){
+    public String getSenderPassword() {
         return SenderPassword;
     }
 
-    public void setSenderPassword(String SenderPassword){
+    public void setSenderPassword(String SenderPassword) {
         this.SenderPassword = SenderPassword;
     }
 
-    public String getPassword(){
+    public String getPassword() {
         return password;
     }
 
-    public void setPassword(String password){
+    public void setPassword(String password) {
         this.password = password;
     }
 

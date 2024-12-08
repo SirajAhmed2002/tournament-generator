@@ -1,5 +1,6 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
+import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
 import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.*;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Player;
@@ -29,6 +30,8 @@ public class CreateNewTournamentUIController {
 
     @FXML
     private TextField tournamentNameTextField;
+
+    private Administrator admin;
 
     private DataModel dataModel;
 
@@ -205,6 +208,10 @@ public class CreateNewTournamentUIController {
 
     public void setAdminLabel(String adminName) {
         creatorIdLabel.setText(adminName);
+    }
+
+    public void setAdmin(Administrator currentAdmin) {
+        this.admin = currentAdmin;
     }
 
     @FXML

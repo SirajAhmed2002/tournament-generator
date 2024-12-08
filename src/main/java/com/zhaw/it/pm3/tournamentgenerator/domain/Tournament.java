@@ -20,7 +20,8 @@ public class Tournament {
 
     private int roundsPlayed = 0;
 
-    public Tournament() {}
+    public Tournament() {
+    }
 
     public Tournament(String id, String name) {
         config.setCreatorId(id);
@@ -54,29 +55,20 @@ public class Tournament {
     }
 
     public void startNextRound() {
-        if (roundsPlayed >= tournamentTree.getNumberOfRounds()) {
+        if (tournamentTree.getMatches().getLast().get(0).getTeam1().getName() != "TBD") {
             endTournament();
         } else if (tournamentTree.isRoundFinished(roundsPlayed)) {
             roundsPlayed++;
-            ArrayList<Team> winners = tournamentTree.getWinnersForRound(roundsPlayed - 1);
-            ArrayList<Match> matches = tournamentTree.getMatchesForRound(roundsPlayed);
-            for (int i = 0; i < matches.size(); i++) {
-                matches.get(i).setTeam1(winners.get(i * 2));
-                matches.get(i).setTeam2(winners.get(i * 2 + 1));
-            }
+            config.getTournamentMode().playNextRound(tournamentTree, roundsPlayed);
             // Teilnehmer benachrichtigen und Runde speichern, falls nötig
         } else {
             throw new IllegalStateException("Round is not finished yet");
         }
     }
 
-//    public void sendEmail(String email, String message) throws MessagingException {
-//        String subject = "Tournament Update";
-//        MessageCaster messageCaster = new MessageCaster("", ""); // Gmail-Absenderadresse und App-Passwort einfügen
-//        messageCaster.sendEmail(email, subject, message);
-//    }
 
     public Leaderboard endTournament() {
+        System.out.println("Tournament " + config.getTournamentName() + " has ended.");
         return null;
     }
 

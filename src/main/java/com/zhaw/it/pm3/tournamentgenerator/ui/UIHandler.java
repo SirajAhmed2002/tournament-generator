@@ -24,7 +24,7 @@ public class UIHandler extends Application {
     }
 
     private void mainWindow(Stage stage) {
-        try{
+        try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("menuUI.fxml"));
             Pane rootNode = loader.load();
 
