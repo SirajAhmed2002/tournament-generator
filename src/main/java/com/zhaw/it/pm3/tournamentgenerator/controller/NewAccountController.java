@@ -80,6 +80,7 @@ public class NewAccountController extends BaseMainController{
                 Administrator admin = new Administrator(username);
                 admin.setPassword(password);
                 DataModel.getInstance().setCreatorId(username);
+                UserDataManager.addOrUpdateUser(admin);
                 SignInController.currentAdmin = admin; // Update the currentAdmin
                 SignInController.currentAdminName = username; // Update the currentAdminName
                 if(hasEmailAndPassword()){
