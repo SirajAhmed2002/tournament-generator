@@ -407,8 +407,6 @@ public class ScoreTreeUIController extends BaseMainController{
 
             // Check if the final match is played
             if (this.finalMatch.isPlayed()) {
-                // Show a message and switch to a new FXML
-                showCompletionMessage();
                 podestButton.setDisable(false);
                 for (int i = 0; i < sortedList.size(); i++) {
                     rankedTeams.put(sortedList.get(i), i + 1);
@@ -528,11 +526,6 @@ public class ScoreTreeUIController extends BaseMainController{
         }
 
         matchBox.getChildren().addAll(team1Box, team2Box);
-    }
-
-    private void showCompletionMessage(){
-        warningLabel.setText("The tournament is complete!");
-        warningLabel.setVisible(true);
     }
 
     public ArrayList<Team> getSortedList(){
