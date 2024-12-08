@@ -19,9 +19,6 @@ import java.io.IOException;
 public class MainMenuUIController extends BaseMainController {
 
     @FXML
-    private Button exitButton;
-
-    @FXML
     private Button loadTournamentButton;
 
     @FXML

@@ -1,21 +1,12 @@
 package com.zhaw.it.pm3.tournamentgenerator.domain;
 
 import com.zhaw.it.pm3.tournamentgenerator.configurations.Config;
-import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
-import com.zhaw.it.pm3.tournamentgenerator.services.Database;
-import com.zhaw.it.pm3.tournamentgenerator.services.MessageCaster;
 import com.zhaw.it.pm3.tournamentgenerator.ui.Leaderboard;
 
-import javax.mail.MessagingException;
-import java.util.ArrayList;
 
 public class Tournament {
 
     private TournamentTree tournamentTree;
-    // TODO: private final ScoreKeeper scoreKeeper = new ScoreKeeper(tournamentName);
-    // private final MessageCaster caster = new MessageCaster();
-    // private final ScoreKeeper scoreKeeper = new ScoreKeeper(tournamentName);
-    private final Database db = new Database();
     private Config config = new Config();
 
     private int roundsPlayed = 0;
@@ -47,11 +38,6 @@ public class Tournament {
         if (tournamentTree == null) {
             throw new IllegalStateException("Failed to generate the tournament tree.");
         }
-    }
-
-    public void saveTournamentState() {
-        System.out.println("Attempting to save tournament: " + config.getTournamentName());
-        // db.saveTournamentState(this);
     }
 
     public void startNextRound() {

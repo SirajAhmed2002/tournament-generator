@@ -59,12 +59,7 @@ public class LoadTournamentController {
 
     private Administrator admin;
 
-    /*
-        private final ObservableList<Tournament> tournamentList = FXCollections.observableArrayList(
-                new Tournament("1", "Tournament 1"),
-                new Tournament("2", "Tournament 2"),
-                new Tournament("3", "Tournament 3")
-        );*/
+
     public String readFilepath;
     private ObservableList<Tournament> tournamentList = FXCollections.observableArrayList();
     private String initialFilePath = System.getProperty("user.dir") + File.separator + "src" + File.separator + "main" + File.separator + "resources";
