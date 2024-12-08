@@ -1,11 +1,10 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 // Additional necessary imports
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
@@ -21,7 +20,12 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import com.zhaw.it.pm3.tournamentgenerator.persons.Player;
-import com.zhaw.it.pm3.tournamentgenerator.persons.Group;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
+import com.zhaw.it.pm3.tournamentgenerator.domain.DataModel;
+import com.zhaw.it.pm3.tournamentgenerator.util.RandomTeamGenerator;
+
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 public class PlayerAssignmentController extends BaseMainController {
 
@@ -31,86 +35,101 @@ public class PlayerAssignmentController extends BaseMainController {
     private TableColumn<Player, String> playerNameColumn;
 
     @FXML
-    private TableView<Group> groupsTableView;
+    private TableView<Team> teamsTableView;
     @FXML
-    private TableColumn<Group, String> groupNameColumn;
+    private TableColumn<Team, String> teamNameColumn;
 
     @FXML
-    private TableView<Player> groupPlayersTableView;
+    private TableView<Player> teamPlayersTableView;
     @FXML
-    private TableColumn<Player, String> groupPlayerNameColumn;
+    private TableColumn<Player, String> teamPlayerNameColumn;
 
     private ObservableList<Player> availablePlayers;
-    private ObservableList<Group> groups;
+    private ObservableList<Team> teams;
 
-    private int groupCount = -1; // Default to invalid value
+    private DataModel dataModel;
 
-    public void setGroupCount(int groupCount) {
-        this.groupCount = groupCount;
-        initializeGroups();
-    }
-
+    @FXML
     public void initialize() {
-        // Initialize available players
-        availablePlayers = FXCollections.observableArrayList();
+        dataModel = DataModel.getInstance();
+
+        // Initialize available players from DataModel
+        availablePlayers = dataModel.getPlayers();
         availablePlayersTableView.setItems(availablePlayers);
         playerNameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
 
-        // Set up selection listener for groups
-        groupsTableView.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
+        // Initialize teams from DataModel
+        teams = dataModel.getTeams();
+        teamsTableView.setItems(teams);
+        teamNameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+
+        // Set up selection listener for teams
+        teamsTableView.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
             if (newSelection != null) {
-                groupPlayersTableView.setItems(newSelection.getPlayers());
+                teamPlayersTableView.setItems(newSelection.getPlayers());
             } else {
-                groupPlayersTableView.setItems(null);
+                teamPlayersTableView.setItems(null);
             }
         });
 
-        groupPlayerNameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+        teamPlayerNameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+
+        // If teams are not initialized, initialize them
+        if (teams.isEmpty() && dataModel.getTeamCount() > 0) {
+            initializeTeams();
+        }
     }
 
-    private void initializeGroups() {
-        if (groupCount > 0) {
-            // Initialize groups
-            groups = FXCollections.observableArrayList(generateGroups());
-            groupsTableView.setItems(groups);
-            groupNameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+    private void initializeTeams() {
+        int teamCount = dataModel.getTeamCount();
+        if (teamCount > 0) {
+            // Initialize teams if they are not already initialized
+            if (dataModel.getTeams().isEmpty()) {
+                // Initialize teams
+                teams = FXCollections.observableArrayList(generateTeams(teamCount));
+                dataModel.setTeams(teams);
+            } else {
+                teams = dataModel.getTeams();
+            }
+            teamsTableView.setItems(teams);
+            teamNameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         } else {
-            // Handle error: groupCount not set properly
+            // Handle error: teamCount not set properly
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error");
-            alert.setHeaderText("Invalid Group Count");
-            alert.setContentText("Group count must be greater than zero.");
+            alert.setHeaderText("Invalid Team Count");
+            alert.setContentText("Team count must be greater than zero.");
             alert.showAndWait();
         }
     }
 
-    private ObservableList<Group> generateGroups() {
-        // Logic to generate groups
-        ObservableList<Group> generatedGroups = FXCollections.observableArrayList();
-        for (int i = 1; i <= groupCount; i++) {
-            generatedGroups.add(new Group("Group " + i));
+    private ObservableList<Team> generateTeams(int teamCount) {
+        // Logic to generate teams
+        ObservableList<Team> generatedTeams = FXCollections.observableArrayList();
+        for (int i = 1; i <= teamCount; i++) {
+            generatedTeams.add(new Team("Team " + i));
         }
-        return generatedGroups;
+        return generatedTeams;
     }
 
     @FXML
-    private void addPlayerToGroup(ActionEvent event) {
+    private void addPlayerToTeam(ActionEvent event) {
         Player selectedPlayer = availablePlayersTableView.getSelectionModel().getSelectedItem();
-        Group selectedGroup = groupsTableView.getSelectionModel().getSelectedItem();
+        Team selectedTeam = teamsTableView.getSelectionModel().getSelectedItem();
 
-        if (selectedPlayer != null && selectedGroup != null) {
-            selectedGroup.getPlayers().add(selectedPlayer);
+        if (selectedPlayer != null && selectedTeam != null) {
+            selectedTeam.getPlayers().add(selectedPlayer);
             availablePlayers.remove(selectedPlayer);
         }
     }
 
     @FXML
-    private void removePlayerFromGroup(ActionEvent event) {
-        Player selectedPlayer = groupPlayersTableView.getSelectionModel().getSelectedItem();
-        Group selectedGroup = groupsTableView.getSelectionModel().getSelectedItem();
+    private void removePlayerFromTeam(ActionEvent event) {
+        Player selectedPlayer = teamPlayersTableView.getSelectionModel().getSelectedItem();
+        Team selectedTeam = teamsTableView.getSelectionModel().getSelectedItem();
 
-        if (selectedPlayer != null && selectedGroup != null) {
-            selectedGroup.getPlayers().remove(selectedPlayer);
+        if (selectedPlayer != null && selectedTeam != null) {
+            selectedTeam.getPlayers().remove(selectedPlayer);
             availablePlayers.add(selectedPlayer);
         }
     }
@@ -193,6 +212,24 @@ public class PlayerAssignmentController extends BaseMainController {
     }
 
     @FXML
+    private void generateRandomTeams(ActionEvent event) {
+        int teamCount = dataModel.getTeamCount();
+        RandomTeamGenerator.generateTeams(teamCount);
+
+        // Refresh the UI
+        teamsTableView.setItems(dataModel.getTeams());
+        availablePlayersTableView.setItems(dataModel.getPlayers());
+
+        // Update team players view if a team is selected
+        Team selectedTeam = teamsTableView.getSelectionModel().getSelectedItem();
+        if (selectedTeam != null) {
+            teamPlayersTableView.setItems(selectedTeam.getPlayers());
+        } else {
+            teamPlayersTableView.setItems(null);
+        }
+    }
+
+    @FXML
     private void backToCreateTournament(ActionEvent event) {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/createNewTournamentUI.fxml"));
 
@@ -205,6 +242,3 @@ public class PlayerAssignmentController extends BaseMainController {
         }
     }
 }
-
-
-

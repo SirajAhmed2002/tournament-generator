@@ -1,6 +1,8 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
-import com.zhaw.it.pm3.tournamentgenerator.Persistence.PersistenceTournaments;
+import com.zhaw.it.pm3.tournamentgenerator.domain.DataModel;
+import com.zhaw.it.pm3.tournamentgenerator.persistence.PersistenceTournaments;
+import com.zhaw.it.pm3.tournamentgenerator.persistence.UserDataManager;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
@@ -64,8 +66,8 @@ public class SignInController extends BaseMainController {
         String username = usernameTextField.getText();
         String password = userPasswordField.getText();
 
-        if (isInputValid(username, password)) {
-            if (PersistenceTournaments.validateAdminCredentials(username, password)) {
+        if(isInputValid(username, password)){
+            if(UserDataManager.validateCredentials(username, password)){
                 handleSuccessfulLogin(username, password);
                 closeStageAfterDelay(event);
             } else {
@@ -107,21 +109,24 @@ public class SignInController extends BaseMainController {
         return username != null && !username.isEmpty() && password != null && !password.isEmpty();
     }
 
-    private void handleSuccessfulLogin(String username, String password) {
-        mainMenuUIController.enableLoadTournamentButton();
-        mainMenuUIController.enableStartTournamentButton();
+    private void handleSuccessfulLogin(String username, String password){
+        mainMenuUIController.changeLoadTournamentButton(false);
+        mainMenuUIController.changeStartTournamentButton(false);
         cancelButton.setDisable(true);
         confirmButton.setDisable(true);
         noAccountAvailable.setDisable(true);
         errorLabel.setStyle("-fx-text-fill: green");
         errorLabel.setText("Sign In successful");
         errorLabel.setVisible(true);
+
+        isLoginSuccessful = true;
+        NewAccountController.isNewAccountLoginSuccesful = false;
+
         currentAdminName = username;
         currentAdmin = new Administrator(username);
         currentAdmin.setPassword(password);
 
-        PersistenceTournaments.selectedTournament.getConfig().setCreatorId(username);
-        PersistenceTournaments.selectedTournament.getConfig().setPassword(password);
+        DataModel.getInstance().setCreatorId(username);
     }
 
     private void closeStageAfterDelay(ActionEvent event) {

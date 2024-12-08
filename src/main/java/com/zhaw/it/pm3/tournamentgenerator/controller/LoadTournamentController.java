@@ -1,8 +1,8 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
-import com.zhaw.it.pm3.tournamentgenerator.Persistence.PersistenceTournaments;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
+import com.zhaw.it.pm3.tournamentgenerator.persistence.PersistenceTournaments;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -110,7 +110,7 @@ public class LoadTournamentController {
             loadTournamentController.setLabelAdminID(SignInController.currentAdminName);
             if (SignInController.isLoginSuccessful) {
                 MainMenuUIController mainMenuUIController = loader.getController();
-                mainMenuUIController.enableLoadTournamentButton();
+                mainMenuUIController.changeLoadTournamentButton(true);
             }
         } catch (IOException e) {
             throw new RuntimeException(e);

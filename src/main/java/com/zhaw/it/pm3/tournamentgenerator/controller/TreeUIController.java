@@ -64,7 +64,7 @@ public class TreeUIController extends BaseMainController {
     private Stage stage;
 
     public void init(Tournament tournament) {
-        this.tournament = createMockTournament3();
+        this.tournament = tournament;
 
         if (this.tournament == null) {
             updateErrorMessage("Tournament data is missing.");
@@ -125,10 +125,20 @@ public class TreeUIController extends BaseMainController {
         teams.add(team3);
         teams.add(team4);
 
-        mockTournament.getConfig().setTeams(teams);
+        ArrayList<Match> secondRound = new ArrayList<>();
+        secondRound.add(semiFinalLeft);
+        secondRound.add(semiFinalRight);
 
-        mockTournament.generateTree();
-        System.out.println(mockTournament.getTournamentTree());
+        ArrayList<Match> finalRound = new ArrayList<>();
+        finalRound.add(finalMatch);
+
+        ArrayList<ArrayList<Match>> rounds = new ArrayList<>();
+        rounds.add(firstRound);
+        rounds.add(secondRound);
+        rounds.add(finalRound);
+
+        mockTree.setMatches(rounds);
+        mockTournament.setTournamentTree(mockTree);
 
         return mockTournament;
     }
@@ -137,9 +147,6 @@ public class TreeUIController extends BaseMainController {
         Tournament mockTournament = new Tournament();
         TournamentTree mockTree = new TournamentTree();
         mockTournament.getConfig().setTournamentMode(new SingleElimination());
-
-        Tournament tournament = new Tournament();
-        tournament.getConfig().setTournamentMode(new SingleElimination());
 
         Team team1 = new Team("Team 1");
         Team team2 = new Team("Team 2");
@@ -175,7 +182,6 @@ public class TreeUIController extends BaseMainController {
         teams.add(team15);
         teams.add(team16);
         mockTournament.getConfig().setTeams(teams);
-        tournament.getConfig().setTeams(teams);
 
         Match match1 = new Match(team1, team2);
         Match match2 = new Match(team3, team4);
@@ -244,12 +250,6 @@ public class TreeUIController extends BaseMainController {
 
         mockTree.setMatches(rounds);
         mockTournament.setTournamentTree(mockTree);
-        System.out.println(mockTournament.getTournamentTree());
-
-        tournament.generateTree();
-        System.out.println(tournament.getTournamentTree());
-
-
 
         return mockTournament;
     }

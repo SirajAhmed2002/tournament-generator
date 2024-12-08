@@ -1,5 +1,7 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -7,8 +9,10 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 import java.io.IOException;
 
@@ -22,6 +26,27 @@ public class MainMenuUIController extends BaseMainController {
 
     @FXML
     private Button startTournamentButton;
+
+    @FXML
+    private Label welcomeAccountLabel;
+
+    @FXML
+    public void initialize() {
+        Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(0.1), event -> {
+            if (SignInController.currentAdminName != null) {
+                welcomeAccountLabel.setText("Welcome " + SignInController.currentAdminName + "!");
+                welcomeAccountLabel.setVisible(true);
+
+                boolean isExistingAccount = SignInController.isLoginSuccessful;
+                boolean isNewAccount = NewAccountController.isNewAccountLoginSuccesful;
+
+                loadTournamentButton.setDisable(!isExistingAccount);
+                startTournamentButton.setDisable(!(isExistingAccount || isNewAccount));
+            }
+        }));
+        timeline.setCycleCount(Timeline.INDEFINITE);
+        timeline.play();
+    }
 
     public void openTournamentConfig(ActionEvent event) {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/createNewTournamentUI.fxml"));
@@ -39,12 +64,12 @@ public class MainMenuUIController extends BaseMainController {
         }
     }
 
-    public void enableLoadTournamentButton() {
-        loadTournamentButton.setDisable(false);
+    public void changeLoadTournamentButton(boolean enable) {
+        loadTournamentButton.setDisable(enable);
     }
 
-    public void enableStartTournamentButton() {
-        startTournamentButton.setDisable(false);
+    public void changeStartTournamentButton(boolean enable) {
+        startTournamentButton.setDisable(enable);
     }
 
     @FXML
@@ -110,6 +135,22 @@ public class MainMenuUIController extends BaseMainController {
             loadTournamentController.setLabelAdminID(SignInController.currentAdminName);
         } catch (IOException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    void openWinnerPodestUI(ActionEvent event) {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/finalWinnerPodestUI.fxml"));
+        try {
+            Pane pageRoot = loader.load();
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.getScene().setRoot(pageRoot);
+            stage.setMinWidth(664);
+            stage.setMinHeight(400);
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            throw new RuntimeException("Fehler beim Laden der FXML-Datei: " + e.getMessage(), e);
         }
     }
 }
