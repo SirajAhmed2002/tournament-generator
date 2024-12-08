@@ -47,7 +47,7 @@ public class TournamentGeneratorTest {
 
     @Test
     void testGenerateSingleEliminationTree() {
-        TournamentTree tree = generator.createTournamentTree(new SingleElimination());
+        TournamentTree tree = generator.createTournamentTree();
         assertEquals(8, tree.getTeams().size());
         assertEquals(4, tree.getMatches().get(0).size());
         assertEquals(2, tree.getMatches().get(1).size());
@@ -58,7 +58,7 @@ public class TournamentGeneratorTest {
     void testGenerateSingleEliminationTreeWithByes9Teams() {
         Team team1 = new Team("Team 9");
         config.getTeams().add(team1);
-        TournamentTree tree = generator.createTournamentTree(new SingleElimination());
+        TournamentTree tree = generator.createTournamentTree();
         assertEquals(9, tree.getTeams().size());
         assertEquals(8, tree.getMatches().get(0).size());
         assertEquals(4, tree.getMatches().get(1).size());
@@ -74,7 +74,7 @@ public class TournamentGeneratorTest {
         config.getTeams().add(new Team("Team 2"));
 
         generator = new TournamentGenerator(config);
-        TournamentTree tree= generator.createTournamentTree(new SingleElimination());
+        TournamentTree tree= generator.createTournamentTree();
         assertEquals(2, tree.getTeams().size());
         assertEquals(1, tree.getMatches().get(0).size());
     }
