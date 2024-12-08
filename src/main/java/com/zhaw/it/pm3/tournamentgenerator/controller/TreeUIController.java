@@ -57,7 +57,7 @@ public class TreeUIController extends BaseMainController {
     private Stage stage;
 
     public void init(Tournament tournament) {
-        this.tournament = createMockTournament4();
+        this.tournament = tournament;
 
         if (this.tournament == null) {
             updateErrorMessage("Tournament data is missing.");
