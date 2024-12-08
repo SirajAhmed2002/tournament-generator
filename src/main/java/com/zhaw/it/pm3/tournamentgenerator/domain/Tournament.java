@@ -55,12 +55,13 @@ public class Tournament {
     }
 
     public void startNextRound() {
-        if (tournamentTree.getMatches().getLast().get(0).getTeam1().getName() != "TBD") {
+        if (roundsPlayed == tournamentTree.getNumberOfRounds() - 1 &&
+                tournamentTree.getMatches().getLast().get(0).isPlayed()) {
             endTournament();
         } else if (tournamentTree.isRoundFinished(roundsPlayed)) {
             roundsPlayed++;
             config.getTournamentMode().playNextRound(tournamentTree, roundsPlayed);
-            // Teilnehmer benachrichtigen und Runde speichern, falls nötig
+            // Notify participants and save the round if necessary
         } else {
             throw new IllegalStateException("Round is not finished yet");
         }
