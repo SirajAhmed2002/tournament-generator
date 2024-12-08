@@ -1,5 +1,6 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
+import com.zhaw.it.pm3.tournamentgenerator.domain.DataModel;
 import com.zhaw.it.pm3.tournamentgenerator.persistence.PersistenceTournaments;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
 import javafx.animation.PauseTransition;
@@ -127,6 +128,8 @@ public class SignInController extends BaseMainController {
 
         PersistenceTournaments.selectedTournament.getConfig().setCreatorId(username);
         PersistenceTournaments.selectedTournament.getConfig().setPassword(password);
+
+        DataModel.getInstance().setCreatorId(username);
     }
 
     private void closeStageAfterDelay(ActionEvent event){

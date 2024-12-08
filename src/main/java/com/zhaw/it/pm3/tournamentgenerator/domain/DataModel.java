@@ -12,10 +12,12 @@ public class DataModel {
     private ObservableList<Player> players;
     private ObservableList<Team> teams;
 
-    // New fields to store tournament data
     private String tournamentName;
     private String creatorId;
     private int teamCount;
+
+    private String selectedGame;
+    private String selectedTournamentMode;
 
     private DataModel() {
         players = FXCollections.observableArrayList();
@@ -29,7 +31,6 @@ public class DataModel {
         return instance;
     }
 
-    // Getter and Setter methods for new fields
     public String getTournamentName() {
         return tournamentName;
     }
@@ -64,5 +65,21 @@ public class DataModel {
 
     public void setTeams(ObservableList<Team> teams) {
         this.teams = teams;
+    }
+
+    public String getSelectedGame() {
+        return selectedGame;
+    }
+
+    public void setSelectedGame(String selectedGame) {
+        this.selectedGame = selectedGame;
+    }
+
+    public String getSelectedTournamentMode() {
+        return selectedTournamentMode;
+    }
+
+    public void setSelectedTournamentMode(String selectedTournamentMode) {
+        this.selectedTournamentMode = selectedTournamentMode;
     }
 }
