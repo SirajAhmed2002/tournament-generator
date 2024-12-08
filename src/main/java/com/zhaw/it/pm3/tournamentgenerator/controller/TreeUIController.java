@@ -83,7 +83,11 @@ public class TreeUIController extends BaseMainController {
         drawTournamentTree();
     }
 
-    public void initComponents(){
+    public void updateTeams(){
+        int i = 0;
+    }
+
+    public void initComponents() {
         int numberOfRounds = this.tournament.getTournamentTree().getNumberOfRounds();
 
         this.paneHeight = numberOfRounds * 200;
@@ -97,13 +101,8 @@ public class TreeUIController extends BaseMainController {
         tournamentPane.setPrefWidth(paneWidth);
         tournamentPane.setPrefHeight(paneHeight);
         tournamentPane.setLayoutY(TOOLBARHEIGHT);
-
-        toolBar.setPrefHeight(TOOLBARHEIGHT);
-        toolBar.setLayoutY(0);
-        toolBar.prefWidthProperty().bind(tournamentPane.prefWidthProperty());
-
-//        buttonContainer.setPrefWidth(paneWidth);
     }
+
 
     private void drawTournamentTree() {
         tournamentPane.getChildren().clear(); // Clear previous contents
@@ -401,6 +400,17 @@ public class TreeUIController extends BaseMainController {
 
     @FXML
     void openPlayTournament(ActionEvent event) {
+        for (ComboBox<Team> comboBox : comboBoxTeamMap.keySet()) {
+            Team selectedTeam = comboBox.getValue();
+            if (selectedTeam == null || selectedTeam.getName().equals("Nicht zugewiesen")) {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Fehler");
+                alert.setHeaderText(null);
+                alert.setContentText("Alle Teams müssen zugewiesen sein, um fortzufahren.");
+                alert.showAndWait();
+                return;
+            }
+        }
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/scoreTreeUI.fxml"));
             Pane pageRoot = loader.load();

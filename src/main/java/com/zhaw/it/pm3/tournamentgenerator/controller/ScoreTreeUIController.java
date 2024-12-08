@@ -4,7 +4,10 @@ package com.zhaw.it.pm3.tournamentgenerator.controller;
 import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.SingleElimination;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Match;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -17,12 +20,14 @@ import javafx.scene.layout.VBox;
 import javafx.scene.shape.Line;
 import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class ScoreTreeUIController extends BaseMainController {
+public class ScoreTreeUIController extends BaseMainController{
 
     @FXML
     public ToolBar toolBar;
@@ -34,6 +39,8 @@ public class ScoreTreeUIController extends BaseMainController {
     public HBox buttonContainer;
     @FXML
     private Label warningLabel;
+    @FXML
+    private Button podestButton;
 
     private double paneWidth = tournamentPane.getPrefWidth();
     private double paneHeight = tournamentPane.getPrefHeight();
@@ -44,13 +51,15 @@ public class ScoreTreeUIController extends BaseMainController {
     private Match finalMatch;
     private Tournament tournament;
     private Stage stage;
+    private ArrayList<Team> sortedList = new ArrayList<>();
+    private HashMap<Team, Integer> rankedTeams = new HashMap<>();
 
     private final SingleElimination singleElimination = new SingleElimination();
 
-    public void init(Tournament tournament) {
+    public void init(Tournament tournament){
         this.tournament = tournament;
 
-        if (this.tournament == null) {
+        if(this.tournament==null){
             updateErrorMessage("Tournament data is missing.");
             return;
         }
@@ -60,7 +69,7 @@ public class ScoreTreeUIController extends BaseMainController {
         drawTournamentTree();
     }
 
-    public void initComponents() {
+    public void initComponents(){
         int numberOfRounds = this.tournament.getTournamentTree().getNumberOfRounds();
 
         this.paneHeight = numberOfRounds * 200;
@@ -81,7 +90,7 @@ public class ScoreTreeUIController extends BaseMainController {
         toolBar.prefWidthProperty().bind(tournamentPane.prefWidthProperty());
     }
 
-    private void drawTournamentTree() {
+    private void drawTournamentTree(){
         tournamentPane.getChildren().clear();
         ArrayList<ArrayList<Match>> rounds = this.tournament.getTournamentTree().getMatches();
 
@@ -100,8 +109,9 @@ public class ScoreTreeUIController extends BaseMainController {
         connectMatches(rounds, matchPositions, centerX);
     }
 
-    private void drawRounds(ArrayList<ArrayList<Match>> rounds, Map<Match, double[]> matchPositions, double centerX, double centerY, int totalRounds, double xSpacing) {
-        for (int roundIndex = 0; roundIndex < totalRounds; roundIndex++) {
+    private void drawRounds(ArrayList<ArrayList<Match>> rounds, Map<Match, double[]> matchPositions,
+                            double centerX, double centerY, int totalRounds, double xSpacing){
+        for(int roundIndex = 0; roundIndex < totalRounds; roundIndex++){
             List<Match> matches = rounds.get(roundIndex);
             int matchesInRound = matches.size();
 
@@ -112,10 +122,10 @@ public class ScoreTreeUIController extends BaseMainController {
 
             double ySpacing = paneHeight / ((double) matchesInRound / 2);
 
-            if (roundIndex == totalRounds - 1) {
+            if(roundIndex==totalRounds - 1){
                 // Zeichnet das Finalspiel
                 drawFinalMatch(matches.get(0), centerX, centerY, matchPositions);
-            } else {
+            } else{
                 // Zeichnet die Matches auf der linken und rechten Seite
                 drawLeftMatches(matches, matchPositions, xLeft, ySpacing, matchesInRound);
                 drawRightMatches(matches, matchPositions, xRight, ySpacing, matchesInRound);
@@ -123,7 +133,7 @@ public class ScoreTreeUIController extends BaseMainController {
         }
     }
 
-    private void drawFinalMatch(Match finalMatch, double centerX, double centerY, Map<Match, double[]> matchPositions) {
+    private void drawFinalMatch(Match finalMatch, double centerX, double centerY, Map<Match, double[]> matchPositions){
         double x = centerX - BOXWIDTH / 2;
         double y = centerY - BOXHEIGHT / 2;
 
@@ -132,69 +142,71 @@ public class ScoreTreeUIController extends BaseMainController {
         this.finalMatch = finalMatch;
     }
 
-    private void drawLeftMatches(List<Match> matches, Map<Match, double[]> matchPositions, double xLeft, double ySpacing, int matchesInRound) {
-        for (int matchIndex = 0; matchIndex < matchesInRound / 2; matchIndex++) {
+    private void drawLeftMatches(List<Match> matches, Map<Match, double[]> matchPositions,
+                                 double xLeft, double ySpacing, int matchesInRound){
+        for(int matchIndex = 0; matchIndex < matchesInRound / 2; matchIndex++){
             Match match = matches.get(matchIndex);
-            double y = (-ySpacing / 2) + ySpacing * (matchIndex + 1);
+            double y = (- ySpacing / 2) + ySpacing * (matchIndex + 1);
 
             drawMatch(match, xLeft, y);
             matchPositions.put(match, new double[]{xLeft, y});
         }
     }
 
-    private void drawRightMatches(List<Match> matches, Map<Match, double[]> matchPositions, double xRight, double ySpacing, int matchesInRound) {
-        for (int matchIndex = matchesInRound / 2; matchIndex < matchesInRound; matchIndex++) {
+    private void drawRightMatches(List<Match> matches, Map<Match, double[]> matchPositions,
+                                  double xRight, double ySpacing, int matchesInRound){
+        for(int matchIndex = matchesInRound / 2; matchIndex < matchesInRound; matchIndex++){
             Match match = matches.get(matchIndex);
-            double y = (-ySpacing / 2) + ySpacing * ((matchIndex - (double) matchesInRound / 2) + 1);
+            double y = (- ySpacing / 2) + ySpacing * ((matchIndex - (double) matchesInRound / 2) + 1);
 
             drawMatch(match, xRight, y);
             matchPositions.put(match, new double[]{xRight, y});
         }
     }
 
-    private void connectMatches(ArrayList<ArrayList<Match>> rounds, Map<Match, double[]> matchPositions, double centerX) {
-        for (ArrayList<Match> round : rounds) {
-            for (Match match : round) {
+    private void connectMatches(ArrayList<ArrayList<Match>> rounds, Map<Match, double[]> matchPositions, double centerX){
+        for(ArrayList<Match> round : rounds){
+            for(Match match : round){
                 Match nextMatch = match.getNextMatch();
-                if (nextMatch != null) {
+                if(nextMatch!=null){
                     drawConnection(match, nextMatch, matchPositions, centerX);
                 }
             }
         }
     }
 
-    private void drawConnection(Match match, Match nextMatch, Map<Match, double[]> matchPositions, double centerX) {
+    private void drawConnection(Match match, Match nextMatch, Map<Match, double[]> matchPositions, double centerX){
         double[] startPos = matchPositions.get(match);
         double[] endPos = matchPositions.get(nextMatch);
 
-        if (startPos != null && endPos != null) {
+        if(startPos!=null && endPos!=null){
             double startX, startY, endX, endY;
 
-            if (startPos[0] < centerX) {
+            if(startPos[0] < centerX){
                 startX = startPos[0] + BOXWIDTH;
                 startY = startPos[1] + BOXHEIGHT / 2;
-            } else if (startPos[0] > centerX) {
+            } else if(startPos[0] > centerX){
                 startX = startPos[0];
                 startY = startPos[1] + BOXHEIGHT / 2;
-            } else {
+            } else{
                 return;
             }
 
-            if (nextMatch.equals(finalMatch)) {
-                if (startPos[0] < centerX) {
+            if(nextMatch.equals(finalMatch)){
+                if(startPos[0] < centerX){
                     endX = endPos[0];
-                } else {
+                } else{
                     endX = endPos[0] + BOXWIDTH;
                 }
                 endY = endPos[1] + BOXHEIGHT / 2;
-            } else {
-                if (endPos[0] < centerX) {
+            } else{
+                if(endPos[0] < centerX){
                     endX = endPos[0];
                     endY = endPos[1] + BOXHEIGHT / 2;
-                } else if (endPos[0] > centerX) {
+                } else if(endPos[0] > centerX){
                     endX = endPos[0] + BOXWIDTH;
                     endY = endPos[1] + BOXHEIGHT / 2;
-                } else {
+                } else{
                     endX = endPos[0];
                     endY = endPos[1] + BOXHEIGHT / 2;
                 }
@@ -204,7 +216,7 @@ public class ScoreTreeUIController extends BaseMainController {
         }
     }
 
-    private void drawMatch(Match match, double x, double y) {
+    private void drawMatch(Match match, double x, double y){
         VBox matchBox = new VBox();
         matchBox.setId("match-" + match.hashCode());
         matchBox.setLayoutX(x);
@@ -212,12 +224,12 @@ public class ScoreTreeUIController extends BaseMainController {
         matchBox.setPrefSize(BOXWIDTH, BOXHEIGHT);
         matchBox.setStyle("-fx-border-color: black; -fx-alignment: center;");
 
-        Label team1Label = new Label(match.getTeam1() != null ? match.getTeam1().getName() : "TBD");
+        Label team1Label = new Label(match.getTeam1()!=null ? match.getTeam1().getName() : "TBD");
         team1Label.setId("team1-" + match.hashCode());
         team1Label.setWrapText(true);
         team1Label.setPrefWidth(BOXWIDTH - 20);
 
-        Label team2Label = new Label(match.getTeam2() != null ? match.getTeam2().getName() : "TBD");
+        Label team2Label = new Label(match.getTeam2()!=null ? match.getTeam2().getName() : "TBD");
         team2Label.setId("team2-" + match.hashCode());
         team2Label.setWrapText(true);
         team2Label.setPrefWidth(BOXWIDTH - 20);
@@ -230,14 +242,14 @@ public class ScoreTreeUIController extends BaseMainController {
         team2Box.setSpacing(10);
         team2Box.setAlignment(Pos.CENTER);
 
-        if (!"TBD".equals(team1Label.getText())) {
+        if(! "TBD".equals(team1Label.getText())){
             TextField team1Score = new TextField();
             team1Score.setId("score1-" + match.hashCode());
             team1Score.setPrefWidth(50);
             team1Box.getChildren().add(team1Score);
         }
 
-        if (!"TBD".equals(team2Label.getText())) {
+        if(! "TBD".equals(team2Label.getText())){
             TextField team2Score = new TextField();
             team2Score.setId("score2-" + match.hashCode());
             team2Score.setPrefWidth(50);
@@ -249,7 +261,7 @@ public class ScoreTreeUIController extends BaseMainController {
     }
 
 
-    private void drawLine(double startX, double startY, double endX, double endY) {
+    private void drawLine(double startX, double startY, double endX, double endY){
         Line line = new Line();
         line.setStartX(startX);
         line.setStartY(startY);
@@ -258,20 +270,21 @@ public class ScoreTreeUIController extends BaseMainController {
         tournamentPane.getChildren().add(line);
     }
 
-    public void setStage(Stage stage) {
+    public void setStage(Stage stage){
         this.stage = stage;
     }
 
-    public void setTournament(Tournament tournament) {
+    public void setTournament(Tournament tournament){
         this.tournament = tournament;
     }
 
     @FXML
-    public void generateNextRound() {
+    public void generateNextRound(){
+        ArrayList<Team> roundRankingList = new ArrayList<>();
         ArrayList<ArrayList<Match>> rounds = this.tournament.getTournamentTree().getMatches();
         int currentRound = this.tournament.getRoundsPlayed();
 
-        if (currentRound >= rounds.size()) {
+        if(currentRound >= rounds.size()){
             updateErrorMessage("All rounds have been played.");
             return;
         }
@@ -279,25 +292,25 @@ public class ScoreTreeUIController extends BaseMainController {
         ArrayList<Match> matches = rounds.get(currentRound);
 
         // Check for draws and invalid inputs first
-        for (Match match : matches) {
-            if (match.getTeam1() == null || match.getTeam2() == null) {
+        for(Match match : matches){
+            if(match.getTeam1()==null || match.getTeam2()==null){
                 continue;
             }
 
             VBox matchBox = (VBox) tournamentPane.lookup("#match-" + match.hashCode());
-            if (matchBox == null) {
+            if(matchBox==null){
                 continue;
             }
 
             TextField team1ScoreField = (TextField) matchBox.lookup("#score1-" + match.hashCode());
             TextField team2ScoreField = (TextField) matchBox.lookup("#score2-" + match.hashCode());
 
-            if (team1ScoreField != null && team2ScoreField != null) {
-                try {
+            if(team1ScoreField!=null && team2ScoreField!=null){
+                try{
                     String team1ScoreText = team1ScoreField.getText();
                     String team2ScoreText = team2ScoreField.getText();
 
-                    if (team1ScoreText.isEmpty() || team2ScoreText.isEmpty()) {
+                    if(team1ScoreText.isEmpty() || team2ScoreText.isEmpty()){
                         warningLabel.setText("Scores cannot be empty. Please enter valid scores.");
                         warningLabel.setVisible(true);
                         return;
@@ -306,17 +319,17 @@ public class ScoreTreeUIController extends BaseMainController {
                     int team1Score = Integer.parseInt(team1ScoreText);
                     int team2Score = Integer.parseInt(team2ScoreText);
 
-                    if (team1Score == team2Score) {
+                    if(team1Score==team2Score){
                         warningLabel.setText("Draw not allowed. Please enter different scores.");
                         warningLabel.setVisible(true);
                         return;
                     }
-                    if (team1Score < 0 || team2Score < 0) {
+                    if(team1Score < 0 || team2Score < 0){
                         warningLabel.setText("Scores cannot be negative. Please enter valid scores.");
                         warningLabel.setVisible(true);
                         return;
                     }
-                } catch (NumberFormatException e) {
+                } catch(NumberFormatException e){
                     warningLabel.setText("Invalid score input. Please enter valid numbers.");
                     warningLabel.setVisible(true);
                     return;
@@ -325,59 +338,96 @@ public class ScoreTreeUIController extends BaseMainController {
         }
 
         // Process matches if no draws or invalid inputs are found
-        for (Match match : matches) {
-            if (match.getTeam1() == null || match.getTeam2() == null) {
+        for(Match match : matches){
+            if(match.getTeam1()==null || match.getTeam2()==null){
                 continue;
             }
 
             VBox matchBox = (VBox) tournamentPane.lookup("#match-" + match.hashCode());
-            if (matchBox == null) {
+            if(matchBox==null){
                 continue;
             }
 
             TextField team1ScoreField = (TextField) matchBox.lookup("#score1-" + match.hashCode());
             TextField team2ScoreField = (TextField) matchBox.lookup("#score2-" + match.hashCode());
 
-            if (team1ScoreField != null && team2ScoreField != null) {
-                try {
+            if(team1ScoreField!=null && team2ScoreField!=null){
+                try{
                     int team1Score = Integer.parseInt(team1ScoreField.getText());
                     int team2Score = Integer.parseInt(team2ScoreField.getText());
 
                     match.playMatch(team1Score, team2Score);
 
-                    if (match.getNextMatch() != null) {
-                        if (team1Score > team2Score) {
+                    // Update team points
+                    match.getTeam1().addPoints(team1Score);
+                    match.getTeam2().addPoints(team2Score);
+
+                    if(team1Score > team2Score){
+                        roundRankingList.add(match.getTeam2());
+                    } else{
+                        roundRankingList.add(match.getTeam1());
+                    }
+                    if(this.finalMatch.isPlayed()){
+                        roundRankingList.add(this.finalMatch.getWinner());
+                    }
+
+                    if(match.getNextMatch()!=null){
+                        if(team1Score > team2Score){
                             match.getNextMatch().setTeam1(match.getTeam1());
-                        } else {
+                        } else{
                             match.getNextMatch().setTeam1(match.getTeam2());
                         }
                     }
 
-                    replaceTextFieldWithLabel(team1ScoreField, String.valueOf(team1Score), "score1-" + match.hashCode(), match.getTeam1().getName());
-                    replaceTextFieldWithLabel(team2ScoreField, String.valueOf(team2Score), "score2-" + match.hashCode(), match.getTeam2().getName());
-                } catch (NumberFormatException e) {
+
+                    replaceTextFieldWithLabel(team1ScoreField, String.valueOf(team1Score),
+                            "score1-" + match.hashCode(), match.getTeam1().getName());
+                    replaceTextFieldWithLabel(team2ScoreField, String.valueOf(team2Score),
+                            "score2-" + match.hashCode(), match.getTeam2().getName());
+                } catch(NumberFormatException e){
                     updateErrorMessage("Invalid score input. Please enter valid numbers.");
                     return;
                 }
             }
         }
 
+        // Sort the roundRankingList based on points in descending order
+        roundRankingList.sort(Comparator.comparingInt(Team::getPoints));
+
+        // Add sorted teams to rankedList
+        for(Team team : roundRankingList){
+            sortedList.addFirst(team);
+        }
+
         // Handle the final match explicitly
-        if (currentRound == rounds.size() - 1 && this.finalMatch != null) {
+        if(currentRound==rounds.size() - 1 && this.finalMatch!=null){
             VBox matchBox = (VBox) tournamentPane.lookup("#match-" + this.finalMatch.hashCode());
-            if (matchBox != null) {
+            if(matchBox!=null){
                 updateMatchBox(matchBox, this.finalMatch);
+            }
+
+            // Check if the final match is played
+            if(this.finalMatch.isPlayed()){
+                // Show a message and switch to a new FXML
+                showCompletionMessage();
+                podestButton.setDisable(false);
+                for(int i = 0; i < sortedList.size(); i++){
+                    rankedTeams.put(sortedList.get(i), i + 1);
+                }
+                return;
             }
         }
 
         this.tournament.startNextRound();
         singleElimination.playNextRound(this.tournament.getTournamentTree(), currentRound + 1);
         updateTournamentTree();
+
+
     }
 
-    private void replaceTextFieldWithLabel(TextField textField, String value, String labelId, String teamName) {
+    private void replaceTextFieldWithLabel(TextField textField, String value, String labelId, String teamName){
         HBox parentBox = (HBox) textField.getParent();
-        if (parentBox != null) {
+        if(parentBox!=null){
             parentBox.getChildren().clear();
 
             Label teamLabel = new Label(teamName + ": " + value);
@@ -388,13 +438,13 @@ public class ScoreTreeUIController extends BaseMainController {
         }
     }
 
-    private void updateTournamentTree() {
-        for (Node node : tournamentPane.getChildren()) {
-            if (node instanceof VBox matchBox) {
+    private void updateTournamentTree(){
+        for(Node node : tournamentPane.getChildren()){
+            if(node instanceof VBox matchBox){
                 String matchId = matchBox.getId();
-                if (matchId != null && matchId.startsWith("match-")) {
+                if(matchId!=null && matchId.startsWith("match-")){
                     Match match = findMatchById(matchId);
-                    if (match != null) {
+                    if(match!=null){
                         matchBox.getChildren().clear();
                         updateMatchBox(matchBox, match);
                     }
@@ -403,10 +453,10 @@ public class ScoreTreeUIController extends BaseMainController {
         }
     }
 
-    private Match findMatchById(String matchId) {
-        for (ArrayList<Match> round : this.tournament.getTournamentTree().getMatches()) {
-            for (Match match : round) {
-                if (("match-" + match.hashCode()).equals(matchId)) {
+    private Match findMatchById(String matchId){
+        for(ArrayList<Match> round : this.tournament.getTournamentTree().getMatches()){
+            for(Match match : round){
+                if(("match-" + match.hashCode()).equals(matchId)){
                     return match;
                 }
             }
@@ -417,11 +467,11 @@ public class ScoreTreeUIController extends BaseMainController {
     /**
      * Aktualisiert die Inhalte eines Match-Containers (z. B. Labels für Gewinner und Verlierer).
      */
-    private void updateMatchBox(VBox matchBox, Match match) {
+    private void updateMatchBox(VBox matchBox, Match match){
         matchBox.getChildren().clear(); // Clear the current content of the matchBox
 
-        String team1Text = match.getTeam1() != null && !"TBD".equals(match.getTeam1().getName()) ? match.getTeam1().getName() + ": " : "TBD";
-        String team2Text = match.getTeam2() != null && !"TBD".equals(match.getTeam2().getName()) ? match.getTeam2().getName() + ": " : "TBD";
+        String team1Text = match.getTeam1()!=null && ! "TBD".equals(match.getTeam1().getName()) ? match.getTeam1().getName() + ": " : "TBD";
+        String team2Text = match.getTeam2()!=null && ! "TBD".equals(match.getTeam2().getName()) ? match.getTeam2().getName() + ": " : "TBD";
 
         Label team1Label = new Label(team1Text);
         team1Label.setId("team1-" + match.hashCode());
@@ -442,8 +492,9 @@ public class ScoreTreeUIController extends BaseMainController {
         team2Box.setAlignment(Pos.CENTER);
 
         // Only add text fields if both teams are present and not "TBD"
-        if (match.getTeam1() != null && match.getTeam2() != null && !"TBD".equals(match.getTeam1().getName()) && !"TBD".equals(match.getTeam2().getName())) {
-            if (match.isPlayed()) {
+        if(match.getTeam1()!=null && match.getTeam2()!=null &&
+                ! "TBD".equals(match.getTeam1().getName()) && ! "TBD".equals(match.getTeam2().getName())){
+            if(match.isPlayed()){
                 // If the match has been played, show the result
                 Label team1ScoreLabel = new Label(String.valueOf(match.getTeam1Score()));
                 team1ScoreLabel.setId("score1-" + match.hashCode());
@@ -456,14 +507,14 @@ public class ScoreTreeUIController extends BaseMainController {
                 team2Box.getChildren().add(team2ScoreLabel);
 
                 // Set colors based on the match result
-                if (match.getTeam1Score() > match.getTeam2Score()) {
+                if(match.getTeam1Score() > match.getTeam2Score()){
                     team1Label.setStyle("-fx-text-fill: green;");
                     team2Label.setStyle("-fx-text-fill: red;");
-                } else {
+                } else{
                     team1Label.setStyle("-fx-text-fill: red;");
                     team2Label.setStyle("-fx-text-fill: green;");
                 }
-            } else {
+            } else{
                 // If the match has not been played, add text fields
                 TextField team1Score = new TextField();
                 team1Score.setId("score1-" + match.hashCode());
@@ -479,4 +530,39 @@ public class ScoreTreeUIController extends BaseMainController {
 
         matchBox.getChildren().addAll(team1Box, team2Box);
     }
-}
+
+    private void showCompletionMessage(){
+        warningLabel.setText("The tournament is complete!");
+        warningLabel.setVisible(true);
+    }
+
+    public ArrayList<Team> getSortedList(){
+        return sortedList;
+    }
+
+
+    @FXML
+    void goToWinnerPodest(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/finalWinnerPodestUI.fxml"));
+
+            // Create a new instance of WinnerPodestController
+            WinnerPodestController controller = new WinnerPodestController();
+
+            // Set the rankedTeams before loading the FXML
+            controller.setRankedTeams(rankedTeams);
+
+            // Set the controller factory to return the pre-configured controller
+            loader.setControllerFactory(param -> controller);
+
+            Pane pageRoot = loader.load();
+
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.getScene().setRoot(pageRoot);
+            stage.setMinWidth(1000);
+            stage.setMinHeight(402);
+            stage.show();
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to load the FXML file.", e);
+        }
+    }}
