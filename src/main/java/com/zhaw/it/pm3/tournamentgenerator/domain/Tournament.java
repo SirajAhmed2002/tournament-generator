@@ -28,10 +28,24 @@ public class Tournament {
     }
 
     public void generateTree() {
+        if (config.getTournamentName() == null || config.getTournamentName().isEmpty()) {
+            throw new IllegalStateException("Tournament name not set.");
+        }
+        if (config.getTeams() == null || config.getTeams().isEmpty()) {
+            throw new IllegalStateException("No teams set.");
+        }
+        if (config.getTournamentMode() == null) {
+            throw new IllegalStateException("Tournament mode not set.");
+        }
+
         System.out.println("Creating Tournament: " + config.getTournamentName() + " with game mode " + config.getTournamentMode());
+
         // db.fetchUserPreferences(creatorID) für mögliche Voreinstellungen in der Config-UI
         TournamentGenerator tournamentGenerator = new TournamentGenerator(config);
         this.tournamentTree = tournamentGenerator.createTournamentTree();
+        if (tournamentTree == null) {
+            throw new IllegalStateException("Failed to generate the tournament tree.");
+        }
     }
 
     public void saveTournamentState() {

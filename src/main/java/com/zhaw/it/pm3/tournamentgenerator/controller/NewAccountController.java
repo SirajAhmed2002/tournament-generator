@@ -1,5 +1,7 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
+import com.zhaw.it.pm3.tournamentgenerator.domain.DataModel;
+import com.zhaw.it.pm3.tournamentgenerator.persistence.UserDataManager;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
@@ -77,6 +79,7 @@ public class NewAccountController extends BaseMainController{
             if(showConfirmationDialog()){
                 Administrator admin = new Administrator(username);
                 admin.setPassword(password);
+                DataModel.getInstance().setCreatorId(username);
                 SignInController.currentAdmin = admin; // Update the currentAdmin
                 SignInController.currentAdminName = username; // Update the currentAdminName
                 if(hasEmailAndPassword()){

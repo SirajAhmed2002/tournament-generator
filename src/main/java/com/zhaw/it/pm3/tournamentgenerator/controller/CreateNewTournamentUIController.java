@@ -1,22 +1,25 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
+import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.*;
+import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Player;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
+import javafx.collections.ListChangeListener;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.stage.Stage;
 
+import com.zhaw.it.pm3.tournamentgenerator.domain.DataModel;
+
 import java.io.IOException;
+import java.util.ArrayList;
 
 public class CreateNewTournamentUIController {
-
-    @FXML
-    private TextField groupCountTextField;
 
     @FXML
     private TextField teamCountTextField;
@@ -27,39 +30,162 @@ public class CreateNewTournamentUIController {
     @FXML
     private TextField tournamentNameTextField;
 
+    private DataModel dataModel;
+
+    @FXML
+    private Button confirmButton;
+
+    @FXML
+    private TextArea summaryTextArea;
+
+    @FXML
+    private ComboBox<String> tournamentTypeComboBox;
+
+    @FXML
+    private ComboBox<String> gameComboBox;
+
+    @FXML
+    public void initialize() {
+        dataModel = DataModel.getInstance();
+
+        // Populate combo boxes
+        tournamentTypeComboBox.getItems().clear();
+        tournamentTypeComboBox.getItems().addAll("Single Elimination", "Double Elimination", "Round Robin", "Swiss");
+        gameComboBox.getItems().clear();
+        gameComboBox.getItems().add("Football");
+
+        if (dataModel.getSelectedTournamentMode() != null) {
+            tournamentTypeComboBox.setValue(dataModel.getSelectedTournamentMode());
+        }
+        if (dataModel.getSelectedGame() != null) {
+            gameComboBox.setValue(dataModel.getSelectedGame());
+        }
+        if (dataModel.getCreatorId() != null) {
+            creatorIdLabel.setText(dataModel.getCreatorId());
+        }
+
+        // When the user selects a tournament type, store it in DataModel
+        tournamentTypeComboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
+            dataModel.setSelectedTournamentMode(newVal);
+            updateConfirmButtonState();
+        });
+
+        // Similarly for game selection
+        gameComboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
+            dataModel.setSelectedGame(newVal);
+        });
+
+        // Continue with your existing logic for teamCount and tournamentName
+        if (dataModel.getTournamentName() != null) {
+            tournamentNameTextField.setText(dataModel.getTournamentName());
+        }
+        if (dataModel.getTeamCount() > 0) {
+            teamCountTextField.setText(String.valueOf(dataModel.getTeamCount()));
+        }
+
+        confirmButton.setDisable(true);
+
+        // Add listeners for DataModel changes as before
+        dataModel.getPlayers().addListener((ListChangeListener<Player>) c -> {
+            updateConfirmButtonState();
+            updateSummary();
+        });
+        dataModel.getTeams().addListener((ListChangeListener<Team>) c -> {
+            updateConfirmButtonState();
+            updateSummary();
+        });
+
+        updateSummary();
+        updateConfirmButtonState();
+    }
+
+    private void updateSummary() {
+        StringBuilder summary = new StringBuilder();
+
+        // Count total players as those still in the unassigned list plus those in all teams
+        int totalPlayers = dataModel.getPlayers().size();
+        for (Team team : dataModel.getTeams()) {
+            totalPlayers += team.getPlayers().size();
+        }
+
+        // Summarize Teams
+        summary.append("Teams:\n");
+        for (Team team : dataModel.getTeams()) {
+            summary.append(" - ").append(team.getName()).append(": ");
+            if (team.getPlayers().isEmpty()) {
+                summary.append("No players assigned.\n");
+            } else {
+                summary.append(team.getPlayers().size()).append(" players\n");
+                for (Player player : team.getPlayers()) {
+                    summary.append("    * ").append(player.getName()).append("\n");
+                }
+            }
+        }
+
+        summary.append("\nTotal Players: ").append(totalPlayers).append("\n");
+
+        // List unassigned players if there are any
+        if (!dataModel.getPlayers().isEmpty()) {
+            summary.append("Unassigned Players:\n");
+            for (Player player : dataModel.getPlayers()) {
+                summary.append(" - ").append(player.getName()).append("\n");
+            }
+        }
+
+        summaryTextArea.setText(summary.toString());
+    }
+
+    private void updateConfirmButtonState() {
+        String name = tournamentNameTextField.getText();
+        String teamCountStr = teamCountTextField.getText();
+        String modeSelected = tournamentTypeComboBox.getValue();
+
+        boolean nameValid = (name != null && !name.isEmpty());
+        boolean teamCountValid = false;
+        try {
+            int teamCount = Integer.parseInt(teamCountStr);
+            teamCountValid = teamCount > 0;
+        } catch (NumberFormatException ignored) {}
+
+        boolean modeValid = (modeSelected != null);
+
+        boolean hasTeams = !dataModel.getTeams().isEmpty();
+        boolean anyTeamHasPlayers = dataModel.getTeams().stream().anyMatch(team -> !team.getPlayers().isEmpty());
+
+        boolean enable = nameValid && teamCountValid && modeValid && hasTeams && anyTeamHasPlayers;
+        confirmButton.setDisable(!enable);
+    }
+
     @FXML
     private void switchToPlayerAssignment(ActionEvent event) {
         // Validate inputs
-        String groupCountText = groupCountTextField.getText();
-        if (groupCountText == null || groupCountText.isEmpty()) {
-            showAlert("Invalid Input", "Number of Groups is required.");
+        String teamCountText = teamCountTextField.getText();
+        if (teamCountText == null || teamCountText.isEmpty()) {
+            showAlert("Invalid Input", "Number of Teams is required.");
             return;
         }
 
-        int groupCount;
+        int teamCount;
         try {
-            groupCount = Integer.parseInt(groupCountText);
-            if (groupCount <= 0) {
-                showAlert("Invalid Input", "Number of Groups must be greater than zero.");
+            teamCount = Integer.parseInt(teamCountText);
+            if (teamCount <= 0) {
+                showAlert("Invalid Input", "Number of Teams must be greater than zero.");
                 return;
             }
         } catch (NumberFormatException e) {
-            showAlert("Invalid Input", "Number of Groups must be a valid integer.");
+            showAlert("Invalid Input", "Number of Teams must be a valid integer.");
             return;
         }
+
+        dataModel.setTournamentName(tournamentNameTextField.getText());
+        dataModel.setTeamCount(teamCount);
 
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/PlayerAssignment.fxml"));
             Parent playerAssignmentUIParent = loader.load();
 
-            // Get the controller of the next scene
-            PlayerAssignmentController controller = loader.getController();
-            // Pass the number of groups to the controller
-            controller.setGroupCount(groupCount);
-
             Scene playerAssignmentUIScene = new Scene(playerAssignmentUIParent);
 
-            // Get current stage and set new scene
             Stage window = (Stage) ((Node) event.getSource()).getScene().getWindow();
             window.setScene(playerAssignmentUIScene);
             window.show();
@@ -79,5 +205,68 @@ public class CreateNewTournamentUIController {
 
     public void setAdminLabel(String adminName) {
         creatorIdLabel.setText(adminName);
+    }
+
+    @FXML
+    private void showTournamentTree(ActionEvent event) {
+        String modeSelected = tournamentTypeComboBox.getValue();
+        TournamentMode mode = getTournamentModeFromName(modeSelected);
+        if (mode == null) {
+            showAlert("Data Error", "Invalid tournament mode selected.");
+            return;
+        }
+
+        Tournament tournament = new Tournament(dataModel.getCreatorId(), dataModel.getTournamentName());
+        tournament.getConfig().setTeams(new ArrayList<>(dataModel.getTeams()));
+        tournament.getConfig().setTournamentMode(mode);
+
+        try {
+            tournament.generateTree();
+        } catch (IllegalStateException e) {
+            showAlert("Data Error", e.getMessage());
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/treeUI.fxml"));
+            Parent treeUIParent = loader.load();
+
+            TreeUIController controller = loader.getController();
+            controller.setStage((Stage)((Node) event.getSource()).getScene().getWindow());
+            controller.init(tournament);
+
+            Scene treeUIScene = new Scene(treeUIParent);
+            Stage window = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            window.setScene(treeUIScene);
+            window.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void backToMainMenu(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/menuUI.fxml"));
+            Parent mainMenuUIParent = loader.load();
+            Scene mainMenuUIScene = new Scene(mainMenuUIParent);
+
+            Stage window = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            window.setScene(mainMenuUIScene);
+            window.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            showAlert("Navigation Error", "Could not return to main menu.");
+        }
+    }
+
+    private TournamentMode getTournamentModeFromName(String modeName) {
+        return switch (modeName) {
+            case "Single Elimination" -> new SingleElimination();
+            case "Double Elimination" -> new DoubleElimination();
+            case "Round Robin" -> new RoundRobin();
+            case "Swiss" -> new Swiss();
+            default -> null;
+        };
     }
 }
