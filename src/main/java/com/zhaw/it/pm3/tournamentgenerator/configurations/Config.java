@@ -6,7 +6,7 @@ import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 
 import java.util.ArrayList;
 
-public class Config{
+public class Config {
 
     private String tournamentName;
     private String creatorId;
@@ -15,56 +15,56 @@ public class Config{
     private ArrayList<Team> teams;
     private Game game;
 
-    public Config(){
+    public Config() {
     }
 
     //Getters
-    public String getTournamentName(){
+    public String getTournamentName() {
         return tournamentName;
     }
 
-    public String getCreatorId(){
-        return creatorId;
-    }
-
-    public String getPassword(){
-        return password;
-    }
-
-    public TournamentMode getTournamentMode(){
-        return tournamentMode;
-    }
-
-    public ArrayList<Team> getTeams(){
-        return teams;
-    }
-
-    public Game getGame(){
-        return game;
-    }
-
     //Setters
-    public void setTournamentName(String tournamentName){
+    public void setTournamentName(String tournamentName) {
         this.tournamentName = tournamentName;
     }
 
-    public void setCreatorId(String creatorId){
+    public String getCreatorId() {
+        return creatorId;
+    }
+
+    public void setCreatorId(String creatorId) {
         this.creatorId = creatorId;
     }
 
-    public void setPassword(String password){
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
         this.password = password;
     }
 
-    public void setTournamentMode(TournamentMode tournamentMode){
+    public TournamentMode getTournamentMode() {
+        return tournamentMode;
+    }
+
+    public void setTournamentMode(TournamentMode tournamentMode) {
         this.tournamentMode = tournamentMode;
     }
 
-    public void setTeams(ArrayList<Team> teams){
+    public ArrayList<Team> getTeams() {
+        return teams;
+    }
+
+    public void setTeams(ArrayList<Team> teams) {
         this.teams = teams;
     }
 
-    public void setGame(Game game){
+    public Game getGame() {
+        return game;
+    }
+
+    public void setGame(Game game) {
         this.game = game;
     }
 }

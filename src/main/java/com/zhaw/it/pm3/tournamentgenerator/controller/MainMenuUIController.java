@@ -56,6 +56,7 @@ public class MainMenuUIController extends BaseMainController {
             openNextPage(loader, event, pageRoot);
 
             CreateNewTournamentUIController createNewTournamentUIController = loader.getController();
+            createNewTournamentUIController.setAdmin(SignInController.currentAdmin);
             createNewTournamentUIController.setAdminLabel(SignInController.currentAdminName);
 
         } catch (IOException e) {
@@ -92,6 +93,7 @@ public class MainMenuUIController extends BaseMainController {
             //Done manually here, to pass stage reference to controller
             Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
             controller.setStage(stage);
+            controller.setAdmin(SignInController.currentAdmin);
             stage.getScene().setRoot(pageRoot);
             controller.init(null);
             stage.show();
@@ -129,6 +131,7 @@ public class MainMenuUIController extends BaseMainController {
             stage.show();
 
             LoadTournamentController loadTournamentController = loader.getController();
+            loadTournamentController.setAdmin(SignInController.currentAdmin);
             loadTournamentController.setLabelAdminID(SignInController.currentAdminName);
         } catch (IOException e) {
             throw new RuntimeException(e);

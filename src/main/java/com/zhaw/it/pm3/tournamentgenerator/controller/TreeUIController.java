@@ -1,7 +1,13 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
+
+import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.DoubleElimination;
+import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.SingleElimination;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Match;
-import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
+import com.zhaw.it.pm3.tournamentgenerator.domain.TournamentTree;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
+import com.zhaw.it.pm3.tournamentgenerator.services.MessageCaster;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -16,7 +22,9 @@ import javafx.scene.layout.VBox;
 import javafx.scene.shape.Line;
 import javafx.stage.Stage;
 
+import javax.mail.MessagingException;
 import java.io.IOException;
+import java.nio.file.Paths;
 import java.util.*;
 
 public class TreeUIController extends BaseMainController {
@@ -35,6 +43,8 @@ public class TreeUIController extends BaseMainController {
     public Button startTournamentButton;
     @FXML
     public HBox buttonContainer;
+
+    private Administrator admin;
 
 
     private double              paneWidth = tournamentPane.getPrefWidth();
@@ -160,7 +170,6 @@ public class TreeUIController extends BaseMainController {
                 if (nextMatch != null) {
                     double[] startPos = matchPositions.get(match);
                     double[] endPos = matchPositions.get(nextMatch);
-
                     if (startPos != null && endPos != null) {
                         double startX, startY, endX, endY;
 
@@ -413,11 +422,25 @@ public class TreeUIController extends BaseMainController {
             controller.init(tournament);
 
             stage.getScene().setRoot(pageRoot);
+            if (admin != null) {
+                if (admin.getSenderEmail() != null || admin.getSenderPassword() != null ) {
+                    MessageCaster messageCaster = new MessageCaster(admin.getSenderEmail(),admin.getSenderPassword());
+                    messageCaster.sendEmailToAllPlayers(pageRoot,Paths.get( "tournament_tree.png").toString(), tournament.getConfig().getTeams());
+                }
+            }
+
+
             stage.setMinWidth(1000);
             stage.setMinHeight(402);
             stage.show();
         } catch (IOException e) {
             throw new RuntimeException("Failed to load the FXML file.", e);
+        } catch (MessagingException e) {
+            throw new RuntimeException(e);
         }
+    }
+
+    public void setAdmin(Administrator admin){
+        this.admin = admin;
     }
 }
