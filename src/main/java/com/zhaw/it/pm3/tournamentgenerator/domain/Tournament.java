@@ -55,7 +55,7 @@ public class Tournament {
     }
 
     public void startNextRound() {
-        if (roundsPlayed >= tournamentTree.getNumberOfRounds()) {
+        if (tournamentTree.getMatches().getLast().get(0).getTeam1().getName() != "TBD") {
             endTournament();
         } else if (tournamentTree.isRoundFinished(roundsPlayed)) {
             roundsPlayed++;
@@ -68,6 +68,7 @@ public class Tournament {
 
 
     public Leaderboard endTournament() {
+        System.out.println("Tournament " + config.getTournamentName() + " has ended.");
         return null;
     }
 
