@@ -2,6 +2,7 @@ package com.zhaw.it.pm3.tournamentgenerator.controller;
 
 import com.zhaw.it.pm3.tournamentgenerator.domain.DataModel;
 import com.zhaw.it.pm3.tournamentgenerator.persistence.PersistenceTournaments;
+import com.zhaw.it.pm3.tournamentgenerator.persistence.UserDataManager;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
@@ -67,7 +68,7 @@ public class SignInController extends BaseMainController {
         String password = userPasswordField.getText();
 
         if(isInputValid(username, password)){
-            if(PersistenceTournaments.validateAdminCredentials(username, password)){
+            if(UserDataManager.validateCredentials(username, password)){
                 handleSuccessfulLogin(username, password);
                 closeStageAfterDelay(event);
             } else{
@@ -125,9 +126,6 @@ public class SignInController extends BaseMainController {
         currentAdminName = username;
         currentAdmin = new Administrator(username);
         currentAdmin.setPassword(password);
-
-        PersistenceTournaments.selectedTournament.getConfig().setCreatorId(username);
-        PersistenceTournaments.selectedTournament.getConfig().setPassword(password);
 
         DataModel.getInstance().setCreatorId(username);
     }
