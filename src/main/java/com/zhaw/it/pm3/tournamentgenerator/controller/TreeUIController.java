@@ -1,11 +1,8 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
-import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.SingleElimination;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Match;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
-import com.zhaw.it.pm3.tournamentgenerator.domain.TournamentTree;
 import javafx.collections.FXCollections;
-import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -79,7 +76,8 @@ public class TreeUIController extends BaseMainController {
     public void updateTeams(){
         int i = 0;
     }
-    public void initComponents(){
+
+    public void initComponents() {
         int numberOfRounds = this.tournament.getTournamentTree().getNumberOfRounds();
 
         this.paneHeight = numberOfRounds * 200;
@@ -93,180 +91,8 @@ public class TreeUIController extends BaseMainController {
         tournamentPane.setPrefWidth(paneWidth);
         tournamentPane.setPrefHeight(paneHeight);
         tournamentPane.setLayoutY(TOOLBARHEIGHT);
-
-        toolBar.setPrefHeight(TOOLBARHEIGHT);
-        toolBar.setLayoutY(0);
-        toolBar.prefWidthProperty().bind(tournamentPane.prefWidthProperty());
-
-//        buttonContainer.setPrefWidth(paneWidth);
     }
 
-    private Tournament createMockTournament3() {
-        Tournament mockTournament = new Tournament();
-        TournamentTree mockTree = new TournamentTree();
-        mockTournament.getConfig().setTournamentMode(new SingleElimination());
-
-        Team team1 = new Team("Team 1");
-        Team team2 = new Team("Team 2");
-        Team team3 = new Team("Team 3");
-        Team team4 = new Team("Team 4");
-        Team team5 = new Team("Team 5");
-        Team team6 = new Team("Team 6");
-        Team team7 = new Team("Team 7");
-        Team team8 = new Team("Team 8");
-
-        Match match1 = new Match(team1, team2);
-        Match match2 = new Match(team3, team4);
-        Match match3 = new Match(team5, team6);
-        Match match4 = new Match(team7, team8);
-
-        Match semiFinalLeft = new Match();
-        Match semiFinalRight = new Match();
-
-        Match finalMatch = new Match();
-
-        match1.setNextMatch(semiFinalLeft);
-        match2.setNextMatch(semiFinalLeft);
-        match3.setNextMatch(semiFinalRight);
-        match4.setNextMatch(semiFinalRight);
-
-        semiFinalLeft.setNextMatch(finalMatch);
-        semiFinalRight.setNextMatch(finalMatch);
-
-        ArrayList<Match> firstRound = new ArrayList<>();
-        firstRound.add(match1);
-        firstRound.add(match2);
-        firstRound.add(match3);
-        firstRound.add(match4);
-
-        ArrayList<Match> secondRound = new ArrayList<>();
-        secondRound.add(semiFinalLeft);
-        secondRound.add(semiFinalRight);
-
-        ArrayList<Match> finalRound = new ArrayList<>();
-        finalRound.add(finalMatch);
-
-        ArrayList<ArrayList<Match>> rounds = new ArrayList<>();
-        rounds.add(firstRound);
-        rounds.add(secondRound);
-        rounds.add(finalRound);
-
-        mockTree.setMatches(rounds);
-        mockTournament.setTournamentTree(mockTree);
-
-        return mockTournament;
-    }
-
-    private Tournament createMockTournament4() {
-        Tournament mockTournament = new Tournament();
-        TournamentTree mockTree = new TournamentTree();
-        mockTournament.getConfig().setTournamentMode(new SingleElimination());
-
-        Team team1 = new Team("Team 1");
-        Team team2 = new Team("Team 2");
-        Team team3 = new Team("Team 3");
-        Team team4 = new Team("Team 4");
-        Team team5 = new Team("Team 5");
-        Team team6 = new Team("Team 6");
-        Team team7 = new Team("Team 7");
-        Team team8 = new Team("Team 8");
-        Team team9 = new Team("Team 9");
-        Team team10 = new Team("Team 10");
-        Team team11 = new Team("Team 11");
-        Team team12 = new Team("Team 12");
-        Team team13 = new Team("Team 13");
-        Team team14 = new Team("Team 14");
-        Team team15 = new Team("Team 15");
-        Team team16 = new Team("Team 16");
-        ArrayList<Team> teams = new ArrayList<>();
-        teams.add(team1);
-        teams.add(team2);
-        teams.add(team3);
-        teams.add(team4);
-        teams.add(team5);
-        teams.add(team6);
-        teams.add(team7);
-        teams.add(team8);
-        teams.add(team9);
-        teams.add(team10);
-        teams.add(team11);
-        teams.add(team12);
-        teams.add(team13);
-        teams.add(team14);
-        teams.add(team15);
-        teams.add(team16);
-        mockTournament.getConfig().setTeams(teams);
-
-        Match match1 = new Match(team1, team2);
-        Match match2 = new Match(team3, team4);
-        Match match3 = new Match(team5, team6);
-        Match match4 = new Match(team7, team8);
-        Match match5 = new Match(team9, team10);
-        Match match6 = new Match(team11, team12);
-        Match match7 = new Match(team13, team14);
-        Match match8 = new Match(team15, team16);
-
-        Match quarterFinalLeft1 = new Match();
-        Match quarterFinalRight1 = new Match();
-        Match quarterFinalLeft2 = new Match();
-        Match quarterFinalRight2 = new Match();
-
-        Match semiFinalLeft = new Match();
-        Match semiFinalRight = new Match();
-
-        Match finalMatch = new Match();
-
-        match1.setNextMatch(quarterFinalLeft1);
-        match2.setNextMatch(quarterFinalLeft1);
-        match3.setNextMatch(quarterFinalLeft2);
-        match4.setNextMatch(quarterFinalLeft2);
-        match5.setNextMatch(quarterFinalRight1);
-        match6.setNextMatch(quarterFinalRight1);
-        match7.setNextMatch(quarterFinalRight2);
-        match8.setNextMatch(quarterFinalRight2);
-
-        quarterFinalLeft1.setNextMatch(semiFinalLeft);
-        quarterFinalLeft2.setNextMatch(semiFinalLeft);
-        quarterFinalRight1.setNextMatch(semiFinalRight);
-        quarterFinalRight2.setNextMatch(semiFinalRight);
-
-        semiFinalLeft.setNextMatch(finalMatch);
-        semiFinalRight.setNextMatch(finalMatch);
-
-        ArrayList<Match> firstRound = new ArrayList<>();
-        firstRound.add(match1);
-        firstRound.add(match2);
-        firstRound.add(match3);
-        firstRound.add(match4);
-        firstRound.add(match5);
-        firstRound.add(match6);
-        firstRound.add(match7);
-        firstRound.add(match8);
-
-        ArrayList<Match> secondRound = new ArrayList<>();
-        secondRound.add(quarterFinalLeft1);
-        secondRound.add(quarterFinalLeft2);
-        secondRound.add(quarterFinalRight1);
-        secondRound.add(quarterFinalRight2);
-
-        ArrayList<Match> thirdRound = new ArrayList<>();
-        thirdRound.add(semiFinalLeft);
-        thirdRound.add(semiFinalRight);
-
-        ArrayList<Match> finalRound = new ArrayList<>();
-        finalRound.add(finalMatch);
-
-        ArrayList<ArrayList<Match>> rounds = new ArrayList<>();
-        rounds.add(firstRound);
-        rounds.add(secondRound);
-        rounds.add(thirdRound);
-        rounds.add(finalRound);
-
-        mockTree.setMatches(rounds);
-        mockTournament.setTournamentTree(mockTree);
-
-        return mockTournament;
-    }
 
     private void drawTournamentTree() {
         tournamentPane.getChildren().clear(); // Clear previous contents
@@ -565,6 +391,17 @@ public class TreeUIController extends BaseMainController {
 
     @FXML
     void openPlayTournament(ActionEvent event) {
+        for (ComboBox<Team> comboBox : comboBoxTeamMap.keySet()) {
+            Team selectedTeam = comboBox.getValue();
+            if (selectedTeam == null || selectedTeam.getName().equals("Nicht zugewiesen")) {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Fehler");
+                alert.setHeaderText(null);
+                alert.setContentText("Alle Teams müssen zugewiesen sein, um fortzufahren.");
+                alert.showAndWait();
+                return;
+            }
+        }
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/scoreTreeUI.fxml"));
             Pane pageRoot = loader.load();
