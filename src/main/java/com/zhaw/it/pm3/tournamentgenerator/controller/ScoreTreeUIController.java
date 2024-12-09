@@ -21,11 +21,7 @@ import javafx.scene.shape.Line;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class ScoreTreeUIController extends BaseMainController{
 
@@ -71,9 +67,13 @@ public class ScoreTreeUIController extends BaseMainController{
 
     public void initComponents(){
         int numberOfRounds = this.tournament.getTournamentTree().getNumberOfRounds();
-
-        this.paneHeight = numberOfRounds * 200;
-        this.paneWidth = numberOfRounds * 266;
+        if (numberOfRounds>=30) {
+            this.paneHeight = 30 * 300;
+            this.paneWidth = 30 * 399;
+        } else {
+            this.paneHeight = numberOfRounds * 300;
+            this.paneWidth = numberOfRounds * 399;
+        }
 
         stage.setMaxWidth(paneWidth);
         double TOOLBARHEIGHT = 60;
@@ -84,6 +84,8 @@ public class ScoreTreeUIController extends BaseMainController{
         tournamentPane.setPrefWidth(paneWidth);
         tournamentPane.setPrefHeight(paneHeight);
         tournamentPane.setLayoutY(TOOLBARHEIGHT);
+
+
 
         toolBar.setPrefHeight(TOOLBARHEIGHT);
         toolBar.setLayoutY(0);
