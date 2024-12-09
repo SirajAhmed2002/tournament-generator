@@ -277,7 +277,7 @@ public class CreateNewTournamentUIController {
         return (maxPlayers - minPlayers) >= 1;
     }
 
-    private void showConfirmationDialog(ActionEvent event) {
+    private void showConfirmationDialog(ActionEvent event) throws FileNotFoundException{
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Confirm Team Distribution");
         alert.setHeaderText("The team distribution is not balanced.");
