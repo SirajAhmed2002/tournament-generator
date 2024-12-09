@@ -92,6 +92,7 @@ public class SignInController extends BaseMainController {
 
             Stage stage = new Stage();
             stage.setScene(new Scene(loginUIParent));
+            stage.setOnCloseRequest(e -> mainMenuUIController.enableSignInButton());
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();
@@ -102,6 +103,7 @@ public class SignInController extends BaseMainController {
     @FXML
     private void backToMainMenu(ActionEvent event) {
         ((Stage) ((Node) event.getSource()).getScene().getWindow()).close();
+        mainMenuUIController.enableSignInButton();
     }
 
     private boolean isInputValid(String username, String password) {
@@ -130,7 +132,10 @@ public class SignInController extends BaseMainController {
 
     private void closeStageAfterDelay(ActionEvent event) {
         PauseTransition pause = new PauseTransition(Duration.seconds(1));
-        pause.setOnFinished(e -> ((Stage) ((Node) event.getSource()).getScene().getWindow()).close());
+        pause.setOnFinished(e -> {
+            ((Stage) ((Node) event.getSource()).getScene().getWindow()).close();
+            mainMenuUIController.enableSignInButton();
+        });
         pause.play();
     }
 

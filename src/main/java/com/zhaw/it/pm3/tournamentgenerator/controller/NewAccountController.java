@@ -98,6 +98,7 @@ public class NewAccountController extends BaseMainController {
                 if (mainMenuUIController != null) {
                     mainMenuUIController.changeStartTournamentButton(false);
                     mainMenuUIController.changeLoadTournamentButton(true);
+                    mainMenuUIController.enableSignInButton();
                 }
 
                 PauseTransition pause = new PauseTransition(Duration.seconds(1));
@@ -125,7 +126,7 @@ public class NewAccountController extends BaseMainController {
             Parent signInUIParent = loader.load();
 
             SignInController signInController = loader.getController();
-            signInController.setSignInController(new MainMenuUIController());
+            signInController.setSignInController(mainMenuUIController);
 
             Stage stage = new Stage();
             stage.setScene(new Scene(signInUIParent));

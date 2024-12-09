@@ -209,7 +209,9 @@ public class PlayerAssignmentController extends BaseMainController {
     @FXML
     private void generateRandomTeams(ActionEvent event) {
         int teamCount = dataModel.getTeamCount();
-        RandomTeamGenerator.generateTeams(teamCount);
+        RandomTeamGenerator randomTeamGenerator = new RandomTeamGenerator();
+        randomTeamGenerator.setPlayerAssignmentController(this);
+        randomTeamGenerator.generateTeams(teamCount);
 
         // Refresh the UI
         teamsTableView.setItems(dataModel.getTeams());

@@ -9,7 +9,9 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
+import javafx.scene.Group;
 import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -148,6 +150,23 @@ public class ScoreTreeUIController extends BaseMainController{
         drawMatch(finalMatch, x, y);
         matchPositions.put(finalMatch, new double[]{x, y});
         this.finalMatch = finalMatch;
+    }
+
+    private void drawWinnerLabel(Team winner, double boxX, double boxY) {
+        Label winnerLabel = new Label("Winner: " + winner.getName() + "!");
+        winnerLabel.setStyle("-fx-font-weight: bold; -fx-text-fill: green; -fx-font-size: 20px;");
+
+        // Measure the width of the label
+        new Scene(new Group(winnerLabel));
+        winnerLabel.applyCss();
+        double labelWidth = winnerLabel.prefWidth(-1);
+
+        double labelX = boxX + (BOXWIDTH - labelWidth) / 2; // Center the label above the box
+        double labelY = boxY - BOXHEIGHT;
+
+        winnerLabel.setLayoutX(labelX);
+        winnerLabel.setLayoutY(labelY);
+        tournamentPane.getChildren().add(winnerLabel);
     }
 
     private void drawLeftMatches(List<Match> matches, Map<Match, double[]> matchPositions,
@@ -290,6 +309,7 @@ public class ScoreTreeUIController extends BaseMainController{
 
     @FXML
     public void generateNextRound() {
+        warningLabel.setVisible(false);
         ArrayList<Team> roundRankingList = new ArrayList<>();
         ArrayList<ArrayList<Match>> rounds = this.tournament.getTournamentTree().getMatches();
         int currentRound = this.tournament.getRoundsPlayed();
@@ -418,10 +438,12 @@ public class ScoreTreeUIController extends BaseMainController{
             // Check if the final match is played
             if (this.finalMatch.isPlayed()) {
                 podestButton.setDisable(false);
+                nextRoundButton.setDisable(true);
                 for (int i = 0; i < sortedList.size(); i++) {
                     rankedTeams.put(sortedList.get(i), i + 1);
                 }
                 this.tournament.startNextRound();
+                drawWinnerLabel(this.finalMatch.getWinner(), paneWidth / 2 - BOXWIDTH / 2, paneHeight / 2 - BOXHEIGHT * 1.5);
                 return;
             }
         }
@@ -561,8 +583,11 @@ public class ScoreTreeUIController extends BaseMainController{
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.getScene().setRoot(pageRoot);
-            stage.setMinWidth(1000);
-            stage.setMinHeight(402);
+            stage.setWidth(600);
+            stage.setHeight(400);
+            stage.setMaxWidth(600);
+            stage.setMinWidth(600);
+            stage.setMinHeight(400);
             stage.show();
         } catch (IOException e) {
             throw new RuntimeException("Failed to load the FXML file.", e);

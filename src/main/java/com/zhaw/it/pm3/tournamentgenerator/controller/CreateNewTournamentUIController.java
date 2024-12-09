@@ -21,6 +21,7 @@ import javafx.stage.Stage;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Optional;
 
 public class CreateNewTournamentUIController {
 
@@ -157,9 +158,9 @@ public class CreateNewTournamentUIController {
         boolean modeValid = (modeSelected != null);
 
         boolean hasTeams = !dataModel.getTeams().isEmpty();
-        boolean anyTeamHasPlayers = dataModel.getTeams().stream().anyMatch(team -> !team.getPlayers().isEmpty());
+        boolean allTeamsHavePlayers = dataModel.getTeams().stream().allMatch(team -> !team.getPlayers().isEmpty());
 
-        boolean enable = nameValid && teamCountValid && modeValid && hasTeams && anyTeamHasPlayers;
+        boolean enable = nameValid && teamCountValid && modeValid && hasTeams && allTeamsHavePlayers;
         confirmButton.setDisable(!enable);
     }
 
@@ -175,8 +176,8 @@ public class CreateNewTournamentUIController {
         int teamCount;
         try {
             teamCount = Integer.parseInt(teamCountText);
-            if (teamCount <= 0) {
-                showAlert("Invalid Input", "Number of Teams must be greater than zero.");
+            if (teamCount <= 1) {
+                showAlert("Invalid Input", "Number of Teams must be greater than one.");
                 return;
             }
         } catch (NumberFormatException e) {
@@ -220,6 +221,75 @@ public class CreateNewTournamentUIController {
 
     @FXML
     private void showTournamentTree(ActionEvent event) throws FileNotFoundException {
+        // Wenn die Verteilung ungleichmäßig ist, zeige den Dialog
+        if (validateTeamPlayerDistribution()) {
+            showConfirmationDialog(event);
+            return;
+        }
+        // Andernfalls fahre fort
+        continueShowTournamentTree(event);
+    }
+
+    @FXML
+    private void backToMainMenu(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/menuUI.fxml"));
+            Parent mainMenuUIParent = loader.load();
+            Scene mainMenuUIScene = new Scene(mainMenuUIParent);
+
+            Stage window = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            window.setScene(mainMenuUIScene);
+            window.setWidth(600);
+            window.setHeight(400);
+            window.setMaxWidth(600);
+            window.setMinWidth(600);
+            window.setMinHeight(400);
+            window.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            showAlert("Navigation Error", "Could not return to main menu.");
+        }
+    }
+
+    private TournamentMode getTournamentModeFromName(String modeName) {
+        return switch (modeName) {
+            case "Single Elimination" -> new SingleElimination();
+            case "Double Elimination" -> new DoubleElimination();
+            case "Round Robin" -> new RoundRobin();
+            case "Swiss" -> new Swiss();
+            default -> null;
+        };
+    }
+
+    private boolean validateTeamPlayerDistribution() {
+        // Initialisiere Min- und Max-Werte
+        int minPlayers = Integer.MAX_VALUE;
+        int maxPlayers = Integer.MIN_VALUE;
+
+        // Iteriere durch die Teams und finde min/max Spieleranzahl
+        for (Team team : dataModel.getTeams()) {
+            int playerCount = team.getPlayers().size();
+            minPlayers = Math.min(minPlayers, playerCount);
+            maxPlayers = Math.max(maxPlayers, playerCount);
+        }
+
+        // Prüfe, ob die Differenz zwischen max und min >= 1 ist
+        return (maxPlayers - minPlayers) >= 1;
+    }
+
+    private void showConfirmationDialog(ActionEvent event) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Confirm Team Distribution");
+        alert.setHeaderText("The team distribution is not balanced.");
+        alert.setContentText("Do you want to proceed anyway?");
+
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            continueShowTournamentTree(event);
+        }
+    }
+
+    private void continueShowTournamentTree(ActionEvent event) throws FileNotFoundException{
         String modeSelected = tournamentTypeComboBox.getValue();
         TournamentMode mode = getTournamentModeFromName(modeSelected);
         if (mode == null) {
@@ -254,31 +324,5 @@ public class CreateNewTournamentUIController {
         } catch (IOException e) {
             e.printStackTrace();
         }
-    }
-
-    @FXML
-    private void backToMainMenu(ActionEvent event) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/menuUI.fxml"));
-            Parent mainMenuUIParent = loader.load();
-            Scene mainMenuUIScene = new Scene(mainMenuUIParent);
-
-            Stage window = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            window.setScene(mainMenuUIScene);
-            window.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-            showAlert("Navigation Error", "Could not return to main menu.");
-        }
-    }
-
-    private TournamentMode getTournamentModeFromName(String modeName) {
-        return switch (modeName) {
-            case "Single Elimination" -> new SingleElimination();
-            case "Double Elimination" -> new DoubleElimination();
-            case "Round Robin" -> new RoundRobin();
-            case "Swiss" -> new Swiss();
-            default -> null;
-        };
     }
 }
