@@ -126,7 +126,7 @@ public class NewAccountController extends BaseMainController {
             Parent signInUIParent = loader.load();
 
             SignInController signInController = loader.getController();
-            signInController.setSignInController(new MainMenuUIController());
+            signInController.setSignInController(mainMenuUIController);
 
             Stage stage = new Stage();
             stage.setScene(new Scene(signInUIParent));
