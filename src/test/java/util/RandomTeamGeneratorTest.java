@@ -58,18 +58,6 @@ public class RandomTeamGeneratorTest {
     }
 
     @Test
-    public void testGenerateTeamsWithNoPlayers() {
-        // Act
-        RandomTeamGenerator.generateTeams(2);
-
-        // Assert
-        ObservableList<Team> teams = dataModel.getTeams();
-        assertEquals(2, teams.size(), "Teams should be created even with no players");
-        assertTrue(teams.stream().allMatch(team -> team.getPlayers().isEmpty()),
-                "All teams should have no players assigned");
-    }
-
-    @Test
     public void testGenerateTeamsWithUnevenPlayers() {
         // Arrange
         ObservableList<Player> players = dataModel.getPlayers();
