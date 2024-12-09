@@ -43,8 +43,7 @@ public class PersistenceTournaments {
     public static void overwriteTournaments(String filepath) {
         try (Reader reader = new FileReader(filepath)) {
             Gson gson = new Gson();
-            Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {
-            }.getType();
+            Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {}.getType();
             currentTournaments = gson.fromJson(reader, tournamentListType);
             writeTournamentsToJSON();
         } catch (IOException e) {
@@ -55,8 +54,7 @@ public class PersistenceTournaments {
     public static boolean validateAdminCredentials(String username, String password) {
         try (Reader reader = new FileReader(filePathJSON)) {
             Gson gson = new Gson();
-            Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {
-            }.getType();
+            Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {}.getType();
             ArrayList<Tournament> allTournaments = gson.fromJson(reader, tournamentListType);
             for (Tournament tournament : allTournaments) {
                 String storedUsername = tournament.getConfig().getCreatorId();
@@ -73,12 +71,12 @@ public class PersistenceTournaments {
     }
 
 
+
     public static ArrayList<Tournament> findAllTournamentsFromCreatorID(String creatorID) {
         ArrayList<Tournament> creatorIDtournaments = new ArrayList<>();
         Gson gson = new Gson();
         try (Reader reader = new FileReader(filePathJSON)) {
-            Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {
-            }.getType();
+            Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {}.getType();
             ArrayList<Tournament> allTournaments = gson.fromJson(reader, tournamentListType);
             for (Tournament tournament : allTournaments) {
                 if (tournament.getConfig().getCreatorId() != null && tournament.getConfig().getCreatorId().compareTo(creatorID) == 0) {
@@ -96,8 +94,7 @@ public class PersistenceTournaments {
         ArrayList<Tournament> sameTournamentNameTournaments = new ArrayList<>();
         Gson gson = new Gson();
         try (Reader reader = new FileReader(filePathJSON)) {
-            Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {
-            }.getType();
+            Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {}.getType();
             ArrayList<Tournament> allTournaments = gson.fromJson(reader, tournamentListType);
             for (Tournament tournament : allTournaments) {
                 if (tournament.getConfig().getTournamentName() != null && tournament.getConfig().getTournamentName().equals(tournamentName)) {
@@ -110,12 +107,11 @@ public class PersistenceTournaments {
         return sameTournamentNameTournaments;
     }
 
-    public static ArrayList<Tournament> findAllTournamentsFromSameTournamentMode(TournamentMode tournamentMode) {
+    public static ArrayList<Tournament> findAllTournamentsFromSameTournamentMode (TournamentMode tournamentMode){
         ArrayList<Tournament> sameTournamentModeTournaments = new ArrayList<>();
         Gson gson = new Gson();
         try (Reader reader = new FileReader(filePathJSON)) {
-            Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {
-            }.getType();
+            Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {}.getType();
             ArrayList<Tournament> allTournaments = gson.fromJson(reader, tournamentListType);
             for (Tournament tournament : allTournaments) {
                 if (tournament.getConfig().getTournamentMode() != null && tournament.getConfig().getTournamentMode().equals(tournamentMode)) {
@@ -129,12 +125,11 @@ public class PersistenceTournaments {
         return sameTournamentModeTournaments;
     }
 
-    public static ArrayList<Tournament> findAllTournamentsFromSameGame(String game) {
+    public static ArrayList<Tournament> findAllTournamentsFromSameGame (String game){
         ArrayList<Tournament> sameGameTournaments = new ArrayList<>();
         Gson gson = new Gson();
         try (Reader reader = new FileReader(filePathJSON)) {
-            Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {
-            }.getType();
+            Type tournamentListType = new TypeToken<ArrayList<Tournament>>() {}.getType();
             ArrayList<Tournament> allTournaments = gson.fromJson(reader, tournamentListType);
             for (Tournament tournament : allTournaments) {
                 if (tournament.getConfig().getGame() != null && tournament.getConfig().getGame().equals(game)) {
@@ -183,7 +178,7 @@ public class PersistenceTournaments {
 
         ArrayList<Tournament> tournaments = findAllTournamentBySameTournamentName("Tournament1");
 
-        for (Tournament tournament : tournaments) {
+        for (Tournament tournament : tournaments){
             System.out.println(tournament.getConfig().getTournamentName());
         }
     }
