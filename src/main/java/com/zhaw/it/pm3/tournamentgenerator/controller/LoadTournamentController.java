@@ -1,6 +1,7 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
-import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
+import com.zhaw.it.pm3.tournamentgenerator.configurations.Config;
+import com.zhaw.it.pm3.tournamentgenerator.domain.DataModel;
 import com.zhaw.it.pm3.tournamentgenerator.persistence.PersistenceTournaments;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
 import javafx.collections.FXCollections;
@@ -16,19 +17,21 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.util.ArrayList;
+
+import static com.zhaw.it.pm3.tournamentgenerator.controller.BaseMainController.openNextPage;
 
 public class LoadTournamentController {
 
     @FXML
-    private TableColumn<Tournament, String> columnID;
+    private TableColumn<Config, String> columnID;
 
     @FXML
-    private TableColumn<Tournament, String> columnMode;
+    private TableColumn<Config, String> columnMode;
 
     @FXML
-    private TableColumn<Tournament, String> columnName;
+    private TableColumn<Config, String> columnName;
 
     @FXML
     private Button loadJSONFileButton;
@@ -49,7 +52,7 @@ public class LoadTournamentController {
     private Button resetButton;
 
     @FXML
-    private TableView<Tournament> tableViewTournament;
+    private TableView<Config> tableViewTournament;
 
     @FXML
     private TextField textfieldFile;
@@ -61,11 +64,11 @@ public class LoadTournamentController {
 
 
     public String readFilepath;
-    private ObservableList<Tournament> tournamentList = FXCollections.observableArrayList();
+    private ObservableList<Config> configs = FXCollections.observableArrayList();
     private String initialFilePath = System.getProperty("user.dir") + File.separator + "src" + File.separator + "main" + File.separator + "resources";
 
     @FXML
-    void loadJSONFile(ActionEvent event) {
+    void loadJSONFile(ActionEvent event) throws FileNotFoundException {
         readFilepath = textfieldFile.getText();
 
         if (readFilepath.isEmpty() || readFilepath.trim().isEmpty()) {
@@ -76,15 +79,13 @@ public class LoadTournamentController {
             return;
         }
 
-        PersistenceTournaments.overwriteTournaments(readFilepath);
-        PersistenceTournaments.creatorIDtournaments = PersistenceTournaments.findAllTournamentsFromCreatorID(labelAdminID.getText());
+        configs = FXCollections.observableArrayList(PersistenceTournaments.loadConfigs());
 
-        tournamentList = FXCollections.observableArrayList(PersistenceTournaments.creatorIDtournaments);
 
-        columnID.setCellValueFactory(new PropertyValueFactory<>("id"));
-        columnName.setCellValueFactory(new PropertyValueFactory<>("name"));
-
-        tableViewTournament.setItems(tournamentList);
+        columnName.setCellValueFactory(new PropertyValueFactory<>("tournamentName"));
+        columnID.setCellValueFactory(new PropertyValueFactory<>("creatorId"));
+        columnMode.setCellValueFactory(new PropertyValueFactory<>("tournamentMode"));
+        tableViewTournament.setItems(configs);
 
     }
 
@@ -137,16 +138,34 @@ public class LoadTournamentController {
 
     @FXML
     void selectTournament(ActionEvent event) {
-        Tournament chosenTournament = tableViewTournament.getSelectionModel().getSelectedItem();
-        PersistenceTournaments.selectedTournament = chosenTournament;
-        System.out.println("Selected Tournament: " + PersistenceTournaments.selectedTournament.getName());
+        Config chosenTournament = tableViewTournament.getSelectionModel().getSelectedItem();
+        DataModel.getInstance().setTournamentName(chosenTournament.getTournamentName());
+        DataModel.getInstance().setCreatorId(chosenTournament.getCreatorId());
+        DataModel.getInstance().setTeamCount(chosenTournament.getTeams().size());
+        DataModel.getInstance().setSelectedTournamentMode(chosenTournament.getTournamentMode().toString());
+
+        DataModel.getInstance().setTeams(FXCollections.observableArrayList(chosenTournament.getTeams()));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/createNewTournamentUI.fxml"));
+
+
+        try {
+            Pane pageRoot = loader.load();
+            openNextPage(loader, event, pageRoot);
+
+            CreateNewTournamentUIController createNewTournamentUIController = loader.getController();
+            createNewTournamentUIController.setAdmin(SignInController.currentAdmin);
+            createNewTournamentUIController.setAdminLabel(SignInController.currentAdminName);
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML
-    void searchTournamentByID(ActionEvent event) {
-        ArrayList<Tournament> searchedTournament = PersistenceTournaments.findAllTournamentsFromCreatorID(labelAdminID.getText());
+    void searchTournamentByID(ActionEvent event) throws FileNotFoundException {
+        configs = FXCollections.observableArrayList(PersistenceTournaments.loadConfigs());
 
-        if (searchedTournament.isEmpty()) {
+        if (configs.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.WARNING);
             alert.setTitle("Warnung");
             alert.setHeaderText("Keine Turniere gefunden");
@@ -158,16 +177,13 @@ public class LoadTournamentController {
             SignInController.isLoginSuccessful = true;
         }
 
-        tournamentList = FXCollections.observableArrayList(searchedTournament);
-        tableViewTournament.setItems(tournamentList);
         resetButton.setVisible(true);
         searchIDButton.setVisible(false);
     }
 
     @FXML
-    void resetSearch(ActionEvent event) {
-        tournamentList = FXCollections.observableArrayList(PersistenceTournaments.creatorIDtournaments);
-        tableViewTournament.setItems(tournamentList);
+    void resetSearch(ActionEvent event) throws FileNotFoundException {
+        configs = FXCollections.observableArrayList(PersistenceTournaments.loadConfigs());
 
         resetButton.setVisible(false);
         searchIDButton.setVisible(true);
