@@ -1,10 +1,7 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
-import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.DoubleElimination;
-import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.SingleElimination;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Match;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
-import com.zhaw.it.pm3.tournamentgenerator.domain.TournamentTree;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import com.zhaw.it.pm3.tournamentgenerator.services.MessageCaster;
@@ -78,6 +75,7 @@ public class TreeUIController extends BaseMainController {
 
         this.observableAllTeams = FXCollections.observableArrayList(this.tournament.getConfig().getTeams());
         this.observableAllTeams.add(unassigned);
+        ScrollPane scrollPane = new ScrollPane();
 
         initComponents();
         drawTournamentTree();
@@ -88,10 +86,20 @@ public class TreeUIController extends BaseMainController {
     }
 
     public void initComponents() {
-        int numberOfRounds = this.tournament.getTournamentTree().getNumberOfRounds();
-
-        this.paneHeight = numberOfRounds * 200;
-        this.paneWidth = numberOfRounds * 266;
+        int numberOfTeams = this.tournament.getTournamentTree().getTeams().size();
+        if (numberOfTeams <= 4) {
+            this.paneHeight = 500;
+            this.paneWidth = 700;
+        } else if (numberOfTeams <=8) {
+            this.paneHeight = 750;
+            this.paneWidth = 1000;
+        } else if (numberOfTeams <= 16) {
+            this.paneHeight = 1000;
+            this.paneWidth = 1500;
+        } else {
+            this.paneHeight = 1100;
+            this.paneWidth = 1700;
+        }
 
         stage.setMaxWidth(paneWidth);
         stage.setMaxHeight(paneHeight + TOOLBARHEIGHT);

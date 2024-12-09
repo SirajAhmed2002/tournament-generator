@@ -3,7 +3,6 @@ package com.zhaw.it.pm3.tournamentgenerator.controller;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
 import com.zhaw.it.pm3.tournamentgenerator.persons.RankedTeam;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
-import com.zhaw.it.pm3.tournamentgenerator.services.ScoreKeeper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;

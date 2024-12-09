@@ -22,7 +22,7 @@ public class DoubleElimination extends TournamentMode {
 
         ArrayList<Match> matchesWinners = tournamentTree.getMatchesForRound(round);
         ArrayList<Match> matchesLosers = tournamentTree.getMatchesForRound(numLoserRound);
-        if (!Objects.equals(matchesWinners.get(0).getTeam1().getName(), "TBD")) {
+        if (!Objects.equals(matchesWinners.getFirst().getTeam1().getName(), "TBD")) {
             for (int i = 0; i < matchesWinners.size(); i++) {
                 matchesWinners.get(i).setTeam1(winners.get(i * 2));
                 matchesWinners.get(i).setTeam2(winners.get(i * 2 + 1));

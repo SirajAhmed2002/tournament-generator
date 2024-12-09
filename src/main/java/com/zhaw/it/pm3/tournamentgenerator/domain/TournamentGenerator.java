@@ -2,7 +2,6 @@ package com.zhaw.it.pm3.tournamentgenerator.domain;
 
 
 import com.zhaw.it.pm3.tournamentgenerator.configurations.Config;
-import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.TournamentMode;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 
 import java.util.ArrayList;

@@ -56,15 +56,6 @@ public class Match {
         return isPlayed;
     }
 
-    public void setTeam1Score(int team1Score) {
-        this.team1Score = team1Score;
-    }
-
-
-    public void setTeam2Score(int team2Score) {
-        this.team2Score = team2Score;
-    }
-
     public void setPlayed(boolean isPlayed) {
         this.isPlayed = isPlayed;
     }

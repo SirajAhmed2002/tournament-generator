@@ -21,11 +21,7 @@ import javafx.scene.shape.Line;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class ScoreTreeUIController extends BaseMainController{
 
@@ -70,10 +66,20 @@ public class ScoreTreeUIController extends BaseMainController{
     }
 
     public void initComponents(){
-        int numberOfRounds = this.tournament.getTournamentTree().getNumberOfRounds();
-
-        this.paneHeight = numberOfRounds * 200;
-        this.paneWidth = numberOfRounds * 266;
+        int numberOfTeams = this.tournament.getTournamentTree().getTeams().size();
+        if (numberOfTeams <= 4) {
+            this.paneHeight = 500;
+            this.paneWidth = 700;
+        } else if (numberOfTeams <=8) {
+            this.paneHeight = 750;
+            this.paneWidth = 1000;
+        } else if (numberOfTeams <= 16) {
+            this.paneHeight = 1000;
+            this.paneWidth = 1500;
+        } else {
+            this.paneHeight = 1100;
+            this.paneWidth = 1700;
+        }
 
         stage.setMaxWidth(paneWidth);
         double TOOLBARHEIGHT = 60;
@@ -84,6 +90,8 @@ public class ScoreTreeUIController extends BaseMainController{
         tournamentPane.setPrefWidth(paneWidth);
         tournamentPane.setPrefHeight(paneHeight);
         tournamentPane.setLayoutY(TOOLBARHEIGHT);
+
+
 
         toolBar.setPrefHeight(TOOLBARHEIGHT);
         toolBar.setLayoutY(0);
@@ -242,19 +250,21 @@ public class ScoreTreeUIController extends BaseMainController{
         team2Box.setSpacing(10);
         team2Box.setAlignment(Pos.CENTER);
 
-        if(! "TBD".equals(team1Label.getText())){
+        if(! "TBD".equals(team1Label.getText()) && ! "Bye".equals(team2Label.getText()) ){
             TextField team1Score = new TextField();
             team1Score.setId("score1-" + match.hashCode());
             team1Score.setPrefWidth(50);
             team1Box.getChildren().add(team1Score);
         }
 
-        if(! "TBD".equals(team2Label.getText())){
+        if(! "TBD".equals(team2Label.getText()) && ! "Bye".equals(team2Label.getText()) ){
             TextField team2Score = new TextField();
             team2Score.setId("score2-" + match.hashCode());
             team2Score.setPrefWidth(50);
             team2Box.getChildren().add(team2Score);
         }
+
+
 
         matchBox.getChildren().addAll(team1Box, team2Box);
         tournamentPane.getChildren().add(matchBox);
