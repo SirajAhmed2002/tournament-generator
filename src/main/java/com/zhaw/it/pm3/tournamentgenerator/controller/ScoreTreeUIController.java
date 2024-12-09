@@ -250,19 +250,21 @@ public class ScoreTreeUIController extends BaseMainController{
         team2Box.setSpacing(10);
         team2Box.setAlignment(Pos.CENTER);
 
-        if(! "TBD".equals(team1Label.getText())){
+        if(! "TBD".equals(team1Label.getText()) && ! "Bye".equals(team2Label.getText()) ){
             TextField team1Score = new TextField();
             team1Score.setId("score1-" + match.hashCode());
             team1Score.setPrefWidth(50);
             team1Box.getChildren().add(team1Score);
         }
 
-        if(! "TBD".equals(team2Label.getText())){
+        if(! "TBD".equals(team2Label.getText()) && ! "Bye".equals(team2Label.getText()) ){
             TextField team2Score = new TextField();
             team2Score.setId("score2-" + match.hashCode());
             team2Score.setPrefWidth(50);
             team2Box.getChildren().add(team2Score);
         }
+
+
 
         matchBox.getChildren().addAll(team1Box, team2Box);
         tournamentPane.getChildren().add(matchBox);
