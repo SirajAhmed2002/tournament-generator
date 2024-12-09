@@ -236,4 +236,28 @@ public class PlayerAssignmentController extends BaseMainController {
             throw new RuntimeException(e);
         }
     }
+
+    @FXML
+    private void renameTeam(ActionEvent event) {
+        Team selectedTeam = teamsTableView.getSelectionModel().getSelectedItem();
+        if (selectedTeam != null) {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/EditTeamName.fxml"));
+                Parent root = loader.load();
+
+                EditTeamNameController controller = loader.getController();
+                controller.setTeam(selectedTeam);
+
+                Stage stage = new Stage();
+                stage.setScene(new Scene(root));
+                stage.showAndWait();
+
+                teamsTableView.refresh(); // Refresh to show updated team name
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        } else {
+            // Show alert: No team selected
+        }
+    }
 }

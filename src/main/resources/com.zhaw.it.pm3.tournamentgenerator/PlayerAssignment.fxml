@@ -65,6 +65,9 @@
                                      style="-fx-alignment: CENTER_LEFT; -fx-font-size: 14px;" />
                     </columns>
                 </TableView>
+                <HBox spacing="10" alignment="CENTER">
+                    <Button fx:id="renameTeamButton" text="Rename Team" onAction="#renameTeam" styleClass="button"/>
+                </HBox>
                 <Label text="Team Players" style="-fx-font-size: 18px; -fx-text-fill: #4C566A;" />
                 <TableView fx:id="teamPlayersTableView" prefHeight="190.0" prefWidth="220.0"
                            style="-fx-background-color: #ECEFF4; -fx-border-color: #D8DEE9; -fx-border-radius: 4;">
