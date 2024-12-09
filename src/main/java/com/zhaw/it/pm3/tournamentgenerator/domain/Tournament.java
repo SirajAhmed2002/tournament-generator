@@ -1,7 +1,6 @@
 package com.zhaw.it.pm3.tournamentgenerator.domain;
 
 import com.zhaw.it.pm3.tournamentgenerator.configurations.Config;
-import com.zhaw.it.pm3.tournamentgenerator.ui.Leaderboard;
 
 
 public class Tournament {
@@ -54,9 +53,8 @@ public class Tournament {
     }
 
 
-    public Leaderboard endTournament() {
+    public void endTournament() {
         System.out.println("Tournament " + config.getTournamentName() + " has ended.");
-        return null;
     }
 
     public TournamentTree getTournamentTree() {
