@@ -1,10 +1,7 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
-import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.DoubleElimination;
-import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.SingleElimination;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Match;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
-import com.zhaw.it.pm3.tournamentgenerator.domain.TournamentTree;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import com.zhaw.it.pm3.tournamentgenerator.services.MessageCaster;

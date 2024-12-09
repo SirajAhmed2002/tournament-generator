@@ -1,6 +1,5 @@
 package com.zhaw.it.pm3.tournamentgenerator.persons;
 
-import com.zhaw.it.pm3.tournamentgenerator.persons.Player;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 

@@ -1,8 +1,9 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
-import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
 import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.*;
+import com.zhaw.it.pm3.tournamentgenerator.domain.DataModel;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Player;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import javafx.collections.ListChangeListener;
@@ -14,8 +15,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
-
-import com.zhaw.it.pm3.tournamentgenerator.domain.DataModel;
 
 import java.io.IOException;
 import java.util.ArrayList;
