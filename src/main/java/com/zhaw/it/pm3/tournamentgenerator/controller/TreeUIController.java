@@ -90,9 +90,13 @@ public class TreeUIController extends BaseMainController {
     public void initComponents() {
         int numberOfRounds = this.tournament.getTournamentTree().getNumberOfRounds();
 
-        this.paneHeight = numberOfRounds * 200;
-        this.paneWidth = numberOfRounds * 266;
-
+        if (numberOfRounds>=30) {
+            this.paneHeight = 30 * 300;
+            this.paneWidth = 30 * 399;
+        } else {
+            this.paneHeight = numberOfRounds * 300;
+            this.paneWidth = numberOfRounds * 399;
+        }
         stage.setMaxWidth(paneWidth);
         stage.setMaxHeight(paneHeight + TOOLBARHEIGHT);
         stage.setHeight(paneHeight + TOOLBARHEIGHT);
