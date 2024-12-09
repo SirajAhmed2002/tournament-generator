@@ -1,7 +1,7 @@
 package com.zhaw.it.pm3.tournamentgenerator.util;
 
-import com.google.gson.TypeAdapter;
 import com.google.gson.Gson;
+import com.google.gson.TypeAdapter;
 import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;

@@ -19,9 +19,6 @@ import java.io.IOException;
 public class MainMenuUIController extends BaseMainController {
 
     @FXML
-    private Button exitButton;
-
-    @FXML
     private Button loadTournamentButton;
 
     @FXML
@@ -56,6 +53,7 @@ public class MainMenuUIController extends BaseMainController {
             openNextPage(loader, event, pageRoot);
 
             CreateNewTournamentUIController createNewTournamentUIController = loader.getController();
+            createNewTournamentUIController.setAdmin(SignInController.currentAdmin);
             createNewTournamentUIController.setAdminLabel(SignInController.currentAdminName);
 
         } catch (IOException e) {
@@ -69,35 +67,6 @@ public class MainMenuUIController extends BaseMainController {
 
     public void changeStartTournamentButton(boolean enable) {
         startTournamentButton.setDisable(enable);
-    }
-
-    @FXML
-    private void exit(ActionEvent event) {
-        Stage stage = (Stage) exitButton.getScene().getWindow();
-        stage.close();
-    }
-
-    @FXML
-    public void showTree(ActionEvent actionEvent) {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/treeUI.fxml"));
-
-        try {
-            Pane pageRoot = loader.load();
-            TreeUIController controller = loader.getController();
-            // Todo pass tournament correctly
-
-            pageRoot.setPrefHeight(controller.getPaneHeight());
-            pageRoot.setPrefWidth(controller.getPaneWidth());
-
-            //Done manually here, to pass stage reference to controller
-            Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-            controller.setStage(stage);
-            stage.getScene().setRoot(pageRoot);
-            controller.init(null);
-            stage.show();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     @FXML
@@ -129,25 +98,10 @@ public class MainMenuUIController extends BaseMainController {
             stage.show();
 
             LoadTournamentController loadTournamentController = loader.getController();
+            loadTournamentController.setAdmin(SignInController.currentAdmin);
             loadTournamentController.setLabelAdminID(SignInController.currentAdminName);
         } catch (IOException e) {
             throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    void openWinnerPodestUI(ActionEvent event) {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/finalWinnerPodestUI.fxml"));
-        try {
-            Pane pageRoot = loader.load();
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.getScene().setRoot(pageRoot);
-            stage.setMinWidth(664);
-            stage.setMinHeight(400);
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-            throw new RuntimeException("Fehler beim Laden der FXML-Datei: " + e.getMessage(), e);
         }
     }
 }

@@ -2,6 +2,7 @@ package com.zhaw.it.pm3.tournamentgenerator.controller;
 
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
 import com.zhaw.it.pm3.tournamentgenerator.persistence.PersistenceTournaments;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -56,12 +57,9 @@ public class LoadTournamentController {
     @FXML
     private Label labelAdminID;
 
-    /*
-        private final ObservableList<Tournament> tournamentList = FXCollections.observableArrayList(
-                new Tournament("1", "Tournament 1"),
-                new Tournament("2", "Tournament 2"),
-                new Tournament("3", "Tournament 3")
-        );*/
+    private Administrator admin;
+
+
     public String readFilepath;
     private ObservableList<Tournament> tournamentList = FXCollections.observableArrayList();
     private String initialFilePath = System.getProperty("user.dir") + File.separator + "src" + File.separator + "main" + File.separator + "resources";
@@ -93,25 +91,25 @@ public class LoadTournamentController {
     @FXML
     void returnToMenu(ActionEvent event) {
 
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/menuUI.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/menuUI.fxml"));
 
-            try {
-                Pane pageRoot = loader.load();
-                Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-                stage.getScene().setRoot(pageRoot);
-                stage.setMaxWidth(600);
-                stage.setMinHeight(400);
-                stage.show();
+        try {
+            Pane pageRoot = loader.load();
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.getScene().setRoot(pageRoot);
+            stage.setMaxWidth(600);
+            stage.setMinHeight(400);
+            stage.show();
 
-                LoadTournamentController loadTournamentController = loader.getController();
-                loadTournamentController.setLabelAdminID(SignInController.currentAdminName);
-                if (SignInController.isLoginSuccessful) {
-                    MainMenuUIController mainMenuUIController = loader.getController();
-                    mainMenuUIController.changeLoadTournamentButton(true);
-                }
-            } catch (IOException e) {
-                throw new RuntimeException(e);
+            LoadTournamentController loadTournamentController = loader.getController();
+            loadTournamentController.setLabelAdminID(SignInController.currentAdminName);
+            if (SignInController.isLoginSuccessful) {
+                MainMenuUIController mainMenuUIController = loader.getController();
+                mainMenuUIController.changeLoadTournamentButton(true);
             }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML
@@ -172,6 +170,10 @@ public class LoadTournamentController {
 
         resetButton.setVisible(false);
         searchIDButton.setVisible(true);
+    }
+
+    public void setAdmin(Administrator admin) {
+        this.admin = admin;
     }
 
     void setLabelAdminID(String id) {

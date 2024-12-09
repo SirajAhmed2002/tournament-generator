@@ -2,7 +2,6 @@ package com.zhaw.it.pm3.tournamentgenerator.domain;
 
 
 import com.zhaw.it.pm3.tournamentgenerator.configurations.Config;
-import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.TournamentMode;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 
 import java.util.ArrayList;
@@ -63,7 +62,7 @@ public class TournamentGenerator {
             matches.add(nextRound);
             remainingParticipants /= 2;
         }
-        for (int i = 0; i < matches.size()-1; i++) {
+        for (int i = 0; i < matches.size() - 1; i++) {
             for (Match match : matches.get(i)) {
                 match.setNextMatch(matches.get(i + 1).get(matches.get(i).indexOf(match) / 2));
             }
@@ -94,16 +93,22 @@ public class TournamentGenerator {
         }
         for (int i = 0; i < numLoserBracketRounds; i++) {
             Match match = new Match(new Team("Loser TBD"), new Team("Loser TBD"));
-            if (i<2){
-                loserBracket.get(numLoserBracketRounds-i-1).add(match);
-            } else if (i<4) {
-                loserBracket.get(numLoserBracketRounds-i-1).add(match);
-                loserBracket.get(numLoserBracketRounds-i-1).add(match);
-            }else {
-                loserBracket.get(numLoserBracketRounds-i-1).add(match);
-                loserBracket.get(numLoserBracketRounds-i-1).add(match);
-                loserBracket.get(numLoserBracketRounds-i-1).add(match);
-                loserBracket.get(numLoserBracketRounds-i-1).add(match);
+            if (i < 2) {
+                loserBracket.get(numLoserBracketRounds - i - 1).add(match);
+            } else if (i < 4) {
+                loserBracket.get(numLoserBracketRounds - i - 1).add(match);
+                loserBracket.get(numLoserBracketRounds - i - 1).add(match);
+            } else {
+                loserBracket.get(numLoserBracketRounds - i - 1).add(match);
+                loserBracket.get(numLoserBracketRounds - i - 1).add(match);
+                loserBracket.get(numLoserBracketRounds - i - 1).add(match);
+                loserBracket.get(numLoserBracketRounds - i - 1).add(match);
+            }
+        }
+
+        for (int i = 0; i < loserBracket.size() - 1; i++) {
+            for (Match match : loserBracket.get(i)) {
+                match.setNextMatch(loserBracket.get(i + 1).get(loserBracket.get(i).indexOf(match) / 2));
             }
         }
 
@@ -116,6 +121,8 @@ public class TournamentGenerator {
         ArrayList<Match> finalRound = new ArrayList<>();
         finalRound.add(new Match(new Team("Final TBD"), new Team("Final TBD")));
         tournamentTreeDoubleElimination.getMatches().add(finalRound);
+        winnerBracket.get(winnerBracket.size() - 1).get(0).setNextMatch(finalRound.get(0));
+        loserBracket.get(loserBracket.size() - 1).get(0).setNextMatch(finalRound.get(0));
         return tournamentTreeDoubleElimination;
 
     }

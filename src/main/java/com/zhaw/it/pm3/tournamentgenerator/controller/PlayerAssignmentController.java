@@ -1,29 +1,26 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
-import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
-// Additional necessary imports
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.layout.Pane;
-import javafx.stage.Stage;
-import java.io.IOException;
-import java.util.Optional;
-import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.cell.PropertyValueFactory;
-
+import com.zhaw.it.pm3.tournamentgenerator.domain.DataModel;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Player;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
-import com.zhaw.it.pm3.tournamentgenerator.domain.DataModel;
 import com.zhaw.it.pm3.tournamentgenerator.util.RandomTeamGenerator;
-
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.Pane;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.util.Optional;
 
 public class PlayerAssignmentController extends BaseMainController {
 

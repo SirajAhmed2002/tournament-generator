@@ -1,23 +1,25 @@
 package com.zhaw.it.pm3.tournamentgenerator.services;
 
-import com.zhaw.it.pm3.tournamentgenerator.persons.Person;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Player;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import javafx.application.Platform;
+import javafx.embed.swing.SwingFXUtils;
 import javafx.scene.SnapshotParameters;
 import javafx.scene.image.WritableImage;
 import javafx.scene.layout.Pane;
 
-import java.io.File;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Properties;
 import javax.activation.DataHandler;
 import javax.activation.FileDataSource;
 import javax.imageio.ImageIO;
 import javax.mail.*;
-import javax.mail.internet.*;
-
-import javafx.embed.swing.SwingFXUtils;
+import javax.mail.internet.InternetAddress;
+import javax.mail.internet.MimeBodyPart;
+import javax.mail.internet.MimeMessage;
+import javax.mail.internet.MimeMultipart;
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Properties;
 
 
 public class MessageCaster {
@@ -30,13 +32,18 @@ public class MessageCaster {
         this.senderPassword = senderPassword;
     }
 
-    public void sendEmailToAllPlayers(Pane pane, String FilePath, ArrayList<Player> players) throws MessagingException, IOException {
-        for (Player player : players) {
-            if (player.getEmail() != null) sendEmail(player.getEmail(), FilePath, pane);
+    public void sendEmailToAllPlayers(Pane pane, String FilePath, ArrayList<Team> teams) throws MessagingException, IOException {
+        captureTournamentTree(pane);
+        for (Team team : teams) {
+            for (Player person : team.getPlayers()) {
+                if (person.getEmail() != null && !person.getEmail().isEmpty()) {
+                    sendEmail(person.getEmail(), FilePath);
+                }
+            }
         }
     }
 
-    public static void sendEmail(String recipientEmail, String filePath, Pane pane) throws MessagingException, IOException {
+    public static void sendEmail(String recipientEmail, String filePath) throws MessagingException, IOException {
         Properties properties = new Properties();
         properties.put("mail.smtp.host", "smtp.gmail.com");
         properties.put("mail.smtp.port", "587");
@@ -66,7 +73,6 @@ public class MessageCaster {
 
         //attach the tournament tree
         MimeBodyPart attachmentPart = new MimeBodyPart();
-        captureTournamentTree(pane);
         attachmentPart.setDataHandler(new DataHandler(new FileDataSource(filePath)));
         attachmentPart.setFileName("tournament_tree.png");
         multipart.addBodyPart(attachmentPart);

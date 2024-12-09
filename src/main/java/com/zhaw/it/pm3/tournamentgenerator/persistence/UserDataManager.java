@@ -8,7 +8,10 @@ import com.zhaw.it.pm3.tournamentgenerator.persons.Player;
 import com.zhaw.it.pm3.tournamentgenerator.util.ObservableListTypeAdapter;
 import javafx.collections.ObservableList;
 
-import java.io.*;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;

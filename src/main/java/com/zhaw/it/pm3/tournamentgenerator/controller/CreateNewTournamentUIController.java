@@ -1,7 +1,9 @@
 package com.zhaw.it.pm3.tournamentgenerator.controller;
 
 import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.*;
+import com.zhaw.it.pm3.tournamentgenerator.domain.DataModel;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Player;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import javafx.collections.ListChangeListener;
@@ -13,8 +15,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
-
-import com.zhaw.it.pm3.tournamentgenerator.domain.DataModel;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -29,6 +29,8 @@ public class CreateNewTournamentUIController {
 
     @FXML
     private TextField tournamentNameTextField;
+
+    private Administrator admin;
 
     private DataModel dataModel;
 
@@ -50,9 +52,11 @@ public class CreateNewTournamentUIController {
 
         // Populate combo boxes
         tournamentTypeComboBox.getItems().clear();
-        tournamentTypeComboBox.getItems().addAll("Single Elimination", "Double Elimination", "Round Robin", "Swiss");
+        tournamentTypeComboBox.getItems().addAll("Single Elimination");
+        tournamentTypeComboBox.setValue("Single Elimination");
         gameComboBox.getItems().clear();
-        gameComboBox.getItems().add("Football");
+        gameComboBox.getItems().addAll("Football", "Basketball", "Volleyball");
+        gameComboBox.setValue("Football");
 
         if (dataModel.getSelectedTournamentMode() != null) {
             tournamentTypeComboBox.setValue(dataModel.getSelectedTournamentMode());
@@ -205,6 +209,10 @@ public class CreateNewTournamentUIController {
 
     public void setAdminLabel(String adminName) {
         creatorIdLabel.setText(adminName);
+    }
+
+    public void setAdmin(Administrator currentAdmin) {
+        this.admin = currentAdmin;
     }
 
     @FXML

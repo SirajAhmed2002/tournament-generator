@@ -8,6 +8,7 @@ import java.util.ArrayList;
 
 public class SingleElimination extends TournamentMode {
 
+    @Override
     public void playNextRound(TournamentTree tournamentTree, int round) {
         ArrayList<Team> winners = tournamentTree.getWinnersForRound(round - 1);
         ArrayList<Match> matches = tournamentTree.getMatchesForRound(round);
