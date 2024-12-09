@@ -3,10 +3,12 @@ package com.zhaw.it.pm3.tournamentgenerator.controller;
 import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.*;
 import com.zhaw.it.pm3.tournamentgenerator.domain.DataModel;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
+import com.zhaw.it.pm3.tournamentgenerator.persistence.PersistenceTournaments;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Player;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import javafx.collections.ListChangeListener;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -16,6 +18,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
 
@@ -216,7 +219,7 @@ public class CreateNewTournamentUIController {
     }
 
     @FXML
-    private void showTournamentTree(ActionEvent event) {
+    private void showTournamentTree(ActionEvent event) throws FileNotFoundException {
         String modeSelected = tournamentTypeComboBox.getValue();
         TournamentMode mode = getTournamentModeFromName(modeSelected);
         if (mode == null) {
@@ -228,6 +231,7 @@ public class CreateNewTournamentUIController {
         tournament.getConfig().setTeams(new ArrayList<>(dataModel.getTeams()));
         tournament.getConfig().setTournamentMode(mode);
 
+        PersistenceTournaments.addConfig(tournament.getConfig());
         try {
             tournament.generateTree();
         } catch (IllegalStateException e) {

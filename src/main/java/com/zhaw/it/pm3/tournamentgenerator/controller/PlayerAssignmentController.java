@@ -61,7 +61,7 @@ public class PlayerAssignmentController extends BaseMainController {
         // Set up selection listener for teams
         teamsTableView.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
             if (newSelection != null) {
-                teamPlayersTableView.setItems(newSelection.getPlayers());
+                teamPlayersTableView.setItems((ObservableList<Player>) newSelection.getPlayers());
             } else {
                 teamPlayersTableView.setItems(null);
             }
@@ -218,7 +218,7 @@ public class PlayerAssignmentController extends BaseMainController {
         // Update team players view if a team is selected
         Team selectedTeam = teamsTableView.getSelectionModel().getSelectedItem();
         if (selectedTeam != null) {
-            teamPlayersTableView.setItems(selectedTeam.getPlayers());
+            teamPlayersTableView.setItems((ObservableList<Player>) selectedTeam.getPlayers());
         } else {
             teamPlayersTableView.setItems(null);
         }

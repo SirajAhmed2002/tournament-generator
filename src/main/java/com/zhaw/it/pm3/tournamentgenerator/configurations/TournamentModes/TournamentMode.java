@@ -5,7 +5,7 @@ import com.zhaw.it.pm3.tournamentgenerator.domain.TournamentTree;
 /**
  * Abstract class for the different tournament modes
  */
-public abstract class TournamentMode {
+public class TournamentMode {
     private String modeName;
 
     public void playNextRound(TournamentTree tournamentTree, int round) {
