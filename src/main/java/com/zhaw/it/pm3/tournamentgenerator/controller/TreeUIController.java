@@ -78,6 +78,7 @@ public class TreeUIController extends BaseMainController {
 
         this.observableAllTeams = FXCollections.observableArrayList(this.tournament.getConfig().getTeams());
         this.observableAllTeams.add(unassigned);
+        ScrollPane scrollPane = new ScrollPane();
 
         initComponents();
         drawTournamentTree();
@@ -88,15 +89,21 @@ public class TreeUIController extends BaseMainController {
     }
 
     public void initComponents() {
-        int numberOfRounds = this.tournament.getTournamentTree().getNumberOfRounds();
-
-        if (numberOfRounds>=30) {
-            this.paneHeight = 30 * 300;
-            this.paneWidth = 30 * 399;
+        int numberOfTeams = this.tournament.getTournamentTree().getTeams().size();
+        if (numberOfTeams <= 4) {
+            this.paneHeight = 500;
+            this.paneWidth = 700;
+        } else if (numberOfTeams <=8) {
+            this.paneHeight = 750;
+            this.paneWidth = 1000;
+        } else if (numberOfTeams <= 16) {
+            this.paneHeight = 1000;
+            this.paneWidth = 1500;
         } else {
-            this.paneHeight = numberOfRounds * 300;
-            this.paneWidth = numberOfRounds * 399;
+            this.paneHeight = 1100;
+            this.paneWidth = 1700;
         }
+
         stage.setMaxWidth(paneWidth);
         stage.setMaxHeight(paneHeight + TOOLBARHEIGHT);
         stage.setHeight(paneHeight + TOOLBARHEIGHT);
