@@ -6,6 +6,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.zhaw.it.pm3.tournamentgenerator.controller.ScoreTreeUIController">
     <Pane fx:id="tournamentPane" />
@@ -13,7 +14,10 @@
         <HBox fx:id="buttonContainer" alignment="BASELINE_CENTER" spacing="30">
             <Button fx:id="nextRoundButton" onAction="#generateNextRound" prefWidth="152.0" style="-fx-background-color: #5E81AC; -fx-text-fill: #ECEFF4; -fx-font-size: 12px; -fx-padding: 6 10; -fx-background-radius: 2;" text="Nächste Runde" />
          <Button fx:id="podestButton" disable="true" onAction="#goToWinnerPodest" prefWidth="152.0" style="-fx-background-color: #5E81AC; -fx-text-fill: #ECEFF4; -fx-font-size: 12px; -fx-padding: 6 10; -fx-background-radius: 2;" text="Podest" />
-          <Label fx:id="warningLabel" style="-fx-text-fill: red; -fx-font-size: 16px; -fx-font-weight: bold;" text="Draw not allowed" visible="false" />
+          <Label fx:id="warningLabel" style="-fx-text-fill: red; -fx-font-size: 12px; -fx-font-weight: bold;" text="Draw not allowed" visible="false">
+            <font>
+               <Font size="5.0" />
+            </font></Label>
         </HBox>
     </ToolBar>
 </AnchorPane>

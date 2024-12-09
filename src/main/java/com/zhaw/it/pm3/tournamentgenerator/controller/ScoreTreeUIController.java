@@ -309,6 +309,7 @@ public class ScoreTreeUIController extends BaseMainController{
 
     @FXML
     public void generateNextRound() {
+        warningLabel.setVisible(false);
         ArrayList<Team> roundRankingList = new ArrayList<>();
         ArrayList<ArrayList<Match>> rounds = this.tournament.getTournamentTree().getMatches();
         int currentRound = this.tournament.getRoundsPlayed();
