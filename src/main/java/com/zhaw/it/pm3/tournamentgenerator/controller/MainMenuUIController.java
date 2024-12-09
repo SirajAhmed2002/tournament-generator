@@ -28,6 +28,9 @@ public class MainMenuUIController extends BaseMainController {
     private Label welcomeAccountLabel;
 
     @FXML
+    private Button signInButton;
+
+    @FXML
     public void initialize() {
         Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(0.1), event -> {
             if (SignInController.currentAdminName != null) {
@@ -73,6 +76,7 @@ public class MainMenuUIController extends BaseMainController {
     @FXML
     private void openSignInUI(ActionEvent event) {
         try {
+            signInButton.setDisable(true);
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/SignInUI.fxml"));
             Parent signInUIParent = loader.load();
 
@@ -81,6 +85,8 @@ public class MainMenuUIController extends BaseMainController {
 
             Stage stage = new Stage();
             stage.setScene(new Scene(signInUIParent));
+            stage.setResizable(false);
+            stage.setOnCloseRequest(e -> enableSignInButton());
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();
@@ -104,5 +110,9 @@ public class MainMenuUIController extends BaseMainController {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public void enableSignInButton() {
+        signInButton.setDisable(false);
     }
 }

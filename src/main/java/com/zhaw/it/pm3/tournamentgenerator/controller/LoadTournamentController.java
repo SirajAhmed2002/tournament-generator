@@ -90,16 +90,19 @@ public class LoadTournamentController {
 
     @FXML
     void returnToMenu(ActionEvent event) {
-
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/menuUI.fxml"));
 
         try {
             Pane pageRoot = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.getScene().setRoot(pageRoot);
-            stage.setMaxWidth(600);
+
+
+            stage.setWidth(600);
+            stage.setHeight(400);
+            stage.setMaxWidth(600); // Optional, falls Einschränkungen gewünscht
+            stage.setMinWidth(600);
             stage.setMinHeight(400);
-            stage.show();
 
             MainMenuUIController mainMenuUIController = loader.getController();
             if (SignInController.isLoginSuccessful) {

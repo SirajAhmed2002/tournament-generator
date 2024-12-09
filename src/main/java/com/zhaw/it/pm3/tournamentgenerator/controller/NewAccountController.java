@@ -98,6 +98,7 @@ public class NewAccountController extends BaseMainController {
                 if (mainMenuUIController != null) {
                     mainMenuUIController.changeStartTournamentButton(false);
                     mainMenuUIController.changeLoadTournamentButton(true);
+                    mainMenuUIController.enableSignInButton();
                 }
 
                 PauseTransition pause = new PauseTransition(Duration.seconds(1));

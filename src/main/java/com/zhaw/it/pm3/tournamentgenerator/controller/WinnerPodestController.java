@@ -8,6 +8,7 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -15,6 +16,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextAlignment;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -85,7 +87,15 @@ public class WinnerPodestController {
 
         try {
             Pane pageRoot = loader.load();
-            openNextPage(loader, actionEvent, pageRoot);
+            Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+            stage.getScene().setRoot(pageRoot);
+
+            // Set the desired size of the stage
+            stage.setWidth(600);
+            stage.setHeight(400);
+            stage.setMaxWidth(600);
+            stage.setMinWidth(600);
+            stage.setMinHeight(400);
 
             if (SignInController.isLoginSuccessful) {
                 MainMenuUIController mainMenuUIController = loader.getController();

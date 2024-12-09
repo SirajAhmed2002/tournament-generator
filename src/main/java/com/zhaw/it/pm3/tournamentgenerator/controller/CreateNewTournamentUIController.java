@@ -172,8 +172,8 @@ public class CreateNewTournamentUIController {
         int teamCount;
         try {
             teamCount = Integer.parseInt(teamCountText);
-            if (teamCount <= 0) {
-                showAlert("Invalid Input", "Number of Teams must be greater than zero.");
+            if (teamCount <= 1) {
+                showAlert("Invalid Input", "Number of Teams must be greater than one.");
                 return;
             }
         } catch (NumberFormatException e) {
@@ -261,6 +261,11 @@ public class CreateNewTournamentUIController {
 
             Stage window = (Stage) ((Node) event.getSource()).getScene().getWindow();
             window.setScene(mainMenuUIScene);
+            window.setWidth(600);
+            window.setHeight(400);
+            window.setMaxWidth(600);
+            window.setMinWidth(600);
+            window.setMinHeight(400);
             window.show();
         } catch (IOException e) {
             e.printStackTrace();
