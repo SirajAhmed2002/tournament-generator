@@ -45,6 +45,7 @@ public class MainMenuUIController extends BaseMainController {
         timeline.play();
     }
 
+    @FXML
     public void openTournamentConfig(ActionEvent event) {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/createNewTournamentUI.fxml"));
 

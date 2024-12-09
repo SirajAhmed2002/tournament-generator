@@ -4,7 +4,10 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
+
+import java.util.Objects;
 
 
 public class Main extends Application {
@@ -19,7 +22,12 @@ public class Main extends Application {
         Parent mainMenuUIParent = loader.load();
         Scene mainMenuUIScene = new Scene(mainMenuUIParent);
 
+        // Load the image from the resources directory
+        Image icon = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/WindowIcon.png")));
+
         // Get the current stage and set the new scene
+        stage.setTitle("Tournament Generator");
+        stage.getIcons().add(icon);
         stage.setScene(mainMenuUIScene);
         stage.show();
     }

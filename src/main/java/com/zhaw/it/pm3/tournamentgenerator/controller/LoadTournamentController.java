@@ -101,10 +101,8 @@ public class LoadTournamentController {
             stage.setMinHeight(400);
             stage.show();
 
-            LoadTournamentController loadTournamentController = loader.getController();
-            loadTournamentController.setLabelAdminID(SignInController.currentAdminName);
+            MainMenuUIController mainMenuUIController = loader.getController();
             if (SignInController.isLoginSuccessful) {
-                MainMenuUIController mainMenuUIController = loader.getController();
                 mainMenuUIController.changeLoadTournamentButton(true);
             }
         } catch (IOException e) {
