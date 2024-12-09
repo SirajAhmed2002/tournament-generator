@@ -1,6 +1,13 @@
 package Persons;
 
-/*
+import com.zhaw.it.pm3.tournamentgenerator.domain.Match;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Player;
+import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class AdministratorTest {
 
@@ -67,4 +74,3 @@ public class AdministratorTest {
         assertEquals("New Player 1", player1.getName(), "Player's name should be changed to 'New Player 1'");
     }
 }
-*/
