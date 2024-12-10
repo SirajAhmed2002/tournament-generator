@@ -10,8 +10,20 @@ import javafx.collections.ObservableList;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 
+/**
+ * Deserializes JSON objects into Team objects.
+ */
 public class TeamDeserializer implements JsonDeserializer<Team> {
 
+    /**
+     * Converts a JSON object into a Team object.
+     *
+     * @param json the JSON element to deserialize
+     * @param typeOfT the type of the object being deserialized
+     * @param context the deserialization context
+     * @return the deserialized Team object
+     * @throws JsonParseException if the JSON is invalid or cannot be parsed
+     */
     @Override
     public Team deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
         JsonObject jsonObject = json.getAsJsonObject();
