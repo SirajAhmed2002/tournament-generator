@@ -56,8 +56,8 @@ public class CreateNewTournamentUIController {
 
         // Populate combo boxes
         tournamentTypeComboBox.getItems().clear();
-        tournamentTypeComboBox.getItems().addAll("Single Elimination");
-        tournamentTypeComboBox.setValue("Single Elimination");
+        tournamentTypeComboBox.getItems().addAll(new SingleElimination().toString());
+        tournamentTypeComboBox.setValue(new SingleElimination().toString());
         gameComboBox.getItems().clear();
         gameComboBox.getItems().addAll("Football", "Basketball", "Volleyball");
         gameComboBox.setValue("Football");
