@@ -92,6 +92,11 @@ public class CreateNewTournamentUIController {
             dataModel.setSelectedGame(newVal);
         });
 
+        tournamentNameTextField.textProperty().addListener((observable, oldValue, newValue) -> {
+            dataModel.setTournamentName(newValue);
+            updateConfirmButtonState();
+        });
+
         teamCountTextField.textProperty().addListener((observable, oldValue, newValue) -> {
             try {
                 int newTeamCount = Integer.parseInt(newValue);
