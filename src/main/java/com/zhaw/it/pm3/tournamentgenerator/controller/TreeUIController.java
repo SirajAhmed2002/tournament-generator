@@ -420,7 +420,7 @@ public class TreeUIController extends BaseMainController {
     void openPlayTournament(ActionEvent event) {
         for (ComboBox<Team> comboBox : comboBoxTeamMap.keySet()) {
             Team selectedTeam = comboBox.getValue();
-            if (selectedTeam == null || selectedTeam.getName().equals("Nicht zugewiesen")) {
+            if (selectedTeam.getName().equals("Nicht zugewiesen")) {
                 Alert alert = new Alert(Alert.AlertType.ERROR);
                 alert.setTitle("Fehler");
                 alert.setHeaderText(null);
@@ -442,11 +442,10 @@ public class TreeUIController extends BaseMainController {
             stage.getScene().setRoot(pageRoot);
             if (admin != null) {
                 if (admin.getSenderEmail() != null || admin.getSenderPassword() != null ) {
-                    MessageCaster messageCaster = new MessageCaster(admin.getSenderEmail(),admin.getSenderPassword());
-                    messageCaster.sendEmailToAllPlayers(pageRoot,Paths.get( "tournament_tree.png").toString(), tournament.getConfig().getTeams());
+                    MessageCaster messageCaster = new MessageCaster(admin.getSenderEmail(), admin.getSenderPassword());
+                    messageCaster.sendEmailToAllPlayers(pageRoot, Paths.get("tournament_tree.png").toString(), tournament.getConfig().getTeams());
                 }
             }
-
 
             stage.setMinWidth(1000);
             stage.setMinHeight(402);
