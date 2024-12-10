@@ -58,10 +58,13 @@
 <!-- ABOUT THE PROJECT -->
 ## About The Project
 
-
-The idea is a user-friendly desktop application that automatically generates a tournament based on the number of participants, type of game, etc. The application is intended to be used not only at the start of the tournament but also during gameplay to track and record scores.
-
-The generated tournaments and matchups should be saved so they can be retrieved again at a later time.
+This project is a tournament management tool, used to create, edit and play tournaments. The tool is aimed useful in both 
+professional and amateur settings and offers options for configurations to adapt it to the users needs. It offers user management
+, so the same user can load their saved projects and play them again. Tournaments can be played in different modes, e.g. Single Elimination, 
+Double Elimination etc. The participants are added by the user and consequently assembled in teams, after which a tournament tree
+is generated. Then, teams can be moved around the tree to change matches to be played. Once the tree fits the users needs, 
+the tournament can be started. During this phase, the tool is used to keep track of scores and the progression of the tree and 
+the individual trees. Once the last round is played, the winning teams are displayed and the tournament is saved.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -73,6 +76,8 @@ This section should list any major frameworks/libraries used to bootstrap your p
 
 * [![Gradle][Gradle.js]][Gradle-url]
 * [![JavaFX][JavaFX]][JavaFX-url]
+* [GSON]
+* [Java-Mail]
 
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -148,3 +153,5 @@ Distributed under the MIT License. See `LICENSE` for more information.
 [Gradle-url]: https://gradle.org/
 [JavaFX]: https://img.shields.io/badge/javafx-%23FF0000.svg?style=for-the-badge&logo=javafx&logoColor=white
 [JavaFX-url]: https://openjfx.io/
+[GSON]:https://www.javadoc.io/doc/com.google.code.gson/gson/2.8.5/com/google/gson/Gson.html
+[Java-Mail]: https://javaee.github.io/javamail/
