@@ -86,18 +86,20 @@ public class CreateNewTournamentUIController {
 
         teamCountTextField.textProperty().addListener((observable, oldValue, newValue) -> {
             try {
-                int teamCount = Integer.parseInt(newValue);
-                dataModel.setTeamCount(teamCount);
+                int newTeamCount = Integer.parseInt(newValue);
+                if (newTeamCount != dataModel.getTeamCount()) {
+                    dataModel.setTeamCount(newTeamCount);
 
-                // Move players from old teams to available players list
-                ObservableList<Player> availablePlayers = dataModel.getPlayers();
-                for (Team team : dataModel.getTeams()) {
-                    availablePlayers.addAll(team.getPlayers());
-                    team.getPlayers().clear();
+                    // Move players from old teams to available players list
+                    ObservableList<Player> availablePlayers = dataModel.getPlayers();
+                    for (Team team : dataModel.getTeams()) {
+                        availablePlayers.addAll(team.getPlayers());
+                        team.getPlayers().clear();
+                    }
+
+                    // Reinitialize teams
+                    dataModel.setTeams(FXCollections.observableArrayList(generateTeams(newTeamCount)));
                 }
-
-                // Reinitialize teams
-                dataModel.setTeams(FXCollections.observableArrayList(generateTeams(teamCount)));
             } catch (NumberFormatException e) {
                 dataModel.setTeamCount(0);
                 dataModel.setTeams(FXCollections.observableArrayList()); // Clear teams
@@ -217,6 +219,11 @@ public class CreateNewTournamentUIController {
 
             Stage window = (Stage) ((Node) event.getSource()).getScene().getWindow();
             window.setScene(playerAssignmentUIScene);
+            window.setWidth(900);
+            window.setHeight(600);
+            window.setMaxWidth(900); // Optional, falls Einschränkungen gewünscht
+            window.setMinWidth(900);
+            window.setMinHeight(600);
             window.show();
         } catch (IOException e) {
             e.printStackTrace();
