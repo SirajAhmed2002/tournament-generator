@@ -22,6 +22,9 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.Optional;
 
+/**
+ * This class is the controller for the player assignment view.
+ */
 public class PlayerAssignmentController extends BaseMainController {
 
     @FXML
@@ -44,6 +47,11 @@ public class PlayerAssignmentController extends BaseMainController {
 
     private DataModel dataModel;
 
+    /**
+     * Initializes the player assignment view.
+     * Sets up the available players and teams table views and their data bindings.
+     * Initializes teams if they are not already initialized.
+     */
     @FXML
     public void initialize() {
         dataModel = DataModel.getInstance();
@@ -69,23 +77,21 @@ public class PlayerAssignmentController extends BaseMainController {
 
         teamPlayerNameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
 
-        // If teams are not initialized, initialize them
+        // Initialize teams if they are not already initialized
         if (teams.isEmpty() && dataModel.getTeamCount() > 0) {
             initializeTeams();
         }
     }
 
+    /**
+     * Initializes the teams based on the team count from the DataModel.
+     * Displays an error alert if the team count is invalid.
+     */
     private void initializeTeams() {
         int teamCount = dataModel.getTeamCount();
         if (teamCount > 0) {
-            // Initialize teams if they are not already initialized
-            if (dataModel.getTeams().isEmpty()) {
-                // Initialize teams
-                teams = FXCollections.observableArrayList(generateTeams(teamCount));
-                dataModel.setTeams(teams);
-            } else {
-                teams = dataModel.getTeams();
-            }
+            teams = FXCollections.observableArrayList(generateTeams(teamCount));
+            dataModel.setTeams(teams);
             teamsTableView.setItems(teams);
             teamNameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         } else {
@@ -98,8 +104,13 @@ public class PlayerAssignmentController extends BaseMainController {
         }
     }
 
+    /**
+     * Generates a list of teams with placeholder names based on the specified team count.
+     *
+     * @param teamCount the number of teams to generate.
+     * @return an ObservableList of Team objects.
+     */
     private ObservableList<Team> generateTeams(int teamCount) {
-        // Logic to generate teams
         ObservableList<Team> generatedTeams = FXCollections.observableArrayList();
         for (int i = 1; i <= teamCount; i++) {
             generatedTeams.add(new Team("Team " + i));
@@ -107,6 +118,11 @@ public class PlayerAssignmentController extends BaseMainController {
         return generatedTeams;
     }
 
+    /**
+     * Adds a selected player from the available players table to the selected team.
+     *
+     * @param event the ActionEvent that triggered this method.
+     */
     @FXML
     private void addPlayerToTeam(ActionEvent event) {
         Player selectedPlayer = availablePlayersTableView.getSelectionModel().getSelectedItem();
@@ -118,6 +134,11 @@ public class PlayerAssignmentController extends BaseMainController {
         }
     }
 
+    /**
+     * Removes a selected player from the selected team and returns them to the available players list.
+     *
+     * @param event the ActionEvent that triggered this method.
+     */
     @FXML
     private void removePlayerFromTeam(ActionEvent event) {
         Player selectedPlayer = teamPlayersTableView.getSelectionModel().getSelectedItem();
@@ -129,6 +150,12 @@ public class PlayerAssignmentController extends BaseMainController {
         }
     }
 
+    /**
+     * Opens the "Add Player" view to create a new player.
+     * Sets the PlayerAssignmentController as a reference for the AddPlayerController.
+     *
+     * @param event the ActionEvent that triggered this method.
+     */
     @FXML
     private void addNewPlayer(ActionEvent event) {
         try {
@@ -146,6 +173,12 @@ public class PlayerAssignmentController extends BaseMainController {
         }
     }
 
+    /**
+     * Opens the "Edit Player" view to edit the details of the selected player.
+     * Displays a warning alert if no player is selected.
+     *
+     * @param event the ActionEvent that triggered this method.
+     */
     @FXML
     private void editPlayer(ActionEvent event) {
         Player selectedPlayer = availablePlayersTableView.getSelectionModel().getSelectedItem();
@@ -177,6 +210,12 @@ public class PlayerAssignmentController extends BaseMainController {
         }
     }
 
+    /**
+     * Deletes the selected player after confirming the action with the user.
+     * Displays a warning alert if no player is selected.
+     *
+     * @param event the ActionEvent that triggered this method.
+     */
     @FXML
     private void deletePlayer(ActionEvent event) {
         Player selectedPlayer = availablePlayersTableView.getSelectionModel().getSelectedItem();
@@ -202,10 +241,21 @@ public class PlayerAssignmentController extends BaseMainController {
         }
     }
 
+    /**
+     * Adds a new player to the list of available players.
+     *
+     * @param player the Player object to add.
+     */
     public void addAvailablePlayer(Player player) {
         availablePlayers.add(player);
     }
 
+    /**
+     * Generates random teams and assigns players to them using the RandomTeamGenerator.
+     * Updates the UI to reflect the new teams and player assignments.
+     *
+     * @param event the ActionEvent that triggered this method.
+     */
     @FXML
     private void generateRandomTeams(ActionEvent event) {
         int teamCount = dataModel.getTeamCount();
@@ -226,6 +276,12 @@ public class PlayerAssignmentController extends BaseMainController {
         }
     }
 
+
+    /**
+     * Navigates back to the "Create New Tournament" view.
+     *
+     * @param event the ActionEvent that triggered this method.
+     */
     @FXML
     private void backToCreateTournament(ActionEvent event) {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/createNewTournamentUI.fxml"));
@@ -239,6 +295,12 @@ public class PlayerAssignmentController extends BaseMainController {
         }
     }
 
+    /**
+     * Opens the "Edit Team Name" view to rename the selected team.
+     * Displays a warning alert if no team is selected.
+     *
+     * @param event the ActionEvent that triggered this method.
+     */
     @FXML
     private void renameTeam(ActionEvent event) {
         Team selectedTeam = teamsTableView.getSelectionModel().getSelectedItem();

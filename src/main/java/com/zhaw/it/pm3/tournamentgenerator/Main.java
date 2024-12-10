@@ -9,13 +9,20 @@ import javafx.stage.Stage;
 
 import java.util.Objects;
 
-
+/**
+ * Main class to start the application.
+ */
 public class Main extends Application {
     public static void main(String[] args) {
         launch(args);
     }
 
-
+    /**
+     * Starts the application.
+     *
+     * @param stage The stage to start the application.
+     * @throws Exception If the application cannot be started.
+     */
     @Override
     public void start(Stage stage) throws Exception {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/menuUI.fxml"));

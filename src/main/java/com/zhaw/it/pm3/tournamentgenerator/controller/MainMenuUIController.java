@@ -16,6 +16,9 @@ import javafx.util.Duration;
 
 import java.io.IOException;
 
+/**
+ * This class is the controller for the main menu view.
+ */
 public class MainMenuUIController extends BaseMainController {
 
     @FXML
@@ -30,6 +33,11 @@ public class MainMenuUIController extends BaseMainController {
     @FXML
     private Button signInButton;
 
+    /**
+     * Initializes the main menu UI.
+     * Sets up a timeline to periodically check the login state and update UI components
+     * such as the welcome label, load tournament button, and start tournament button.
+     */
     @FXML
     public void initialize() {
         Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(0.1), event -> {
@@ -48,6 +56,12 @@ public class MainMenuUIController extends BaseMainController {
         timeline.play();
     }
 
+    /**
+     * Opens the tournament configuration view.
+     * Switches to the "Create New Tournament" view and sets the administrator details.
+     *
+     * @param event the ActionEvent that triggered this method.
+     */
     @FXML
     public void openTournamentConfig(ActionEvent event) {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/createNewTournamentUI.fxml"));
@@ -55,6 +69,12 @@ public class MainMenuUIController extends BaseMainController {
         try {
             Pane pageRoot = loader.load();
             openNextPage(loader, event, pageRoot);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setWidth(800); // Optional, falls Einschränkungen gewünscht
+            stage.setHeight(900);
+            stage.setMaxWidth(800); // Optional, falls Einschränkungen gewünscht
+            stage.setMinWidth(8000);
+            stage.setMinHeight(900);
 
             CreateNewTournamentUIController createNewTournamentUIController = loader.getController();
             createNewTournamentUIController.setAdmin(SignInController.currentAdmin);
@@ -65,14 +85,31 @@ public class MainMenuUIController extends BaseMainController {
         }
     }
 
+    /**
+     * Enables or disables the "Load Tournament" button based on the provided value.
+     *
+     * @param enable true to enable the button, false to disable it.
+     */
     public void changeLoadTournamentButton(boolean enable) {
         loadTournamentButton.setDisable(enable);
     }
 
+    /**
+     * Enables or disables the "Start Tournament" button based on the provided value.
+     *
+     * @param enable true to enable the button, false to disable it.
+     */
     public void changeStartTournamentButton(boolean enable) {
         startTournamentButton.setDisable(enable);
     }
 
+    /**
+     * Opens the sign-in UI.
+     * Loads the "Sign In" view in a new stage and disables the sign-in button in the main menu
+     * until the sign-in window is closed.
+     *
+     * @param event the ActionEvent that triggered this method.
+     */
     @FXML
     private void openSignInUI(ActionEvent event) {
         try {
@@ -93,6 +130,12 @@ public class MainMenuUIController extends BaseMainController {
         }
     }
 
+    /**
+     * Opens the "Load Tournament" page.
+     * Switches to the "Load Tournament" view and sets the administrator details.
+     *
+     * @param event the ActionEvent that triggered this method.
+     */
     @FXML
     void openLoadTournamentPage(ActionEvent event) {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/loadTournamentUI.fxml"));
@@ -112,6 +155,10 @@ public class MainMenuUIController extends BaseMainController {
         }
     }
 
+    /**
+     * Enables the "Sign In" button in the main menu.
+     * Called when the sign-in window is closed.
+     */
     public void enableSignInButton() {
         signInButton.setDisable(false);
     }

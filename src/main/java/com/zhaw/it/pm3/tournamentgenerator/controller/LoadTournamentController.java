@@ -22,6 +22,9 @@ import java.io.IOException;
 
 import static com.zhaw.it.pm3.tournamentgenerator.controller.BaseMainController.openNextPage;
 
+/**
+ * This class is the controller for the load tournament view.
+ */
 public class LoadTournamentController {
 
     @FXML
@@ -67,6 +70,13 @@ public class LoadTournamentController {
     private ObservableList<Config> configs = FXCollections.observableArrayList();
     private String initialFilePath = System.getProperty("user.dir") + File.separator + "src" + File.separator + "main" + File.separator + "resources";
 
+    /**
+     * Loads the JSON file containing tournament configurations and populates the table view.
+     * Validates the file path before loading.
+     *
+     * @param event the ActionEvent that triggered this method.
+     * @throws FileNotFoundException if the file cannot be found.
+     */
     @FXML
     void loadJSONFile(ActionEvent event) throws FileNotFoundException {
         readFilepath = textfieldFile.getText();
@@ -89,6 +99,12 @@ public class LoadTournamentController {
 
     }
 
+    /**
+     * Returns the user to the main menu.
+     * Loads the main menu UI and resets the stage dimensions.
+     *
+     * @param event the ActionEvent that triggered this method.
+     */
     @FXML
     void returnToMenu(ActionEvent event) {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/menuUI.fxml"));
@@ -114,6 +130,12 @@ public class LoadTournamentController {
         }
     }
 
+    /**
+     * Opens a file chooser dialog for selecting a JSON file.
+     * Sets the selected file path to the text field.
+     *
+     * @param event the ActionEvent that triggered this method.
+     */
     @FXML
     void searchFile(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
@@ -136,6 +158,12 @@ public class LoadTournamentController {
 
     }
 
+    /**
+     * Selects a tournament configuration from the table and loads it into the DataModel.
+     * Switches to the "Create New Tournament" view with the selected configuration.
+     *
+     * @param event the ActionEvent that triggered this method.
+     */
     @FXML
     void selectTournament(ActionEvent event) {
         Config chosenTournament = tableViewTournament.getSelectionModel().getSelectedItem();
@@ -161,6 +189,14 @@ public class LoadTournamentController {
         }
     }
 
+
+    /**
+     * Searches for tournaments by the administrator ID.
+     * Loads the matching configurations into the table.
+     *
+     * @param event the ActionEvent that triggered this method.
+     * @throws FileNotFoundException if the configurations cannot be loaded.
+     */
     @FXML
     void searchTournamentByID(ActionEvent event) throws FileNotFoundException {
         configs = FXCollections.observableArrayList(PersistenceTournaments.loadConfigs());
@@ -181,6 +217,13 @@ public class LoadTournamentController {
         searchIDButton.setVisible(false);
     }
 
+    /**
+     * Resets the tournament search and reloads all configurations.
+     * Restores the visibility of the search and reset buttons.
+     *
+     * @param event the ActionEvent that triggered this method.
+     * @throws FileNotFoundException if the configurations cannot be loaded.
+     */
     @FXML
     void resetSearch(ActionEvent event) throws FileNotFoundException {
         configs = FXCollections.observableArrayList(PersistenceTournaments.loadConfigs());
@@ -189,10 +232,20 @@ public class LoadTournamentController {
         searchIDButton.setVisible(true);
     }
 
+    /**
+     * Sets the administrator for this controller.
+     *
+     * @param admin the Administrator object to set.
+     */
     public void setAdmin(Administrator admin) {
         this.admin = admin;
     }
 
+    /**
+     * Updates the admin ID label in the UI with the specified ID.
+     *
+     * @param id the ID of the administrator to display.
+     */
     void setLabelAdminID(String id) {
         labelAdminID.setText(id);
     }

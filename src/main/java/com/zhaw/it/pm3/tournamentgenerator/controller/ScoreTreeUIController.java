@@ -25,6 +25,9 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.*;
 
+/**
+ * This class is the controller for the score tree view.
+ */
 public class ScoreTreeUIController extends BaseMainController{
 
     @FXML
@@ -54,6 +57,12 @@ public class ScoreTreeUIController extends BaseMainController{
 
     private final SingleElimination singleElimination = new SingleElimination();
 
+    /**
+     * Initializes the controller with a given tournament.
+     * If the tournament is null, displays an error message.
+     *
+     * @param tournament the Tournament object to initialize the controller with.
+     */
     public void init(Tournament tournament){
         this.tournament = tournament;
 
@@ -67,6 +76,10 @@ public class ScoreTreeUIController extends BaseMainController{
         drawTournamentTree();
     }
 
+    /**
+     * Initializes UI components based on the number of teams in the tournament.
+     * Adjusts the size of the pane and stage to fit the tournament tree.
+     */
     public void initComponents(){
         int numberOfTeams = this.tournament.getTournamentTree().getTeams().size();
         if (numberOfTeams <= 4) {
@@ -100,6 +113,10 @@ public class ScoreTreeUIController extends BaseMainController{
         toolBar.prefWidthProperty().bind(tournamentPane.prefWidthProperty());
     }
 
+    /**
+     * Draws the tournament tree on the pane.
+     * Clears the pane and iterates through the rounds to draw matches and connections.
+     */
     private void drawTournamentTree(){
         tournamentPane.getChildren().clear();
         ArrayList<ArrayList<Match>> rounds = this.tournament.getTournamentTree().getMatches();
@@ -119,6 +136,17 @@ public class ScoreTreeUIController extends BaseMainController{
         connectMatches(rounds, matchPositions, centerX);
     }
 
+    /**
+     * Draws matches for each round on the tournament tree.
+     * Positions matches on the left and right sides of the tree and handles the final match separately.
+     *
+     * @param rounds the list of rounds to draw.
+     * @param matchPositions a map to store positions of matches.
+     * @param centerX the center x-coordinate of the pane.
+     * @param centerY the center y-coordinate of the pane.
+     * @param totalRounds the total number of rounds in the tournament.
+     * @param xSpacing the horizontal spacing between rounds.
+     */
     private void drawRounds(ArrayList<ArrayList<Match>> rounds, Map<Match, double[]> matchPositions,
                             double centerX, double centerY, int totalRounds, double xSpacing){
         for(int roundIndex = 0; roundIndex < totalRounds; roundIndex++){
@@ -143,6 +171,15 @@ public class ScoreTreeUIController extends BaseMainController{
         }
     }
 
+
+    /**
+     * Draws the final match in the tournament.
+     *
+     * @param finalMatch the final match to draw.
+     * @param centerX the center x-coordinate of the pane.
+     * @param centerY the center y-coordinate of the pane.
+     * @param matchPositions a map to store the position of the final match.
+     */
     private void drawFinalMatch(Match finalMatch, double centerX, double centerY, Map<Match, double[]> matchPositions){
         double x = centerX - BOXWIDTH / 2;
         double y = centerY - BOXHEIGHT / 2;
@@ -152,6 +189,13 @@ public class ScoreTreeUIController extends BaseMainController{
         this.finalMatch = finalMatch;
     }
 
+    /**
+     * Draws a winner label above the match box for the winning team.
+     *
+     * @param winner the winning team.
+     * @param boxX the x-coordinate of the match box.
+     * @param boxY the y-coordinate of the match box.
+     */
     private void drawWinnerLabel(Team winner, double boxX, double boxY) {
         Label winnerLabel = new Label("Winner: " + winner.getName() + "!");
         winnerLabel.setStyle("-fx-font-weight: bold; -fx-text-fill: green; -fx-font-size: 20px;");
@@ -169,6 +213,15 @@ public class ScoreTreeUIController extends BaseMainController{
         tournamentPane.getChildren().add(winnerLabel);
     }
 
+    /**
+     * Draws matches on the left side of the tree for a given round.
+     *
+     * @param matches the list of matches in the round.
+     * @param matchPositions a map to store positions of matches.
+     * @param xLeft the x-coordinate for the left side.
+     * @param ySpacing the vertical spacing between matches.
+     * @param matchesInRound the number of matches in the round.
+     */
     private void drawLeftMatches(List<Match> matches, Map<Match, double[]> matchPositions,
                                  double xLeft, double ySpacing, int matchesInRound){
         for(int matchIndex = 0; matchIndex < matchesInRound / 2; matchIndex++){
@@ -180,6 +233,15 @@ public class ScoreTreeUIController extends BaseMainController{
         }
     }
 
+    /**
+     * Draws matches on the right side of the tree for a given round.
+     *
+     * @param matches the list of matches in the round.
+     * @param matchPositions a map to store positions of matches.
+     * @param xRight the x-coordinate for the right side.
+     * @param ySpacing the vertical spacing between matches.
+     * @param matchesInRound the number of matches in the round.
+     */
     private void drawRightMatches(List<Match> matches, Map<Match, double[]> matchPositions,
                                   double xRight, double ySpacing, int matchesInRound){
         for(int matchIndex = matchesInRound / 2; matchIndex < matchesInRound; matchIndex++){
@@ -191,6 +253,14 @@ public class ScoreTreeUIController extends BaseMainController{
         }
     }
 
+
+    /**
+     * Connects matches from one round to the next using lines.
+     *
+     * @param rounds the list of rounds in the tournament.
+     * @param matchPositions a map of match positions.
+     * @param centerX the center x-coordinate of the pane.
+     */
     private void connectMatches(ArrayList<ArrayList<Match>> rounds, Map<Match, double[]> matchPositions, double centerX){
         for(ArrayList<Match> round : rounds){
             for(Match match : round){
@@ -202,6 +272,14 @@ public class ScoreTreeUIController extends BaseMainController{
         }
     }
 
+    /**
+     * Draws a connection line between two matches.
+     *
+     * @param match the starting match.
+     * @param nextMatch the next match to connect to.
+     * @param matchPositions a map of match positions.
+     * @param centerX the center x-coordinate of the pane.
+     */
     private void drawConnection(Match match, Match nextMatch, Map<Match, double[]> matchPositions, double centerX){
         double[] startPos = matchPositions.get(match);
         double[] endPos = matchPositions.get(nextMatch);
@@ -243,6 +321,13 @@ public class ScoreTreeUIController extends BaseMainController{
         }
     }
 
+    /**
+     * Draws a match box with team names and score fields.
+     *
+     * @param match the Match object to draw.
+     * @param x the x-coordinate of the match box.
+     * @param y the y-coordinate of the match box.
+     */
     private void drawMatch(Match match, double x, double y){
         VBox matchBox = new VBox();
         matchBox.setId("match-" + match.hashCode());
@@ -289,7 +374,14 @@ public class ScoreTreeUIController extends BaseMainController{
         tournamentPane.getChildren().add(matchBox);
     }
 
-
+    /**
+     * Draws a line connecting two points.
+     *
+     * @param startX the starting x-coordinate.
+     * @param startY the starting y-coordinate.
+     * @param endX the ending x-coordinate.
+     * @param endY the ending y-coordinate.
+     */
     private void drawLine(double startX, double startY, double endX, double endY){
         Line line = new Line();
         line.setStartX(startX);
@@ -299,14 +391,28 @@ public class ScoreTreeUIController extends BaseMainController{
         tournamentPane.getChildren().add(line);
     }
 
+    /**
+     * Sets the stage for this controller.
+     *
+     * @param stage the Stage object to set.
+     */
     public void setStage(Stage stage){
         this.stage = stage;
     }
 
+    /**
+     * Sets the tournament for this controller.
+     *
+     * @param tournament the Tournament object to set.
+     */
     public void setTournament(Tournament tournament){
         this.tournament = tournament;
     }
 
+    /**
+     * Generates the next round of matches in the tournament.
+     * Validates scores, processes matches, and updates the tournament tree.
+     */
     @FXML
     public void generateNextRound() {
         warningLabel.setVisible(false);
@@ -454,6 +560,14 @@ public class ScoreTreeUIController extends BaseMainController{
 
     }
 
+    /**
+     * Replaces a text field with a label displaying the score and team name.
+     *
+     * @param textField the TextField to replace.
+     * @param value the score value to display.
+     * @param labelId the ID for the new label.
+     * @param teamName the name of the team.
+     */
     private void replaceTextFieldWithLabel(TextField textField, String value, String labelId, String teamName){
         HBox parentBox = (HBox) textField.getParent();
         if(parentBox!=null){
@@ -467,6 +581,9 @@ public class ScoreTreeUIController extends BaseMainController{
         }
     }
 
+    /**
+     * Updates the tournament tree by refreshing the match boxes with current data.
+     */
     private void updateTournamentTree(){
         for(Node node : tournamentPane.getChildren()){
             if(node instanceof VBox matchBox){
@@ -482,6 +599,12 @@ public class ScoreTreeUIController extends BaseMainController{
         }
     }
 
+    /**
+     * Finds a match by its ID in the tournament tree.
+     *
+     * @param matchId the ID of the match to find.
+     * @return the Match object, or null if not found.
+     */
     private Match findMatchById(String matchId){
         for(ArrayList<Match> round : this.tournament.getTournamentTree().getMatches()){
             for(Match match : round){
@@ -494,7 +617,10 @@ public class ScoreTreeUIController extends BaseMainController{
     }
 
     /**
-     * Aktualisiert die Inhalte eines Match-Containers (z. B. Labels für Gewinner und Verlierer).
+     * Updates a match box with the latest match data.
+     *
+     * @param matchBox the VBox representing the match.
+     * @param match the Match object to update the box with.
      */
     private void updateMatchBox(VBox matchBox, Match match){
         matchBox.getChildren().clear(); // Clear the current content of the matchBox
@@ -560,11 +686,20 @@ public class ScoreTreeUIController extends BaseMainController{
         matchBox.getChildren().addAll(team1Box, team2Box);
     }
 
+    /**
+     * Gets the sorted list of teams based on their ranking.
+     *
+     * @return the sorted list of teams.
+     */
     public ArrayList<Team> getSortedList(){
         return sortedList;
     }
 
-
+    /**
+     * Navigates to the winner podium view to display the final rankings.
+     *
+     * @param event the ActionEvent that triggered this method.
+     */
     @FXML
     void goToWinnerPodest(ActionEvent event) {
         try {
@@ -592,4 +727,5 @@ public class ScoreTreeUIController extends BaseMainController{
         } catch (IOException e) {
             throw new RuntimeException("Failed to load the FXML file.", e);
         }
-    }}
+    }
+}
