@@ -194,3 +194,8 @@
     -fx-text-fill: #ECEFF4;  /* Ensure text is still readable */
 }
 
+.podest-text {
+    -fx-fill: #ECEFF4; /* Bright text color for dark backgrounds */
+    -fx-font-size: 18px; /* Adjust as needed */
+    -fx-font-weight: bold;
+}

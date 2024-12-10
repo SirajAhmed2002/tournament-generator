@@ -258,6 +258,13 @@ public class TreeUIController extends BaseMainController {
         if (team1.getName().equals("TBD") || team2.getName().equals("TBD")) {
             Label team1Label = new Label(team1 != null ? team1.getName() : "TBD");
             Label team2Label = new Label(team2 != null ? team2.getName() : "TBD");
+
+            if (team1Label.getText().equals("TBD")) {
+                team1Label.setStyle("-fx-text-fill: #2E3440;"); // Darker text on light background
+            }
+            if (team2Label.getText().equals("TBD")) {
+                team2Label.setStyle("-fx-text-fill: #2E3440;");
+            }
             matchBox.getChildren().addAll(team1Label, team2Label);
         } else {
             // Team 1 ComboBox
