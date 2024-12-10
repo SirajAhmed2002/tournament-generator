@@ -30,6 +30,7 @@ public class TreeUIController extends BaseMainController {
     public ToolBar toolBar;
     @FXML
     public AnchorPane anchorPane;
+
     @FXML
     private Pane tournamentPane = new Pane();
 
@@ -42,22 +43,22 @@ public class TreeUIController extends BaseMainController {
 
     private Administrator admin;
 
-    private double paneWidth = tournamentPane.getPrefWidth();
-    private double paneHeight = tournamentPane.getPrefHeight();
 
-    private final double BOXWIDTH = 120;
-    private final double BOXHEIGHT = 60;
-    private final double TOOLBARHEIGHT = 60;
+    private double              paneWidth = tournamentPane.getPrefWidth();
+    private double              paneHeight = tournamentPane.getPrefHeight();
 
-    private ObservableList<Team> observableAllTeams;
+    private final double        BOXWIDTH = 120;
+    private final double        BOXHEIGHT = 60;
+    private final double        TOOLBARHEIGHT = 60;
+
+    private ObservableList<Team> observableListTeams;
     private final HashMap<Team, Boolean> teamStatus = new HashMap<>();
+    private ObservableList<Team> observableAllTeams;
     private Map<ComboBox<Team>, Team> comboBoxTeamMap = new HashMap<>();
     private Set<Team> selectedTeams = new HashSet<>();
     private Match finalMatch;
     private Tournament tournament;
     private Stage stage;
-
-    private boolean updatingComboBoxes = false;
 
     public void init(Tournament tournament) {
         this.tournament = tournament;
@@ -74,6 +75,7 @@ public class TreeUIController extends BaseMainController {
 
         this.observableAllTeams = FXCollections.observableArrayList(this.tournament.getConfig().getTeams());
         this.observableAllTeams.add(unassigned);
+        ScrollPane scrollPane = new ScrollPane();
 
         initComponents();
         drawTournamentTree();
@@ -88,7 +90,7 @@ public class TreeUIController extends BaseMainController {
         if (numberOfTeams <= 4) {
             this.paneHeight = 500;
             this.paneWidth = 700;
-        } else if (numberOfTeams <= 8) {
+        } else if (numberOfTeams <=8) {
             this.paneHeight = 650;
             this.paneWidth = 900;
         } else if (numberOfTeams <= 16) {
@@ -107,7 +109,9 @@ public class TreeUIController extends BaseMainController {
         // Increase initial window size
         stage.setWidth(paneWidth);
         stage.setHeight(paneHeight + TOOLBARHEIGHT);
+
     }
+
 
     private void drawTournamentTree() {
         tournamentPane.getChildren().clear(); // Clear previous contents
@@ -231,7 +235,13 @@ public class TreeUIController extends BaseMainController {
 
     public void updateMatchStatus(){
         teamStatus.forEach((team, status) -> {
-            // Currently not needed as we handle teams via selectedTeams
+            if(!team.getName().equals("Nicht zugewiesen")){
+                if(!status) {
+                    observableListTeams.add(team);
+                } else {
+                    observableListTeams.remove(team);
+                }
+            }
         });
     }
 
@@ -257,21 +267,37 @@ public class TreeUIController extends BaseMainController {
             }
             matchBox.getChildren().addAll(team1Label, team2Label);
         } else {
-            ComboBox<Team> team1ComboBox = new ComboBox<>();
-            ComboBox<Team> team2ComboBox = new ComboBox<>();
-
+            // Team 1 ComboBox
+            ComboBox<Team> team1ComboBox = new ComboBox<>(observableAllTeams);
             team1ComboBox.setMaxWidth(100);
-            team2ComboBox.setMaxWidth(100);
-
+            team1ComboBox.setValue(team1);
             comboBoxTeamMap.put(team1ComboBox, team1);
-            comboBoxTeamMap.put(team2ComboBox, team2);
-
             if (!team1.getName().equals("Nicht zugewiesen")) {
                 selectedTeams.add(team1);
             }
-            if (!team2.getName().equals("Nicht zugewiesen")) {
-                selectedTeams.add(team2);
-            }
+
+            team1ComboBox.setCellFactory(lv -> new ListCell<Team>() {
+                @Override
+                protected void updateItem(Team item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        setText(null);
+                        setDisable(false);
+                    } else {
+                        setText(item.getName());
+                        boolean isItemSelectedElsewhere = selectedTeams.contains(item) && !item.equals(team1ComboBox.getValue());
+                        setDisable(isItemSelectedElsewhere && !item.getName().equals("Nicht zugewiesen"));
+                    }
+                }
+            });
+
+            team1ComboBox.setButtonCell(new ListCell<Team>() {
+                @Override
+                protected void updateItem(Team item, boolean empty) {
+                    super.updateItem(item, empty);
+                    setText(item == null ? null : item.getName());
+                }
+            });
 
             team1ComboBox.setOnAction(e -> {
                 Team oldTeam = comboBoxTeamMap.get(team1ComboBox);
@@ -284,7 +310,39 @@ public class TreeUIController extends BaseMainController {
                 }
                 comboBoxTeamMap.put(team1ComboBox, newTeam);
                 match.setTeam1(newTeam);
-                updateAllComboBoxes();
+                updateComboBoxDisableStates();
+            });
+
+            // Team 2 ComboBox
+            ComboBox<Team> team2ComboBox = new ComboBox<>(observableAllTeams);
+            team2ComboBox.setMaxWidth(100);
+            team2ComboBox.setValue(team2);
+            comboBoxTeamMap.put(team2ComboBox, team2);
+            if (!team2.getName().equals("Nicht zugewiesen")) {
+                selectedTeams.add(team2);
+            }
+
+            team2ComboBox.setCellFactory(lv -> new ListCell<Team>() {
+                @Override
+                protected void updateItem(Team item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        setText(null);
+                        setDisable(false);
+                    } else {
+                        setText(item.getName());
+                        boolean isItemSelectedElsewhere = selectedTeams.contains(item) && !item.equals(team2ComboBox.getValue());
+                        setDisable(isItemSelectedElsewhere && !item.getName().equals("Nicht zugewiesen"));
+                    }
+                }
+            });
+
+            team2ComboBox.setButtonCell(new ListCell<Team>() {
+                @Override
+                protected void updateItem(Team item, boolean empty) {
+                    super.updateItem(item, empty);
+                    setText(item == null ? null : item.getName());
+                }
             });
 
             team2ComboBox.setOnAction(e -> {
@@ -298,61 +356,30 @@ public class TreeUIController extends BaseMainController {
                 }
                 comboBoxTeamMap.put(team2ComboBox, newTeam);
                 match.setTeam2(newTeam);
-                updateAllComboBoxes();
+                updateComboBoxDisableStates();
             });
 
             matchBox.getChildren().addAll(team1ComboBox, team2ComboBox);
-
-            // Set initial values before calling updateAllComboBoxes
-            team1ComboBox.setValue(team1);
-            team2ComboBox.setValue(team2);
-
-            // Now filter and update the items in both comboBoxes
-            updateAllComboBoxes();
         }
         tournamentPane.getChildren().add(matchBox);
     }
 
-    private void updateAllComboBoxes() {
-        // If we're already updating, do nothing to avoid infinite recursion
-        if (updatingComboBoxes) return;
-
-        updatingComboBoxes = true;
-        try {
-            for (ComboBox<Team> comboBox : comboBoxTeamMap.keySet()) {
-                Team currentlySelectedTeam = comboBox.getValue();
-
-                // Filter the teams:
-                // Include "Nicht zugewiesen"
-                // Include currentlySelectedTeam if not null
-                // Include any team not in selectedTeams
-                List<Team> availableTeams = new ArrayList<>();
-                for (Team t : observableAllTeams) {
-                    if (t.getName().equals("Nicht zugewiesen")
-                            || Objects.equals(t, currentlySelectedTeam)
-                            || !selectedTeams.contains(t)) {
-                        availableTeams.add(t);
+    private void updateComboBoxDisableStates() {
+        for (ComboBox<Team> comboBox : comboBoxTeamMap.keySet()) {
+            comboBox.setCellFactory(lv -> new ListCell<Team>() {
+                @Override
+                protected void updateItem(Team item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        setText(null);
+                        setDisable(false);
+                    } else {
+                        setText(item.getName());
+                        boolean isItemSelectedElsewhere = selectedTeams.contains(item) && !item.equals(comboBox.getValue());
+                        setDisable(isItemSelectedElsewhere && !item.getName().equals("Nicht zugewiesen"));
                     }
                 }
-
-                // Setting items might trigger selection changes, so we must ensure
-                // no infinite loops occur
-                comboBox.setItems(FXCollections.observableArrayList(availableTeams));
-
-                if (currentlySelectedTeam != null && availableTeams.contains(currentlySelectedTeam)) {
-                    comboBox.setValue(currentlySelectedTeam);
-                } else {
-                    // If previously selected team is no longer available,
-                    // set it to "Nicht zugewiesen"
-                    Optional<Team> unassigned = availableTeams.stream()
-                            .filter(team -> team.getName().equals("Nicht zugewiesen"))
-                            .findFirst();
-                    unassigned.ifPresent(comboBox::setValue);
-                }
-            }
-        } finally {
-            // Allow future updates
-            updatingComboBoxes = false;
+            });
         }
     }
 
@@ -386,8 +413,6 @@ public class TreeUIController extends BaseMainController {
     public void generateNewTree(ActionEvent actionEvent) {
         tournament.generateTree();
         this.tournament.getConfig().getTeams().forEach(team -> teamStatus.put(team, true));
-        selectedTeams.clear();
-        comboBoxTeamMap.clear();
         drawTournamentTree();
     }
 
@@ -395,7 +420,7 @@ public class TreeUIController extends BaseMainController {
     void openPlayTournament(ActionEvent event) {
         for (ComboBox<Team> comboBox : comboBoxTeamMap.keySet()) {
             Team selectedTeam = comboBox.getValue();
-            if (selectedTeam == null || selectedTeam.getName().equals("Nicht zugewiesen")) {
+            if (selectedTeam.getName().equals("Nicht zugewiesen")) {
                 Alert alert = new Alert(Alert.AlertType.ERROR);
                 alert.setTitle("Fehler");
                 alert.setHeaderText(null);
@@ -417,7 +442,7 @@ public class TreeUIController extends BaseMainController {
             stage.getScene().setRoot(pageRoot);
             if (admin != null) {
                 if (admin.getSenderEmail() != null || admin.getSenderPassword() != null ) {
-                    MessageCaster messageCaster = new MessageCaster(admin.getSenderEmail(),admin.getSenderPassword());
+                    MessageCaster messageCaster = new MessageCaster(admin.getSenderEmail(), admin.getSenderPassword());
                     messageCaster.sendEmailToAllPlayers(pageRoot, Paths.get("tournament_tree.png").toString(), tournament.getConfig().getTeams());
                 }
             }
