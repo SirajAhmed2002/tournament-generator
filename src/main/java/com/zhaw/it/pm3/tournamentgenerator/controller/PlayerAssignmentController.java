@@ -69,7 +69,7 @@ public class PlayerAssignmentController extends BaseMainController {
 
         teamPlayerNameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
 
-        // If teams are not initialized, initialize them
+        // Initialize teams if they are not already initialized
         if (teams.isEmpty() && dataModel.getTeamCount() > 0) {
             initializeTeams();
         }
@@ -78,14 +78,8 @@ public class PlayerAssignmentController extends BaseMainController {
     private void initializeTeams() {
         int teamCount = dataModel.getTeamCount();
         if (teamCount > 0) {
-            // Initialize teams if they are not already initialized
-            if (dataModel.getTeams().isEmpty()) {
-                // Initialize teams
-                teams = FXCollections.observableArrayList(generateTeams(teamCount));
-                dataModel.setTeams(teams);
-            } else {
-                teams = dataModel.getTeams();
-            }
+            teams = FXCollections.observableArrayList(generateTeams(teamCount));
+            dataModel.setTeams(teams);
             teamsTableView.setItems(teams);
             teamNameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         } else {
@@ -99,7 +93,6 @@ public class PlayerAssignmentController extends BaseMainController {
     }
 
     private ObservableList<Team> generateTeams(int teamCount) {
-        // Logic to generate teams
         ObservableList<Team> generatedTeams = FXCollections.observableArrayList();
         for (int i = 1; i <= teamCount; i++) {
             generatedTeams.add(new Team("Team " + i));

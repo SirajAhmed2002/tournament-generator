@@ -7,6 +7,7 @@ import com.zhaw.it.pm3.tournamentgenerator.persistence.PersistenceTournaments;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Administrator;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Player;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
+import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -81,6 +82,26 @@ public class CreateNewTournamentUIController {
         // Similarly for game selection
         gameComboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
             dataModel.setSelectedGame(newVal);
+        });
+
+        teamCountTextField.textProperty().addListener((observable, oldValue, newValue) -> {
+            try {
+                int teamCount = Integer.parseInt(newValue);
+                dataModel.setTeamCount(teamCount);
+
+                // Move players from old teams to available players list
+                ObservableList<Player> availablePlayers = dataModel.getPlayers();
+                for (Team team : dataModel.getTeams()) {
+                    availablePlayers.addAll(team.getPlayers());
+                    team.getPlayers().clear();
+                }
+
+                // Reinitialize teams
+                dataModel.setTeams(FXCollections.observableArrayList(generateTeams(teamCount)));
+            } catch (NumberFormatException e) {
+                dataModel.setTeamCount(0);
+                dataModel.setTeams(FXCollections.observableArrayList()); // Clear teams
+            }
         });
 
         // Continue with your existing logic for teamCount and tournamentName
@@ -327,5 +348,13 @@ public class CreateNewTournamentUIController {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    private ObservableList<Team> generateTeams(int teamCount) {
+        ObservableList<Team> generatedTeams = FXCollections.observableArrayList();
+        for (int i = 1; i <= teamCount; i++) {
+            generatedTeams.add(new Team("Team " + i));
+        }
+        return generatedTeams;
     }
 }
