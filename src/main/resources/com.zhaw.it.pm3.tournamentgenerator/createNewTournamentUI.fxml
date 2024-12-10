@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 
 <?import java.lang.String?>
-<AnchorPane prefHeight="800.0" prefWidth="600.0" styleClass="anchor-pane"
+<AnchorPane prefHeight="800.0" prefWidth="900.0" styleClass="anchor-pane"
             xmlns="http://javafx.com/javafx/17.0.12"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.zhaw.it.pm3.tournamentgenerator.controller.CreateNewTournamentUIController"
@@ -16,7 +16,6 @@
                 styleClass="scroll-pane">
 
         <VBox alignment="TOP_CENTER" spacing="25" style="-fx-padding: 40;">
-
             <!-- Title -->
             <Label text="Create New Tournament" styleClass="label-title"/>
 
