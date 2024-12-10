@@ -55,7 +55,7 @@ public class Player extends Person {
         return email;
     }
 
-    /* TODO: for future implementation
+    /* For future implementation
     public int getPointsScored() {
         return pointsScored;
     }

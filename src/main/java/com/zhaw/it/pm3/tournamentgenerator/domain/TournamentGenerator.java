@@ -98,7 +98,6 @@ public class TournamentGenerator {
      * @return the TournamentTree for a double elimination tournament.
      */
     private TournamentTree createDoubleEliminationTree() {
-        //TODO: Works for 4,8,16 teams only
         TournamentTree tournamentTreeDoubleElimination = new TournamentTree();
         TournamentTree winnerBracketTree = this.createSingleEliminationTree();
         ArrayList<ArrayList<Match>> winnerBracket = winnerBracketTree.getMatches();

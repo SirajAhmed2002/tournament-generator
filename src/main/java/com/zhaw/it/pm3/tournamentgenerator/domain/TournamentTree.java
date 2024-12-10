@@ -136,16 +136,6 @@ public class TournamentTree {
     }
 
     /**
-     * Gets the number of matches in a specific round.
-     *
-     * @param round the round number (0-based index).
-     * @return the number of matches in the specified round.
-     */
-    public int getNumberOfMatchesForRound(int round) {
-        return matches.get(round).size();
-    }
-
-    /**
      * Gets all matches involving a specific participant.
      *
      * @param participant the team whose matches are to be retrieved.

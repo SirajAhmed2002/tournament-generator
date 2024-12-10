@@ -241,14 +241,6 @@ public class TreeUIController extends BaseMainController {
     }
 
     /**
-     * Updates the match status for each team in the tree.
-     * Adds or removes teams from the observable list based on their current status.
-     */
-    public void updateMatchStatus(){
-        // Currently not needed as we handle teams via selectedTeams
-    }
-
-    /**
      * Draws a single match box in the UI.
      *
      * @param match the match to draw
@@ -405,20 +397,6 @@ public class TreeUIController extends BaseMainController {
         line.setStyle("-fx-stroke: #4C566A;");
         tournamentPane.getChildren().add(line);
     }
-
-    /* TODO: Remove unused methods
-    public double getPaneWidth(){
-        return this.paneWidth;
-    }
-
-    public double getPaneHeight(){
-        return this.paneHeight;
-    }
-
-    public Pane getTournamentPane() {
-        return tournamentPane;
-    }
-    */
 
     public void setStage(Stage stage){
         this.stage = stage;

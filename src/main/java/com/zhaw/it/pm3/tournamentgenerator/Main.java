@@ -36,7 +36,7 @@ public class Main extends Application {
         stage.setTitle("Tournament Generator");
         stage.getIcons().add(icon);
         stage.setScene(mainMenuUIScene);
-        stage.setResizable(false);
+        stage.setResizable(true);
         stage.show();
     }
 }

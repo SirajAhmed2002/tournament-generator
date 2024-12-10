@@ -57,45 +57,6 @@ public abstract class BaseMainController {
     }
 
     /**
-     * Opens a help page specified by an FXML file path in a new window.
-     *
-     * @param fxmlFilePath the path to the FXML file for the help page.
-     * @param actionEvent the event that triggered this method.
-     * @throws RuntimeException if the FXML file cannot be loaded.
-     */
-    @FXML
-    protected void openHelpPage(String fxmlFilePath, ActionEvent actionEvent) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFilePath));
-            Pane helpPageRoot = loader.load();
-
-            Scene helpPageScene = new Scene(helpPageRoot);
-
-            Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-
-            Stage helpPageStage = new Stage();
-            helpPageStage.setScene(helpPageScene);
-
-
-            helpPageStage.show();
-
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    /**
-     * Closes the current page by closing the window associated with the provided event.
-     *
-     * @param actionEvent the event that triggered this method.
-     */
-    @FXML
-    protected void closeCurrentPage(ActionEvent actionEvent) {
-        Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-        currentStage.close();
-    }
-
-    /**
      * Displays a confirmation dialog to the user with a "Yes" or "No" choice.
      *
      * @return {@code true} if the user confirmed, {@code false} otherwise.

@@ -8,7 +8,7 @@ import com.zhaw.it.pm3.tournamentgenerator.configurations.Config;
 public class Tournament {
 
     private TournamentTree tournamentTree;
-    private Config config = new Config();
+    private final Config config = new Config();
 
     private int roundsPlayed = 0;
 
@@ -48,7 +48,6 @@ public class Tournament {
 
         System.out.println("Creating Tournament: " + config.getTournamentName() + " with game mode " + config.getTournamentMode());
 
-        // db.fetchUserPreferences(creatorID) für mögliche Voreinstellungen in der Config-UI
         TournamentGenerator tournamentGenerator = new TournamentGenerator(config);
         this.tournamentTree = tournamentGenerator.createTournamentTree();
         if (tournamentTree == null) {

@@ -34,7 +34,7 @@ public class PersistenceTournaments {
      *         an empty list is returned.
      * @throws FileNotFoundException if the specified file path is invalid.
      */
-    public static ArrayList<Config> loadConfigs() throws FileNotFoundException {
+    public static ArrayList<Config> loadConfigs() {
         File file = new File(filePathJSON);
         if (!file.exists()) {
             return new ArrayList<>();
@@ -75,7 +75,7 @@ public class PersistenceTournaments {
      * @param config the {@link Config} object to add.
      * @throws FileNotFoundException if the JSON file cannot be loaded.
      */
-    public static void addConfig(Config config) throws FileNotFoundException {
+    public static void addConfig(Config config) {
         ArrayList<Config> configs = loadConfigs();
         configs.add(config);
         saveConfig(configs);
