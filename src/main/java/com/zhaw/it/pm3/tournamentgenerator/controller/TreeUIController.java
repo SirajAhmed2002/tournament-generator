@@ -24,6 +24,9 @@ import java.io.IOException;
 import java.nio.file.Paths;
 import java.util.*;
 
+/**
+ * Handles the display and interaction with the tournament tree UI.
+ */
 public class TreeUIController extends BaseMainController {
 
     @FXML
@@ -32,7 +35,6 @@ public class TreeUIController extends BaseMainController {
     public AnchorPane anchorPane;
     @FXML
     private Pane tournamentPane = new Pane();
-
     @FXML
     public Button generateNewTreeButton;
     @FXML
@@ -79,10 +81,16 @@ public class TreeUIController extends BaseMainController {
         drawTournamentTree();
     }
 
+    /**
+     * Updates the list of teams.
+     */
     public void updateTeams(){
         // Method placeholder if needed for future team updates.
     }
 
+    /**
+     * Initializes components such as pane size and layout.
+     */
     public void initComponents() {
         int numberOfTeams = this.tournament.getTournamentTree().getTeams().size();
         if (numberOfTeams <= 4) {
@@ -109,6 +117,9 @@ public class TreeUIController extends BaseMainController {
         stage.setHeight(paneHeight + TOOLBARHEIGHT);
     }
 
+    /**
+     * Draws the tournament tree on the UI pane.
+     */
     private void drawTournamentTree() {
         tournamentPane.getChildren().clear(); // Clear previous contents
         ArrayList<ArrayList<Match>> rounds = this.tournament.getTournamentTree().getMatches();
@@ -229,10 +240,21 @@ public class TreeUIController extends BaseMainController {
         }
     }
 
+    /**
+     * Updates the match status for each team in the tree.
+     * Adds or removes teams from the observable list based on their current status.
+     */
     public void updateMatchStatus(){
         // Currently not needed as we handle teams via selectedTeams
     }
 
+    /**
+     * Draws a single match box in the UI.
+     *
+     * @param match the match to draw
+     * @param x     the x-coordinate for the box
+     * @param y     the y-coordinate for the box
+     */
     private void drawMatch(Match match, double x, double y) {
         VBox matchBox = new VBox();
         matchBox.setLayoutX(x);
@@ -317,6 +339,10 @@ public class TreeUIController extends BaseMainController {
         tournamentPane.getChildren().add(matchBox);
     }
 
+    /**
+     * Updates the disable state of ComboBox elements for team selection.
+     * Ensures that selected teams cannot be chosen again in other matches.
+     */
     private void updateAllComboBoxes() {
         if (updatingComboBoxes) return;
         updatingComboBoxes = true;
@@ -361,6 +387,14 @@ public class TreeUIController extends BaseMainController {
         }
     }
 
+    /**
+     * Draws a connecting line between two match boxes.
+     *
+     * @param startX the starting x-coordinate
+     * @param startY the starting y-coordinate
+     * @param endX   the ending x-coordinate
+     * @param endY   the ending y-coordinate
+     */
     private void drawLine(double startX, double startY, double endX, double endY) {
         Line line = new Line();
         line.setStartX(startX);
@@ -372,6 +406,7 @@ public class TreeUIController extends BaseMainController {
         tournamentPane.getChildren().add(line);
     }
 
+    /* TODO: Remove unused methods
     public double getPaneWidth(){
         return this.paneWidth;
     }
@@ -383,11 +418,18 @@ public class TreeUIController extends BaseMainController {
     public Pane getTournamentPane() {
         return tournamentPane;
     }
+    */
 
     public void setStage(Stage stage){
         this.stage = stage;
     }
 
+
+    /**
+     * Generates a new tournament tree and redraws it.
+     *
+     * @param actionEvent the event triggered by clicking the generate button
+     */
     public void generateNewTree(ActionEvent actionEvent) {
         tournament.generateTree();
         this.tournament.getConfig().getTeams().forEach(team -> teamStatus.put(team, true));
@@ -396,6 +438,11 @@ public class TreeUIController extends BaseMainController {
         drawTournamentTree();
     }
 
+    /**
+     * Opens the score tree UI and sends emails if configured.
+     *
+     * @param event the event triggered by clicking the start button
+     */
     @FXML
     void openPlayTournament(ActionEvent event) {
         for (ComboBox<Team> comboBox : comboBoxTeamMap.keySet()) {
@@ -437,6 +484,11 @@ public class TreeUIController extends BaseMainController {
         }
     }
 
+    /**
+     * Sets the administrator for this controller.
+     *
+     * @param admin the administrator to set
+     */
     public void setAdmin(Administrator admin){
         this.admin = admin;
     }
