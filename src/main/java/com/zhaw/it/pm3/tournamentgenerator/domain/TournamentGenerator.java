@@ -8,13 +8,27 @@ import java.util.ArrayList;
 
 import static java.util.Collections.shuffle;
 
+/**
+ * This class is used to generate a tournament tree based on the configuration.
+ */
 public class TournamentGenerator {
+
     private final Config config;
 
+    /**
+     * Constructor for TournamentGenerator.
+     *
+     * @param config the configuration object containing tournament details such as teams and mode.
+     */
     public TournamentGenerator(Config config) {
         this.config = config;
     }
 
+    /**
+     * Creates the tournament tree based on the selected tournament mode.
+     *
+     * @return the generated TournamentTree, or null if the mode is invalid.
+     */
     public TournamentTree createTournamentTree() {
         return switch (config.getTournamentMode().toString()) {
             case "Single Elimination" -> createSingleEliminationTree();
@@ -25,7 +39,12 @@ public class TournamentGenerator {
         };
     }
 
-    // creates the whole tournament tree for a single elimination tournament with byes if necessary
+    /**
+     * Creates a single elimination tournament tree.
+     * If the number of teams is not a power of two, byes are added to the first round.
+     *
+     * @return the TournamentTree for a single elimination tournament.
+     */
     private TournamentTree createSingleEliminationTree() {
         TournamentTree tournamentTree = new TournamentTree();
         ArrayList<ArrayList<Match>> matches = new ArrayList<>();
@@ -72,6 +91,12 @@ public class TournamentGenerator {
         return tournamentTree;
     }
 
+    /**
+     * Creates a double elimination tournament tree.
+     * Adds a winner bracket and a loser bracket, and links them with a final match.
+     *
+     * @return the TournamentTree for a double elimination tournament.
+     */
     private TournamentTree createDoubleEliminationTree() {
         //TODO: Works for 4,8,16 teams only
         TournamentTree tournamentTreeDoubleElimination = new TournamentTree();
@@ -127,11 +152,22 @@ public class TournamentGenerator {
 
     }
 
-
+    /**
+     * Creates a Swiss tournament tree.
+     * Currently not implemented.
+     *
+     * @return null as this method is not yet implemented.
+     */
     private TournamentTree createSwissTree() {
         return null;
     }
 
+    /**
+     * Creates a Round Robin tournament tree.
+     * Currently not implemented.
+     *
+     * @return null as this method is not yet implemented.
+     */
     private TournamentTree createRoundRobinTree() {
         return null;
     }

@@ -24,6 +24,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Optional;
 
+/**
+ * This class is the controller for the create new tournament view.
+ */
 public class CreateNewTournamentUIController {
 
     @FXML
@@ -51,6 +54,11 @@ public class CreateNewTournamentUIController {
     @FXML
     private ComboBox<String> gameComboBox;
 
+    /**
+     * Initializes the controller.
+     * Sets up default values for the combo boxes, populates fields from the DataModel,
+     * and adds listeners to update the summary and confirm button state.
+     */
     @FXML
     public void initialize() {
         dataModel = DataModel.getInstance();
@@ -130,6 +138,9 @@ public class CreateNewTournamentUIController {
         updateConfirmButtonState();
     }
 
+    /**
+     * Updates the summary text area with details about teams, players, and unassigned players.
+     */
     private void updateSummary() {
         StringBuilder summary = new StringBuilder();
 
@@ -166,6 +177,10 @@ public class CreateNewTournamentUIController {
         summaryTextArea.setText(summary.toString());
     }
 
+    /**
+     * Updates the state of the confirm button based on the current input validation.
+     * The button is enabled only if all required fields are valid.
+     */
     private void updateConfirmButtonState() {
         String name = tournamentNameTextField.getText();
         String teamCountStr = teamCountTextField.getText();
@@ -187,6 +202,12 @@ public class CreateNewTournamentUIController {
         confirmButton.setDisable(!enable);
     }
 
+    /**
+     * Switches to the player assignment view.
+     * Validates the team count and tournament name before proceeding.
+     *
+     * @param event the ActionEvent that triggered this method.
+     */
     @FXML
     private void switchToPlayerAssignment(ActionEvent event) {
         // Validate inputs
@@ -230,7 +251,12 @@ public class CreateNewTournamentUIController {
         }
     }
 
-    // Helper method to show alert dialogs
+    /**
+     * Shows an alert dialog with the specified title and message.
+     *
+     * @param title the title of the alert dialog.
+     * @param message the message to display in the alert dialog.
+     */
     private void showAlert(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle(title);
@@ -239,14 +265,31 @@ public class CreateNewTournamentUIController {
         alert.showAndWait();
     }
 
+    /**
+     * Sets the admin label in the UI with the specified administrator name.
+     *
+     * @param adminName the name of the administrator.
+     */
     public void setAdminLabel(String adminName) {
         creatorIdLabel.setText(adminName);
     }
 
+    /**
+     * Sets the current administrator for the controller.
+     *
+     * @param currentAdmin the Administrator object to set.
+     */
     public void setAdmin(Administrator currentAdmin) {
         this.admin = currentAdmin;
     }
 
+    /**
+     * Shows the tournament tree view.
+     * Validates the team-player distribution and optionally prompts the user for confirmation.
+     *
+     * @param event the ActionEvent that triggered this method.
+     * @throws FileNotFoundException if the tournament tree cannot be generated.
+     */
     @FXML
     private void showTournamentTree(ActionEvent event) throws FileNotFoundException {
         // Wenn die Verteilung ungleichmäßig ist, zeige den Dialog
@@ -258,6 +301,12 @@ public class CreateNewTournamentUIController {
         continueShowTournamentTree(event);
     }
 
+    /**
+     * Navigates back to the main menu.
+     * Resets the DataModel and loads the main menu UI.
+     *
+     * @param event the ActionEvent that triggered this method.
+     */
     @FXML
     private void backToMainMenu(ActionEvent event) {
         try {
@@ -281,6 +330,12 @@ public class CreateNewTournamentUIController {
         }
     }
 
+    /**
+     * Converts a tournament mode name to its corresponding TournamentMode object.
+     *
+     * @param modeName the name of the tournament mode.
+     * @return the corresponding TournamentMode object, or null if the mode name is invalid.
+     */
     private TournamentMode getTournamentModeFromName(String modeName) {
         return switch (modeName) {
             case "Single Elimination" -> new SingleElimination();
@@ -291,6 +346,12 @@ public class CreateNewTournamentUIController {
         };
     }
 
+    /**
+     * Validates the distribution of players across teams.
+     * Ensures that the difference between the team with the most players and the team with the least players is less than 1.
+     *
+     * @return true if the distribution is unbalanced, false otherwise.
+     */
     private boolean validateTeamPlayerDistribution() {
         // Initialisiere Min- und Max-Werte
         int minPlayers = Integer.MAX_VALUE;
@@ -307,6 +368,13 @@ public class CreateNewTournamentUIController {
         return (maxPlayers - minPlayers) >= 1;
     }
 
+    /**
+     * Shows a confirmation dialog if the team distribution is not balanced.
+     * If the user confirms, continues to show the tournament tree.
+     *
+     * @param event the ActionEvent that triggered this method.
+     * @throws FileNotFoundException if the tournament tree cannot be generated.
+     */
     private void showConfirmationDialog(ActionEvent event) throws FileNotFoundException{
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Confirm Team Distribution");
@@ -319,6 +387,12 @@ public class CreateNewTournamentUIController {
         }
     }
 
+    /**
+     * Continues to show the tournament tree after confirming team distribution.
+     *
+     * @param event the ActionEvent that triggered this method.
+     * @throws FileNotFoundException if the tournament tree cannot be generated.
+     */
     private void continueShowTournamentTree(ActionEvent event) throws FileNotFoundException{
         String modeSelected = tournamentTypeComboBox.getValue();
         TournamentMode mode = getTournamentModeFromName(modeSelected);

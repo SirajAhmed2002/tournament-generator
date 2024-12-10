@@ -8,6 +8,11 @@ import com.zhaw.it.pm3.tournamentgenerator.domain.TournamentTree;
 public class TournamentMode {
     private String modeName;
 
+    /**
+     * Returns the name of the tournament mode.
+     *
+     * @return The name of the tournament mode.
+     */
     public void playNextRound(TournamentTree tournamentTree, int round) {
         // to be implemented by the subclasses
     }

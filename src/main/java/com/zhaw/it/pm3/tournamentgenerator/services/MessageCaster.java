@@ -21,17 +21,38 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Properties;
 
-
+/**
+ * The {@code MessageCaster} class is responsible for sending emails and capturing the tournament tree as an image.
+ * <p>
+ * It allows sending emails with an attached tournament tree image to all players in specified teams.
+ * The tournament tree is captured from a JavaFX {@link Pane}.
+ */
 public class MessageCaster {
 
     private static String senderEmail;
+
     private static String senderPassword;
 
+    /**
+     * Constructs a {@code MessageCaster} with the specified sender email and password.
+     *
+     * @param senderEmail    the email address of the sender.
+     * @param senderPassword the password of the sender's email account.
+     */
     public MessageCaster(String senderEmail, String senderPassword) {
         this.senderEmail = senderEmail;
         this.senderPassword = senderPassword;
     }
 
+    /**
+     * Sends an email with an attached tournament tree image to all players in the specified teams.
+     *
+     * @param pane      the {@link Pane} containing the tournament tree to capture.
+     * @param FilePath  the file path where the tournament tree image is saved.
+     * @param teams     the list of {@link Team} objects containing players to whom emails will be sent.
+     * @throws MessagingException if an error occurs while sending the email.
+     * @throws IOException        if an error occurs while saving the tournament tree image.
+     */
     public void sendEmailToAllPlayers(Pane pane, String FilePath, ArrayList<Team> teams) throws MessagingException, IOException {
         captureTournamentTree(pane);
         for (Team team : teams) {
@@ -43,6 +64,14 @@ public class MessageCaster {
         }
     }
 
+    /**
+     * Sends an email with an attached file to the specified recipient.
+     *
+     * @param recipientEmail the email address of the recipient.
+     * @param filePath       the file path of the attachment.
+     * @throws MessagingException if an error occurs while sending the email.
+     * @throws IOException        if an error occurs while accessing the file attachment.
+     */
     public static void sendEmail(String recipientEmail, String filePath) throws MessagingException, IOException {
         Properties properties = new Properties();
         properties.put("mail.smtp.host", "smtp.gmail.com");
@@ -83,6 +112,12 @@ public class MessageCaster {
         System.out.println("Sending email to " + recipientEmail);
     }
 
+    /**
+     * Captures a snapshot of the specified JavaFX {@link Pane} and saves it as an image file.
+     *
+     * @param pane the {@link Pane} containing the tournament tree to capture.
+     * @throws IOException if an error occurs while saving the image.
+     */
     public static void captureTournamentTree(Pane pane) throws IOException {
         Platform.runLater(() -> {
 

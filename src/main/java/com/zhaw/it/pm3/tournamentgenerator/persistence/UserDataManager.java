@@ -16,14 +16,20 @@ import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * This class is responsible for managing the data of administrators.
+ * It provides methods to load, save, add, update, and validate administrator data.
+ */
 public class UserDataManager {
 
     private static final String USERS_FILE = "src/main/resources/users.json";
     private static final Gson gson = new Gson();
 
     /**
-     * Load the list of all administrators from the JSON file.
+     * Loads the list of all administrators from the JSON file.
      * If the file does not exist or is empty, returns an empty list.
+     *
+     * @return a list of {@link Administrator} objects representing all saved administrators.
      */
     public static List<Administrator> loadUsers() {
         File file = new File(USERS_FILE);
@@ -47,7 +53,10 @@ public class UserDataManager {
     }
 
     /**
-     * Save the given list of administrators to the JSON file.
+     * Saves the given list of administrators to the JSON file.
+     * If the file does not exist, it will be created.
+     *
+     * @param users the list of {@link Administrator} objects to save.
      */
     public static void saveUsers(List<Administrator> users) {
         try (FileWriter writer = new FileWriter(USERS_FILE)) {
@@ -58,8 +67,11 @@ public class UserDataManager {
     }
 
     /**
-     * Add or update a user (admin) in the JSON file.
-     * If a user with the same username exists, update them; otherwise, add a new one.
+     * Adds a new administrator or updates an existing one in the JSON file.
+     * If an administrator with the same username exists, their data is updated.
+     * Otherwise, the new administrator is added to the list.
+     *
+     * @param admin the {@link Administrator} object to add or update.
      */
     public static void addOrUpdateUser(Administrator admin) {
         List<Administrator> users = loadUsers();
@@ -83,7 +95,12 @@ public class UserDataManager {
     }
 
     /**
-     * Validate credentials by checking the JSON file.
+     * Validates the credentials of an administrator by checking the JSON file.
+     * Compares the provided username and password with the saved data.
+     *
+     * @param username the username of the administrator.
+     * @param password the password of the administrator.
+     * @return {@code true} if the credentials are valid, {@code false} otherwise.
      */
     public static boolean validateCredentials(String username, String password) {
         List<Administrator> users = loadUsers();
