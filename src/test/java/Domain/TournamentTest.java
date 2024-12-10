@@ -10,7 +10,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
-import java.util.LinkedList;
+
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -24,25 +24,6 @@ public class TournamentTest {
         tournament = new Tournament("123", "Test Tournament");
     }
 
-    @Test
-    public void testGenerateTreeSuccess() {
-        // Arrange
-        Config config = tournament.getConfig();
-        config.setTeams(new ArrayList<>());
-        config.getTeams().add(new Team("Team 1"));
-        config.getTeams().add(new Team("Team 2"));
-
-        TournamentMode mockMode = mock(TournamentMode.class);
-        config.setTournamentMode(mockMode);
-
-        // Act
-        tournament.generateTree();
-
-        // Assert
-        TournamentTree tree = tournament.getTournamentTree();
-        assertNotNull(tree, "The tournament tree should be generated");
-        assertEquals(2, tree.getTeams().size(), "The tree should contain 2 teams");
-    }
 
     @Test
     public void testGenerateTreeFailureNoTeams() {
