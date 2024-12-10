@@ -718,11 +718,11 @@ public class ScoreTreeUIController extends BaseMainController{
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.getScene().setRoot(pageRoot);
-            stage.setWidth(600);
-            stage.setHeight(400);
-            stage.setMaxWidth(600);
-            stage.setMinWidth(600);
-            stage.setMinHeight(400);
+            stage.setWidth(800);
+            stage.setHeight(700);
+            stage.setMaxWidth(800);
+            stage.setMinWidth(800);
+            stage.setMinHeight(700);
             stage.show();
         } catch (IOException e) {
             throw new RuntimeException("Failed to load the FXML file.", e);
