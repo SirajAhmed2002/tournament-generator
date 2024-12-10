@@ -36,7 +36,6 @@ public class AddPlayerController extends BaseMainController {
 
     /**
      * Adds a new player to the player list.
-     *
      * Validates the input fields for player name and email before creating
      * a new Player object. If the input is invalid, displays an appropriate
      * error message. If valid, the player is added via the PlayerAssignmentController,
@@ -52,7 +51,7 @@ public class AddPlayerController extends BaseMainController {
         } else if (!name.matches("[a-zA-Z\\s]+")) {
             errorLabel.setText("Please enter a valid name");
             errorLabel.setVisible(true);
-        } else if (email.isEmpty() || email == null) {
+        } else if (email.isEmpty()) {
             Player newPlayer = new Player(name);
             playerAssignmentController.addAvailablePlayer(newPlayer);
 
@@ -70,7 +69,6 @@ public class AddPlayerController extends BaseMainController {
 
     /**
      * Closes the player editor window.
-     *
      * This method is triggered by an event, such as clicking a cancel button,
      * and closes the current stage (window).
      *

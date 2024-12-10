@@ -20,7 +20,7 @@ import java.util.Optional;
 public abstract class BaseMainController {
 
     @FXML
-    private TextArea errorTextArea;
+    private final TextArea errorTextArea;
 
     /**
      * Default constructor for the BaseMainController class.
