@@ -237,6 +237,8 @@ public class CreateNewTournamentUIController {
             Parent mainMenuUIParent = loader.load();
             Scene mainMenuUIScene = new Scene(mainMenuUIParent);
 
+            dataModel.reset();
+
             Stage window = (Stage) ((Node) event.getSource()).getScene().getWindow();
             window.setScene(mainMenuUIScene);
             window.setWidth(600);

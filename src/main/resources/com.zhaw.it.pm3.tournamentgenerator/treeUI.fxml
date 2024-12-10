@@ -8,12 +8,16 @@
 <AnchorPane fx:id="anchorPane" xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.zhaw.it.pm3.tournamentgenerator.controller.TreeUIController">
-    <Pane fx:id="tournamentPane"/>
+    <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="scroll-pane">
+        <Pane fx:id="tournamentPane" style="-fx-background-color: transparent"/>
+    </ScrollPane>
     <ToolBar fx:id="toolBar">
         <HBox fx:id="buttonContainer" alignment="BASELINE_CENTER" spacing="30">
             <Button fx:id="generateNewTreeButton" prefWidth="150" text="Baum neu generieren"  style="-fx-background-color: #5E81AC; -fx-text-fill: #ECEFF4; -fx-font-size: 12px; -fx-padding: 6 10; -fx-background-radius: 2;" onAction="#generateNewTree"/>
             <Button fx:id="startTournamentButton" prefWidth="150" text="Turnier starten" onAction="#openPlayTournament"/>
         </HBox>
     </ToolBar>
+
+
 
 </AnchorPane>
