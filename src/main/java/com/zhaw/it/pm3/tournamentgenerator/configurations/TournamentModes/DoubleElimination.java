@@ -7,12 +7,21 @@ import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
 import java.util.ArrayList;
 import java.util.Objects;
 
+/**
+ * Class for the double elimination tournament mode.
+ */
 public class DoubleElimination extends TournamentMode {
     @Override
     public String toString() {
         return "Double Elimination";
     }
 
+    /**
+     * This method is used to play the next round of a double elimination tournament.
+     * It gets the winners and losers of the previous round and sets them as the teams for the next round.
+     * @param tournamentTree The tournament tree that is used to play the next round.
+     * @param round The round that is going to be played.
+     */
     @Override
     public void playNextRound(TournamentTree tournamentTree, int round) {
         ArrayList<Team> winners = tournamentTree.getWinnersForRound(round - 1);

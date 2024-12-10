@@ -18,11 +18,22 @@ import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
 
-
+/**
+ * This class is responsible for the persistence of the tournaments.
+ */
 public class PersistenceTournaments {
+
     private static String filePathJSON = "src/main/resources/tournament.json";
+
     private static Gson gson = new Gson();
 
+    /**
+     * Loads tournament configurations from a JSON file.
+     *
+     * @return a list of {@link Config} objects loaded from the JSON file. If the file does not exist or is empty,
+     *         an empty list is returned.
+     * @throws FileNotFoundException if the specified file path is invalid.
+     */
     public static ArrayList<Config> loadConfigs() throws FileNotFoundException {
         File file = new File(filePathJSON);
         if (!file.exists()) {
@@ -42,6 +53,11 @@ public class PersistenceTournaments {
         }
     }
 
+    /**
+     * Saves a list of tournament configurations to a JSON file.
+     *
+     * @param config the list of {@link Config} objects to save to the JSON file.
+     */
     public static void saveConfig(ArrayList<Config> config) {
         Gson gson = new GsonBuilder().setPrettyPrinting().registerTypeAdapter(TournamentMode.class, new TournamentModeSerializer()).registerTypeAdapter(new TypeToken<ObservableList<Player>>() {
         }.getType(), new ObservableListTypeAdapter()).registerTypeAdapter(TournamentMode.class, new TournamentModeDeserializer()).registerTypeAdapter(Team.class, new TeamDeserializer()).create();
@@ -52,6 +68,13 @@ public class PersistenceTournaments {
         }
     }
 
+    /**
+     * Adds a single tournament configuration to the JSON file.
+     * Loads the existing configurations, appends the new configuration, and saves the updated list.
+     *
+     * @param config the {@link Config} object to add.
+     * @throws FileNotFoundException if the JSON file cannot be loaded.
+     */
     public static void addConfig(Config config) throws FileNotFoundException {
         ArrayList<Config> configs = loadConfigs();
         configs.add(config);

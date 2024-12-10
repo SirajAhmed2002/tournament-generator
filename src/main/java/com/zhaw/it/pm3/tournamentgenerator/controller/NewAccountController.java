@@ -19,7 +19,9 @@ import javafx.util.Duration;
 
 import java.io.IOException;
 
-
+/**
+ * This class is the controller for the new account view.
+ */
 public class NewAccountController extends BaseMainController {
 
     @FXML
@@ -52,14 +54,32 @@ public class NewAccountController extends BaseMainController {
 
     public static boolean isNewAccountLoginSuccesful = false;
 
+    /**
+     * Sets the SignInController for this controller.
+     *
+     * @param controller the SignInController to associate with this controller.
+     */
     public void setNewAccountController(SignInController controller){
         this.signInController = controller;
     }
 
+    /**
+     * Sets the MainMenuUIController for this controller.
+     *
+     * @param controller the MainMenuUIController to associate with this controller.
+     */
     public void setMainMenuUIController(MainMenuUIController controller) {
         this.mainMenuUIController = controller;
     }
 
+    /**
+     * Confirms and creates a new user account.
+     * Validates the provided username, password, and optional email credentials.
+     * If the input is valid, creates a new Administrator account and saves it in the DataModel and UserDataManager.
+     * Updates the current login state and provides visual feedback on success or error.
+     *
+     * @param event the ActionEvent that triggered this method.
+     */
     @FXML
     private void confirmLoginUser(ActionEvent event) {
         String username = usernameTextField.getText();
@@ -108,14 +128,30 @@ public class NewAccountController extends BaseMainController {
         }
     }
 
+    /**
+     * Checks if both email and app password fields are filled.
+     *
+     * @return true if both fields are non-empty, false otherwise.
+     */
     private boolean hasEmailAndPassword() {
         return senderEmailField.getText() != null && !senderEmailField.getText().isEmpty() && appPasswordField.getText() != null && !appPasswordField.getText().isEmpty();
     }
 
+    /**
+     * Validates the format of the email address provided in the senderEmailField.
+     *
+     * @return true if the email address matches a valid format, false otherwise.
+     */
     private boolean hasValidEmail() {
         return senderEmailField.getText().matches("[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}");
     }
 
+    /**
+     * Returns to the sign-in UI.
+     * Closes the current stage and opens the SignInUI window.
+     *
+     * @param event the ActionEvent that triggered this method.
+     */
     @FXML
     private void backToSignInUI(ActionEvent event) {
         Stage oldStage = (Stage) cancelButton.getScene().getWindow();

@@ -8,10 +8,18 @@ import javafx.collections.ObservableList;
 
 import java.util.Collections;
 
+/**
+ * Handles the generation of random teams and player assignment.
+ */
 public class RandomTeamGenerator {
 
     private PlayerAssignmentController playerAssignmentController;
 
+    /**
+     * Sets the controller used for managing player assignments.
+     *
+     * @param controller the PlayerAssignmentController to set
+     */
     public void setPlayerAssignmentController(PlayerAssignmentController controller) {
         this.playerAssignmentController = controller;
     }

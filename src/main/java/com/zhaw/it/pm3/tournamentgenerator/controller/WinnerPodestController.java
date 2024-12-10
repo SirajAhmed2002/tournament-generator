@@ -24,6 +24,9 @@ import java.util.Map;
 
 import static com.zhaw.it.pm3.tournamentgenerator.controller.BaseMainController.openNextPage;
 
+/**
+ * This class is the controller for the winner podest view.
+ */
 public class WinnerPodestController {
 
     @FXML
@@ -54,17 +57,33 @@ public class WinnerPodestController {
 
     private HashMap<Team, Integer> rankedTeams;
 
-
     private final ObservableList<RankedTeam> allData = FXCollections.observableArrayList();
+
     private HashMap<Team, Integer> top3Teams = new HashMap<>();
 
+    /**
+     * Sets the tournament associated with this controller.
+     *
+     * @param tournament the Tournament object to associate with this controller.
+     */
     public void setTournament(Tournament tournament) {
         this.tournament = tournament;
     }
+
+    /**
+     * Sets the ranked teams for this controller.
+     * The ranked teams are used to populate the ranking table and display the top 3 teams.
+     *
+     * @param rankedTeams a HashMap containing teams and their respective ranks.
+     */
     public void setRankedTeams(HashMap<Team, Integer> rankedTeams) {
         this.rankedTeams = rankedTeams;
     }
 
+    /**
+     * Initializes the winner podium view.
+     * Populates the ranking table with team data and updates the display for the top 3 teams.
+     */
     @FXML
     public void initialize() {
         if (rankedTeams != null && !rankedTeams.isEmpty()) {
@@ -81,6 +100,12 @@ public class WinnerPodestController {
         }
     }
 
+    /**
+     * Returns to the main menu.
+     * Closes the current stage and loads the main menu UI.
+     *
+     * @param actionEvent the ActionEvent that triggered this method.
+     */
     @FXML
     public void returnToMainMenu(ActionEvent actionEvent) {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.zhaw.it.pm3.tournamentgenerator/menuUI.fxml"));
@@ -106,7 +131,10 @@ public class WinnerPodestController {
         }
     }
 
-
+    /**
+     * Converts the ranked teams into an observable list to populate the ranking table.
+     * Sorts the ranked teams by rank before adding them to the observable list.
+     */
     private void convertRankingToObservableList() {
         rankedTeams.entrySet().stream()
                 .sorted(Map.Entry.comparingByValue())
@@ -117,6 +145,10 @@ public class WinnerPodestController {
                 });
     }
 
+    /**
+     * Updates the display for the top 3 teams.
+     * Sets the text and alignment for the first, second, and third place teams.
+     */
     private void updateTop3TeamsDisplay() {
         int countFirstPlace = 0;
         int countSecondPlace = 0;
@@ -150,6 +182,12 @@ public class WinnerPodestController {
         textThirdPlace.setTextAlignment(TextAlignment.CENTER);
     }
 
+    /**
+     * Adjusts the vertical position of the text element based on the number of entries.
+     *
+     * @param text the Text element to adjust.
+     * @param count the number of entries for the text.
+     */
     private void adjustTextPosition(Text text, int count) {
         if (count > 1) {
             for (int i = 0; i < count; i++) {

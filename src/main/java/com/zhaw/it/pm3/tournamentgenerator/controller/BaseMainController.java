@@ -14,20 +14,39 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.Optional;
 
+/**
+ * This class is the base controller for the main view.
+ */
 public abstract class BaseMainController {
 
     @FXML
-    private TextArea errorTextArea;
+    private final TextArea errorTextArea;
 
+    /**
+     * Default constructor for the BaseMainController class.
+     * Initializes the errorTextArea.
+     */
     public BaseMainController() {
         errorTextArea = new TextArea();
     }
 
+    /**
+     * Updates the error message displayed in the error text area.
+     *
+     * @param errorMessage the error message to display.
+     */
     public void updateErrorMessage(String errorMessage) {
         errorTextArea.setText(errorMessage);
     }
 
-
+    /**
+     * Opens the next page by setting the provided {@code pageRoot} as the new root
+     * of the current stage's scene. Adjusts the stage's dimensions to match the new content.
+     *
+     * @param loader the FXMLLoader used to load the FXML file.
+     * @param actionEvent the event that triggered this method.
+     * @param pageRoot the root node of the new page.
+     */
     @FXML
     protected static void openNextPage(FXMLLoader loader, ActionEvent actionEvent, Pane pageRoot) {
         Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
@@ -37,6 +56,13 @@ public abstract class BaseMainController {
         stage.show();
     }
 
+    /**
+     * Opens a help page specified by an FXML file path in a new window.
+     *
+     * @param fxmlFilePath the path to the FXML file for the help page.
+     * @param actionEvent the event that triggered this method.
+     * @throws RuntimeException if the FXML file cannot be loaded.
+     */
     @FXML
     protected void openHelpPage(String fxmlFilePath, ActionEvent actionEvent) {
         try {
@@ -58,12 +84,22 @@ public abstract class BaseMainController {
         }
     }
 
+    /**
+     * Closes the current page by closing the window associated with the provided event.
+     *
+     * @param actionEvent the event that triggered this method.
+     */
     @FXML
     protected void closeCurrentPage(ActionEvent actionEvent) {
         Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
         currentStage.close();
     }
 
+    /**
+     * Displays a confirmation dialog to the user with a "Yes" or "No" choice.
+     *
+     * @return {@code true} if the user confirmed, {@code false} otherwise.
+     */
     boolean showConfirmationDialog() {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Confirmation");
@@ -74,6 +110,12 @@ public abstract class BaseMainController {
         return result.isPresent() && result.get() == ButtonType.OK;
     }
 
+    /**
+     * Displays an error dialog with the specified header and content.
+     *
+     * @param header the header text for the error dialog.
+     * @param content the content text for the error dialog.
+     */
     protected void showErrorDialog(String header, String content) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Error");
@@ -81,5 +123,4 @@ public abstract class BaseMainController {
         alert.setContentText(content);
         alert.showAndWait();
     }
-
 }
