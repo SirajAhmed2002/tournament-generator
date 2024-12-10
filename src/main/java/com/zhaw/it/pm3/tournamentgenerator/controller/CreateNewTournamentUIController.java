@@ -304,6 +304,7 @@ public class CreateNewTournamentUIController {
         PersistenceTournaments.addConfig(tournament.getConfig());
         try {
             tournament.generateTree();
+            dataModel.reset();
         } catch (IllegalStateException e) {
             showAlert("Data Error", e.getMessage());
             return;

@@ -31,6 +31,16 @@ public class DataModel {
         return instance;
     }
 
+    public void reset() {
+        players.clear();
+        teams.clear();
+        tournamentName = null;
+        creatorId = null;
+        teamCount = 0;
+        selectedGame = null;
+        selectedTournamentMode = null;
+    }
+
     public String getTournamentName() {
         return tournamentName;
     }
