@@ -91,24 +91,25 @@ public class TreeUIController extends BaseMainController {
             this.paneHeight = 500;
             this.paneWidth = 700;
         } else if (numberOfTeams <=8) {
-            this.paneHeight = 750;
-            this.paneWidth = 1000;
+            this.paneHeight = 650;
+            this.paneWidth = 900;
         } else if (numberOfTeams <= 16) {
-            this.paneHeight = 1000;
-            this.paneWidth = 1500;
+            this.paneHeight = 800;
+            this.paneWidth = 1100;
         } else {
-            this.paneHeight = 1100;
-            this.paneWidth = 1700;
+            this.paneHeight = 1000;
+            this.paneWidth = 1300;
         }
 
-        stage.setMaxWidth(paneWidth);
-        stage.setMaxHeight(paneHeight + TOOLBARHEIGHT);
-        stage.setHeight(paneHeight + TOOLBARHEIGHT);
-        stage.setWidth(paneWidth);
+        // Ensure a minimum initial width
+        this.paneWidth = Math.max(this.paneWidth, 1200);
 
-        tournamentPane.setPrefWidth(paneWidth);
-        tournamentPane.setPrefHeight(paneHeight);
-        tournamentPane.setLayoutY(TOOLBARHEIGHT);
+        tournamentPane.setPrefSize(paneWidth, paneHeight);
+
+        // Increase initial window size
+        stage.setWidth(paneWidth);
+        stage.setHeight(paneHeight + TOOLBARHEIGHT);
+
     }
 
 
@@ -249,7 +250,7 @@ public class TreeUIController extends BaseMainController {
         matchBox.setLayoutX(x);
         matchBox.setLayoutY(y);
         matchBox.setPrefSize(BOXWIDTH, BOXHEIGHT);
-        matchBox.setStyle("-fx-border-color: black; -fx-alignment: center;");
+        matchBox.setStyle("-fx-border-color: #4C566A; -fx-background-color: #D8DEE9; -fx-alignment: center; -fx-spacing: 5; -fx-padding: 5;");
 
         Team team1 = match.getTeam1();
         Team team2 = match.getTeam2();
@@ -381,6 +382,8 @@ public class TreeUIController extends BaseMainController {
         line.setStartY(startY);
         line.setEndX(endX);
         line.setEndY(endY);
+        line.setStrokeWidth(2);
+        line.setStyle("-fx-stroke: #4C566A;");
         tournamentPane.getChildren().add(line);
     }
 

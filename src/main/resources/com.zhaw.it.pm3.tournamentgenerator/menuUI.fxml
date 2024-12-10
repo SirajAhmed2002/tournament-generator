@@ -1,31 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="400" maxWidth="600" minHeight="400" minWidth="600" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #FFFFFF;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.zhaw.it.pm3.tournamentgenerator.controller.MainMenuUIController">
+<AnchorPane prefHeight="400" prefWidth="600" stylesheets="/style.css" styleClass="anchor-pane"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.zhaw.it.pm3.tournamentgenerator.controller.MainMenuUIController">
 
-    <!-- Centered VBox for main buttons -->
-    <VBox alignment="CENTER" prefHeight="400.0" prefWidth="600.0" spacing="30.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+    <VBox alignment="CENTER" prefHeight="400.0" prefWidth="600.0" spacing="30.0"
+          AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
 
-        <!-- Start New Tournament Button -->
-        <Button fx:id="startTournamentButton" disable="true" onAction="#openTournamentConfig" style="-fx-background-color: #5E81AC; -fx-text-fill: #ECEFF4; -fx-font-size: 16px;                 -fx-padding: 12px 24px; -fx-background-radius: 4;" text="Start New Tournament" />
+        <Button fx:id="startTournamentButton" disable="true" onAction="#openTournamentConfig" text="Start New Tournament"
+                styleClass="button button-primary"/>
 
-        <!-- Load Tournament Button -->
-        <Button fx:id="loadTournamentButton" disable="true" onAction="#openLoadTournamentPage" style="-fx-background-color: #D8DEE9; -fx-text-fill: #4C566A; -fx-font-size: 16px;                 -fx-padding: 12px 24px; -fx-background-radius: 4;" text="Load Tournament" />
+        <Button fx:id="loadTournamentButton" disable="true" onAction="#openLoadTournamentPage" text="Load Tournament"
+                styleClass="button button-secondary"/>
 
-        <!-- Sign In Button -->
-        <Button fx:id="signInButton" onAction="#openSignInUI" prefHeight="21.0" prefWidth="112.0" style="-fx-background-color: black; -fx-text-fill: #ECEFF4; -fx-font-size: 16px;                  -fx-padding: 12px 24px; -fx-background-radius: 4;" text="Sign in" />
+        <Button fx:id="signInButton" onAction="#openSignInUI" text="Sign in"
+                styleClass="button button-primary" style="-fx-background-color: black;"/>
 
-      <Label fx:id="welcomeAccountLabel" text="Welcome" textAlignment="CENTER" visible="false">
-         <font>
-            <Font name="System Bold" size="18.0" />
-         </font>
-      </Label>
-
+        <Label fx:id="welcomeAccountLabel" text="Welcome" textAlignment="CENTER" visible="false"
+               style="-fx-font-weight: bold; -fx-font-size: 18px;"/>
     </VBox>
 
 </AnchorPane>
