@@ -35,8 +35,6 @@ public class EditTeamNameController {
         if (newName != null && !newName.isEmpty()) {
             team.setName(newName);
             ((Stage) teamNameField.getScene().getWindow()).close();
-        } else {
-            // Show alert if needed
         }
     }
 
