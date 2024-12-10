@@ -25,7 +25,6 @@ public class RankedTeam {
         this.points = points;
     }
 
-    /* TODO: for future implementation
     public int getRank() {
         return rank;
     }
@@ -37,5 +36,4 @@ public class RankedTeam {
     public int getPoints() {
         return points;
     }
-     */
 }

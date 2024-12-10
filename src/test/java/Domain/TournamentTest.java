@@ -2,6 +2,7 @@ package Domain;
 
 import com.zhaw.it.pm3.tournamentgenerator.configurations.Config;
 import com.zhaw.it.pm3.tournamentgenerator.configurations.TournamentModes.TournamentMode;
+import com.zhaw.it.pm3.tournamentgenerator.domain.Match;
 import com.zhaw.it.pm3.tournamentgenerator.domain.Tournament;
 import com.zhaw.it.pm3.tournamentgenerator.domain.TournamentTree;
 import com.zhaw.it.pm3.tournamentgenerator.persons.Team;
@@ -108,13 +109,16 @@ public class TournamentTest {
         TournamentTree mockTree = mock(TournamentTree.class);
         when(mockTree.getNumberOfRounds()).thenReturn(1);
 
-        // Verwende eine echte LinkedList mit Testdaten
-        LinkedList<ArrayList<Boolean>> matches = new LinkedList<>();
-        ArrayList<Boolean> lastMatch = new ArrayList<>();
-        lastMatch.add(true); // Simuliere, dass das letzte Match gespielt wurde
-        matches.add(lastMatch);
+        // Use an ArrayList with test data
+        ArrayList<Match> lastRoundMatches = new ArrayList<>();
+        Match mockMatch = mock(Match.class);
+        when(mockMatch.isPlayed()).thenReturn(true);
+        lastRoundMatches.add(mockMatch);
 
-        // Rückgabe der echten LinkedList, die korrekt initialisiert wurde
+        ArrayList<ArrayList<Match>> matches = new ArrayList<>();
+        matches.add(lastRoundMatches);
+
+        // Return the correctly initialized ArrayList
         doReturn(matches).when(mockTree).getMatches();
         when(mockTree.isRoundFinished(0)).thenReturn(true);
 
@@ -126,7 +130,6 @@ public class TournamentTest {
         // Assert
         assertEquals(0, tournament.getRoundsPlayed(), "No additional rounds should be played if the tournament ends");
     }
-
 
 
     @Test

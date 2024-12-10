@@ -23,6 +23,7 @@ public class SingleEliminationTest {
             teams.add(new Team("Team " + i));
         }
         tournament = new Tournament();
+        tournament.getConfig().setTournamentName("Test Tournament");
         tournament.getConfig().setTournamentMode(new SingleElimination());
         tournament.getConfig().setTeams(teams);
         tournament.generateTree();

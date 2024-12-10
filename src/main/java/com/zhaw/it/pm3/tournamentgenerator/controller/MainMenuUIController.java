@@ -69,12 +69,6 @@ public class MainMenuUIController extends BaseMainController {
         try {
             Pane pageRoot = loader.load();
             openNextPage(loader, event, pageRoot);
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setWidth(800); // Optional, falls Einschränkungen gewünscht
-            stage.setHeight(900);
-            stage.setMaxWidth(800); // Optional, falls Einschränkungen gewünscht
-            stage.setMinWidth(8000);
-            stage.setMinHeight(900);
 
             CreateNewTournamentUIController createNewTournamentUIController = loader.getController();
             createNewTournamentUIController.setAdmin(SignInController.currentAdmin);
